@@ -97,3 +97,123 @@
     left: 0;
     border-radius: 0 12px 12px 0;
 }
+
+// Product card extras + quick view modal
+.product-card-label {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.btn-preview-options {
+    width: auto;
+    padding-inline: 12px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.quick-view-wrap {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .quick-view-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+    }
+
+    .quick-view {
+        position: relative;
+        width: min(760px, 94vw);
+        max-height: 92vh;
+        overflow: auto;
+        padding: 24px;
+        border-radius: 12px;
+        background: #fff;
+    }
+
+    .quick-view-close {
+        position: absolute;
+        top: 8px;
+        right: 14px;
+        border: 0;
+        background: none;
+        font-size: 28px;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    .quick-view-body {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+
+        @media (max-width: 575px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .quick-view-image img {
+        width: 100%;
+        border-radius: 8px;
+    }
+
+    .quick-view-price {
+        margin: 8px 0 16px;
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--color-primary);
+    }
+
+    .quick-view-variation {
+        margin-bottom: 14px;
+    }
+
+    .quick-view-values {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 8px;
+    }
+
+    .quick-view-value {
+        min-width: 38px;
+        height: 38px;
+        padding: 0 10px;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        background: #fff;
+        cursor: pointer;
+
+        &.swatch {
+            width: 32px;
+            min-width: 32px;
+            height: 32px;
+            padding: 0;
+            border-radius: 50%;
+        }
+
+        &.active {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 2px var(--color-primary-alpha-30);
+        }
+
+        &.unavailable {
+            opacity: 0.4;
+            text-decoration: line-through;
+        }
+    }
+
+    .quick-view-details {
+        display: block;
+        margin-top: 12px;
+        font-size: 13px;
+        text-align: center;
+    }
+}

@@ -16,6 +16,26 @@ trait ModelAccessors
     }
 
 
+    public function getCardLabelAttribute(): ?string
+    {
+        $count = $this->variants_count ?? $this->variants->count();
+
+        if ($count > 0) {
+            $isShade = ($this->color_variations_count ?? $this->variations->where('type', 'color')->count()) > 0;
+
+            return trans($isShade ? 'storefront::product_card.shades_count' : 'storefront::product_card.sizes_count', ['count' => $count]);
+        }
+
+        return $this->unit_label ?: null;
+    }
+
+
+    public function getHasVariantsAttribute(): bool
+    {
+        return ($this->variants_count ?? $this->variants->count()) > 0;
+    }
+
+
     public function getIsInFlashSaleAttribute()
     {
         return FlashSale::contains($this);

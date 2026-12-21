@@ -71,8 +71,8 @@
       "priority": "P0",
       "behavior": "Product card shows NEW/% OFF badges, unit or variant-count label, and the CTA switches between Add to Bag and Preview Shades/Sizes; Preview opens a quick view that adds the chosen variant to the bag",
       "verification": "bash scripts/verify.sh full  # + http_check on /products for 'Preview Shades' and a quick-view JSON endpoint 200",
-      "state": "not_started",
-      "evidence": ""
+      "state": "passing",
+      "evidence": "2026-12-21: verify.sh full OK (Preview Shades/Sizes in /products, quick-view JSON, '6 Shades' label); headless Chromium run: 7 Preview buttons, 6 swatches, image swaps per shade, add to bag -> mini-bag count 1; NEW and N% OFF badges render (scripts/e2e/quick_view.mjs)"
     },
     {
       "id": "F06",
@@ -80,7 +80,7 @@
       "priority": "P0",
       "behavior": "Product page variant picker shows shade swatches with name/code, 'All Variants: (N)', swaps gallery image per shade, and disables out-of-stock variants",
       "verification": "bash scripts/verify.sh full  # + http_check on a seeded multi-shade product for 'All Variants'",
-      "state": "not_started",
+      "state": "active",
       "evidence": ""
     },
     {

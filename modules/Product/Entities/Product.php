@@ -110,6 +110,8 @@ class Product extends Model implements Sitemapable
         'has_percentage_special_price',
         'special_price_percent',
         'rating_percent',
+        'card_label',
+        'has_variants',
         'does_manage_stock',
         'is_in_stock',
         'is_out_of_stock',

@@ -170,6 +170,10 @@ layer_full() {
   # F25/F04: demo catalogue and attribute filters (needs: php artisan beauty-basket:demo)
   http_check "/products/matte-lip-crayon" 200 "Matte Lip Crayon"
   json_check "/products?category=serums" "Skin Concern"
+  # F05: card CTA text + quick-view endpoint + card label in listing JSON
+  http_check "/products" 200 "Preview Shades/Sizes"
+  json_check "/products/matte-lip-crayon/quick-view" "Rosewood"
+  json_check "/products" "6 Shades"
   http_check "/" 200 "Beauty Basket"
   if curl -sL --max-time 120 "$BASE_URL/" | grep -qE "RAAHAAN|BanglaDragon"; then
     fail "home page still shows the previous brand" "RAAHAAN/BanglaDragon text found" "run: php artisan beauty-basket:brand, then grep the view for hard-coded names"

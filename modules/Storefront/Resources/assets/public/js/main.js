@@ -10,3 +10,4 @@ import "./layouts/CookieBar";
 import "./layouts/NewsletterSubscription";
 import "./layouts/NewsletterPopup";
 import "./layouts/ScrollToTop";
+import "./components/QuickView";

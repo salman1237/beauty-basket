@@ -10,7 +10,11 @@ trait QueryScopes
             ->withName()
             ->withMedia()
             ->withPrice()
-            ->withCount('options')
+            ->withCount([
+                'options',
+                'variants as variants_count',
+                'variations as color_variations_count' => fn ($q) => $q->where('type', 'color'),
+            ])
             ->with('reviews')
             ->withStock()
             ->withNew()
@@ -18,6 +22,7 @@ trait QueryScopes
                 [
                     'products.id',
                     'products.slug',
+                    'products.unit_label',
                 ]
             );
     }

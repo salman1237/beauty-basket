@@ -11,4 +11,13 @@ return [
     'wishlist' => 'Wishlist',
     'available' => 'Available:',
     'sold' => 'Sold:',
+    'percent_off' => ':percent% OFF',
+    'add_to_bag' => 'Add to Bag',
+    'preview_options' => 'Preview Shades/Sizes',
+    'shades_count' => ':count Shades',
+    'sizes_count' => ':count Sizes',
+    'select_shade' => 'Shade',
+    'select_size' => 'Option',
+    'view_details' => 'View full details',
+    'out_of_stock_variant' => 'Out of stock',
 ];

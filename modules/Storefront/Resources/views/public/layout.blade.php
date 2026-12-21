@@ -81,6 +81,7 @@
             @include('storefront::public.layouts.trust_badges')
             @include('storefront::public.layouts.footer')
             @include('storefront::public.layouts.mini_bag')
+            @include('storefront::public.layouts.quick_view')
 
             <div
                 class="overlay"
