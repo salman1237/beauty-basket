@@ -50,6 +50,14 @@
                             </a>
                         </li>
 
+                        <li class="{{ request()->routeIs('account.loyalty.index') ? 'active' : '' }}">
+                            <a href="{{ route('account.loyalty.index') }}">
+                                <i class="las la-gift"></i>
+
+                                {{ trans('storefront::loyalty.title') }}
+                            </a>
+                        </li>
+
                         <li class="{{ request()->routeIs('account.reviews.index') ? 'active' : '' }}">
                             <a href="{{ route('account.reviews.index') }}">
                                 <i class="las la-comment"></i>

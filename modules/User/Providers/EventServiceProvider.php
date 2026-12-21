@@ -3,6 +3,8 @@
 namespace Modules\User\Providers;
 
 use Modules\User\Listeners\SendWelcomeSms;
+use Modules\User\Listeners\AwardLoyaltyPoints;
+use Modules\Order\Events\OrderStatusChanged;
 use Modules\User\Events\CustomerRegistered;
 use Modules\User\Listeners\SendWelcomeEmail;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
@@ -18,6 +20,9 @@ class EventServiceProvider extends ServiceProvider
         CustomerRegistered::class => [
             SendWelcomeEmail::class,
             SendWelcomeSms::class,
+        ],
+        OrderStatusChanged::class => [
+            AwardLoyaltyPoints::class,
         ],
     ];
 }

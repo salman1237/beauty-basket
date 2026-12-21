@@ -112,3 +112,21 @@ Route::put('profile', [
     'as' => 'admin.profile.update',
     'uses' => 'ProfileController@update',
 ]);
+
+Route::get('loyalty', [
+    'as' => 'admin.loyalty.index',
+    'uses' => 'LoyaltyController@index',
+    'middleware' => 'can:admin.loyalty.index',
+]);
+
+Route::post('loyalty/adjust', [
+    'as' => 'admin.loyalty.adjust',
+    'uses' => 'LoyaltyController@adjust',
+    'middleware' => 'can:admin.loyalty.edit',
+]);
+
+Route::post('loyalty/rates', [
+    'as' => 'admin.loyalty.rates',
+    'uses' => 'LoyaltyController@rates',
+    'middleware' => 'can:admin.loyalty.edit',
+]);

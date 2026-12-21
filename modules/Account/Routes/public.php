@@ -20,6 +20,9 @@ Route::middleware('auth')->group(function () {
     Route::post('account/wishlist/products', 'AccountWishlistProductController@store')->name('account.wishlist.products.store');
     Route::delete('account/wishlist/products/{product}', 'AccountWishlistProductController@destroy')->name('account.wishlist.products.destroy');
 
+    Route::get('account/loyalty', 'AccountLoyaltyController@index')->name('account.loyalty.index');
+    Route::post('account/loyalty/redeem', 'AccountLoyaltyController@redeem')->name('account.loyalty.redeem');
+
     Route::get('account/reviews', 'AccountReviewController@index')->name('account.reviews.index');
 
     Route::get('account/addresses', 'AccountAddressController@index')->name('account.addresses.index');

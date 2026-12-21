@@ -17,7 +17,7 @@ class SidebarExtender extends BaseSidebarExtender
                 $item->icon('fa fa-users');
                 $item->route('admin.users.index');
                 $item->authorize(
-                    $this->auth->hasAccess('admin.users.index') || $this->auth->hasAccess('roles.index')
+                    $this->auth->hasAccess('admin.users.index') || $this->auth->hasAccess('roles.index') || $this->auth->hasAccess('admin.loyalty.index')
                 );
 
                 // users
@@ -26,6 +26,15 @@ class SidebarExtender extends BaseSidebarExtender
                     $item->route('admin.users.index');
                     $item->authorize(
                         $this->auth->hasAccess('admin.users.index')
+                    );
+                });
+
+                // loyalty
+                $item->item(trans('user::sidebar.loyalty'), function (Item $item) {
+                    $item->weight(15);
+                    $item->route('admin.loyalty.index');
+                    $item->authorize(
+                        $this->auth->hasAccess('admin.loyalty.index')
                     );
                 });
 

@@ -90,6 +90,10 @@
             </div>
         @endif
 
+        @if (\Modules\User\Loyalty::earnPer100() > 0)
+            <p class="loyalty-earn">{{ trans('storefront::loyalty.earn_up_to', ['points' => \Modules\User\Loyalty::pointsFor($item->selling_price->amount())]) }}</p>
+        @endif
+
         <template x-if="savingAmount > 0">
             <span class="save-chip" x-text="trans('storefront::product.save_amount', { amount: formatCurrency(savingAmount) })"></span>
         </template>

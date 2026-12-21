@@ -13,4 +13,8 @@ return [
         'edit' => 'user::permissions.roles.edit',
         'destroy' => 'user::permissions.roles.destroy',
     ],
+    'admin.loyalty' => [
+        'index' => 'user::permissions.loyalty.index',
+        'edit' => 'user::permissions.loyalty.edit',
+    ],
 ];

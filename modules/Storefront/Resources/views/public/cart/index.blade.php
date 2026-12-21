@@ -35,6 +35,10 @@
 @endsection
 
 @push('globals')
+    <script>
+        FleetCart.langs['storefront::loyalty.earn_up_to'] = '{{ trans('storefront::loyalty.earn_up_to') }}';
+    </script>
+
     @vite([
         'modules/Storefront/Resources/assets/public/sass/pages/cart/main.scss',  
         'modules/Storefront/Resources/assets/public/js/pages/cart/main.js',

@@ -13,4 +13,8 @@ return [
         'edit' => 'Edit Roles',
         'destroy' => 'Delete Roles',
     ],
+    'loyalty' => [
+        'index' => 'View Loyalty Points',
+        'edit' => 'Adjust Loyalty Points',
+    ],
 ];

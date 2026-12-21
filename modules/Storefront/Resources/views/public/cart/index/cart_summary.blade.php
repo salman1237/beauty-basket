@@ -13,6 +13,10 @@
                         <span x-text="formatCurrency($store.state.cartSubTotal)"></span>
                     </li>
                 </ul>
+
+                @if (\Modules\User\Loyalty::earnPer100() > 0)
+                    <p class="loyalty-earn" x-text="trans('storefront::loyalty.earn_up_to', { points: Math.floor($store.state.cartSubTotal / 100) * {{ \Modules\User\Loyalty::earnPer100() }} })"></p>
+                @endif
             </div>
 
             <div class="order-summary-bottom">

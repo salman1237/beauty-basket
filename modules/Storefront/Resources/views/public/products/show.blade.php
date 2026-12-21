@@ -159,6 +159,7 @@
     
     <script>
         FleetCart.langs['storefront::product.left_in_stock'] = '{{ trans('storefront::product.left_in_stock') }}';
+        FleetCart.langs['storefront::loyalty.earn_up_to'] = '{{ trans('storefront::loyalty.earn_up_to') }}';
         FleetCart.langs['storefront::product.save_amount'] = '{{ trans('storefront::product.save_amount') }}';
         FleetCart.langs['storefront::product.reviews'] = '{{ trans("storefront::product.reviews") }}';
         FleetCart.langs['storefront::product.review_submitted'] = '{{ trans("storefront::product.review_submitted") }}';
