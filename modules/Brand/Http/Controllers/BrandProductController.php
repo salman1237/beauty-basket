@@ -33,6 +33,7 @@ class BrandProductController
 
         return view('storefront::public.products.index', [
             'brandName' => $brand->name,
+            'brandTagline' => $brand->tagline,
             'brandBanner' => $brand->banner->path,
         ]);
     }

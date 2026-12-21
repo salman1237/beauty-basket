@@ -49,6 +49,10 @@
 
 
                 <div class="product-search-right">
+                    @if (filled($brandTagline ?? null))
+                        <p class="brand-tagline">{{ $brandTagline }}</p>
+                    @endif
+
                     <template x-if="brandBanner">
                         <div class="d-none d-lg-block categories-banner">
                             <img :src="brandBanner" alt="Brand banner">

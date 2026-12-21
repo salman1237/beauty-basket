@@ -17,6 +17,14 @@
                                         <img src="{{ asset('build/assets/image-placeholder.png') }}" class="image-placeholder" alt="Brand image">
                                     @endif
                                 </a>
+
+                                <a href="{{ $brand->url() }}" class="brand-name">
+                                    <strong>{{ $brand->name }}</strong>
+
+                                    @if (filled($brand->tagline))
+                                        <small>{{ $brand->tagline }}</small>
+                                    @endif
+                                </a>
                             </div>
                         @endforeach
                     </div>

@@ -3,6 +3,7 @@
         <div class="navigation-inner">
             @include('storefront::public.layouts.navigation.category_menu')
             @include('storefront::public.layouts.navigation.primary_menu')
+            @include('storefront::public.layouts.navigation.brands_panel')
         </div>
     </div>
 </section>

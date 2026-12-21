@@ -27,7 +27,7 @@ class Brand extends Model implements Sitemapable
      *
      * @var array
      */
-    public $translatedAttributes = ['name'];
+    public $translatedAttributes = ['name', 'tagline'];
     /**
      * The relations to eager load on every query.
      *

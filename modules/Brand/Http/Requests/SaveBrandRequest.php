@@ -25,6 +25,7 @@ class SaveBrandRequest extends Request
     {
         return [
             'name' => ['required'],
+            'tagline' => ['nullable', 'string', 'max:255'],
             'slug' => $this->getSlugRules(),
         ];
     }

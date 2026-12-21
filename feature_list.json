@@ -116,8 +116,8 @@
       "priority": "P0",
       "behavior": "Brands have logo, banner and tagline; /brands index and header Brands panel list them; brand pages show product grid and filters",
       "verification": "bash scripts/verify.sh full  # + http_check '/brands' 200",
-      "state": "active",
-      "evidence": ""
+      "state": "passing",
+      "evidence": "2026-12-21: Pest BrandTaglineTest; verify.sh full OK (/brands and /brands/glowdora/products show tagline; header panel present); Chromium: panel lists 4 brands with taglines, brand page shows tagline + banner + 5 product cards (scripts/e2e/brands.mjs). Admin tagline field added to brand form."
     },
     {
       "id": "F11",
@@ -125,7 +125,7 @@
       "priority": "P0",
       "behavior": "Listing filters: price slider, categories with counts, brand, rating, shade/colour, skin concern, skin type; active-filter chips, Clear filters, sort options, result count",
       "verification": "bash scripts/verify.sh full  # + http_check '/products?sort=price_low_to_high' 200 and filter params 200",
-      "state": "not_started",
+      "state": "active",
       "evidence": ""
     },
     {

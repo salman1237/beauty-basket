@@ -60,19 +60,24 @@ class DemoCatalogueCommand extends Command
         $out = [];
 
         foreach ([
-            'glowdora' => ['Glowdora', 'গ্লোডোরা', '#d6336c'],
-            'seoulskin-lab' => ['SeoulSkin Lab', 'সিওলস্কিন ল্যাব', '#2b8a8a'],
-            'velvet-luxe' => ['Velvet Luxe', 'ভেলভেট লাক্স', '#7b2d4a'],
-            'stridepro' => ['StridePro', 'স্ট্রাইডপ্রো', '#2d3a8c'],
-        ] as $slug => [$en, $bn, $colour]) {
+            'glowdora' => ['Glowdora', 'গ্লোডোরা', '#d6336c', 'Everyday glow, made simple', 'প্রতিদিনের উজ্জ্বলতা'],
+            'seoulskin-lab' => ['SeoulSkin Lab', 'সিওলস্কিন ল্যাব', '#2b8a8a', 'Science-led K-beauty skincare', 'বিজ্ঞানভিত্তিক কে-বিউটি স্কিনকেয়ার'],
+            'velvet-luxe' => ['Velvet Luxe', 'ভেলভেট লাক্স', '#7b2d4a', 'Bold colour, velvet finish', 'গাঢ় রঙ, মখমলি ফিনিশ'],
+            'stridepro' => ['StridePro', 'স্ট্রাইডপ্রো', '#2d3a8c', 'Comfort that keeps moving', 'আরামদায়ক প্রতিটি পদক্ষেপ'],
+        ] as $slug => [$en, $bn, $colour, $taglineEn, $taglineBn]) {
             $brand = Brand::where('slug', $slug)->first();
 
             if (! $brand) {
-                $brand = Brand::create(['slug' => $slug, 'is_active' => 1, 'en' => ['name' => $en], 'bn' => ['name' => $bn]]);
+                $brand = Brand::create(['slug' => $slug, 'is_active' => 1, 'en' => ['name' => $en, 'tagline' => $taglineEn], 'bn' => ['name' => $bn, 'tagline' => $taglineBn]]);
                 $brand->syncFiles([
                     'logo' => [$this->image("demo/brand-{$slug}.svg", $en, $colour, 240, 120)->id],
                     'banner' => [$this->image("demo/brand-{$slug}-banner.svg", $en, $colour, 1200, 300)->id],
                 ]);
+            }
+
+            if (blank(DB::table('brand_translations')->where(['brand_id' => $brand->id, 'locale' => 'en'])->value('tagline'))) {
+                DB::table('brand_translations')->where(['brand_id' => $brand->id, 'locale' => 'en'])->update(['tagline' => $taglineEn]);
+                DB::table('brand_translations')->where(['brand_id' => $brand->id, 'locale' => 'bn'])->update(['tagline' => $taglineBn]);
             }
 
             $out[$slug] = $brand->id;
