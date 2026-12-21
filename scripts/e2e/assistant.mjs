@@ -1,0 +1,18 @@
+import { chromium } from 'playwright';
+const base = process.env.BASE || 'http://localhost:8001';
+const b = await chromium.launch();
+const p = await b.newPage();
+const errs = []; p.on('pageerror', e => errs.push(String(e)));
+await p.goto(base + '/en', { waitUntil: 'networkidle' });
+await p.click('.bb-assistant-fab');
+await p.fill('.bb-assistant-panel input', 'vitamin serum');
+await p.click('.bb-assistant-panel button[type=submit]');
+await p.waitForSelector('.bb-msg-bot', { timeout: 15000 });
+console.log('bot reply:', (await p.textContent('.bb-msg-bot p')).trim());
+console.log('product links:', await p.locator('.bb-msg-bot a').count());
+await p.fill('.bb-assistant-panel input', 'zzzqqq nothing');
+await p.click('.bb-assistant-panel button[type=submit]');
+await p.waitForFunction(() => document.querySelectorAll('.bb-msg-bot').length === 2);
+console.log('no-match reply:', (await p.locator('.bb-msg-bot p').nth(1).textContent()).trim());
+console.log('errors', errs.length ? errs : 'none');
+await b.close();

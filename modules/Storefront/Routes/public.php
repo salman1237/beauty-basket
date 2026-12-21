@@ -23,3 +23,6 @@ Route::get('flash-deals/{slug}', 'FlashDealController@show')->name('flash_deals.
 // Order tracking (F14): look up by order number + phone, rate limited, generic not-found
 Route::get('track-order', 'OrderTrackingController@create')->name('track_order.create');
 Route::post('track-order', 'OrderTrackingController@show')->name('track_order.show')->middleware(['throttle:10,1', \Spatie\Honeypot\ProtectAgainstSpam::class]);
+
+// Shopping assistant (F21): disabled by default, rate limited, reads catalogue/FAQ text only
+Route::post('assistant/ask', 'AssistantController@ask')->name('assistant.ask')->middleware('throttle:15,1');

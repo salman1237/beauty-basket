@@ -93,6 +93,7 @@
             @include('storefront::public.layouts.footer')
             @include('storefront::public.layouts.mini_bag')
             @include('storefront::public.layouts.quick_view')
+            @include('storefront::public.layouts.assistant')
 
             <div
                 class="overlay"

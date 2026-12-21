@@ -50,3 +50,6 @@ See `docs/Workflow.md`. Hooks block destructive commands and edits to protected 
 
 ## D-009 Bangla font (F19)
 Added `@fontsource/noto-sans-bengali` (OFL licence, self-hosted, no network calls at runtime, Bengali subset only downloaded when a page uses Bengali glyphs) so Bangla renders even on devices without a Bangla system font. The font stack is `<display font>, "Noto Sans Bengali", sans-serif`.
+
+## D-010 Shopping assistant (F21)
+No new package: the Claude Messages API is called with Laravel's HTTP client, only when `ASSISTANT_ENABLED=true` and a key is set. Without a key the assistant is catalogue search only. Prompt context is limited to store facts, matched products and FAQs; the key lives in the environment, never in the repo.

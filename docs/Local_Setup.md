@@ -56,3 +56,6 @@ The old one-off "fix media paths in `files.path`" script is retired; it was spec
 
 ### After changing translations or running new migrations
 Run `php artisan optimize:clear`, otherwise stale caches can keep serving English strings on `/bn` pages. New admin permissions are granted to the first (Admin) role by migrations (see `modules/User/Database/Migrations/*grant_new_permissions*`); other roles must be ticked in the Roles screen.
+
+### Optional shopping assistant (F21)
+Off by default. Set `ASSISTANT_ENABLED=true` in the environment to show the chat widget. With no `ANTHROPIC_API_KEY` it answers from catalogue/FAQ search only and makes no external call. With a key it sends only the visitor's question plus matched product names, prices and FAQ text to the Claude API (never account, order or contact data). The route `assistant/ask` is rate limited (15/min). Optional `ASSISTANT_MODEL` overrides the default model.

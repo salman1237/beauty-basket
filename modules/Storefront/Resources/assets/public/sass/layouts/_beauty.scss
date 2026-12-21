@@ -1040,3 +1040,65 @@ html[data-theme="dark"] {
 html[data-theme="dark"] .header-logo img {
     filter: invert(1) hue-rotate(180deg);
 }
+
+// Shopping assistant widget
+.bb-assistant {
+    position: fixed;
+    inset-block-end: 16px;
+    inset-inline-start: 16px;
+    z-index: 1040;
+
+    .bb-assistant-fab {
+        width: 48px;
+        height: 48px;
+        border: 0;
+        border-radius: 50%;
+        background: var(--color-primary);
+        color: var(--color-white);
+        font-size: 24px;
+    }
+
+    .bb-assistant-panel {
+        position: absolute;
+        inset-block-end: 60px;
+        inset-inline-start: 0;
+        width: min(340px, 92vw);
+        padding: 14px;
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        background: var(--color-white);
+        color: var(--color-black);
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+    }
+
+    .bb-assistant-note {
+        font-size: 11px;
+        color: var(--color-gray);
+    }
+
+    .bb-assistant-log {
+        max-height: 240px;
+        margin-bottom: 8px;
+        overflow-y: auto;
+    }
+
+    .bb-msg {
+        margin-bottom: 8px;
+        font-size: 13px;
+
+        &.bb-msg-me {
+            text-align: end;
+            font-weight: 600;
+        }
+
+        ul {
+            margin: 4px 0 0;
+            padding-inline-start: 18px;
+        }
+    }
+
+    form {
+        display: flex;
+        gap: 6px;
+    }
+}

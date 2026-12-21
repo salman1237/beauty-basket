@@ -215,8 +215,8 @@
       "priority": "P2",
       "behavior": "Optional AI shopping assistant answers product and delivery questions from catalogue/FAQ data via a rate-limited server route",
       "verification": "vendor/bin/pest --filter=Assistant   # requires dev dependencies",
-      "state": "active",
-      "evidence": "started"
+      "state": "passing",
+      "evidence": "Pest AssistantTest (5: disabled by default, catalogue-only with no external call, AI request carries only question+catalogue context and no emails, AI failure falls back); verify full OK; Chromium assistant.mjs on temp server with ASSISTANT_ENABLED=true: widget opens, question returns product links, no JS errors; route 419/404 when disabled"
     },
     {
       "id": "F22",
@@ -224,8 +224,8 @@
       "priority": "P0",
       "behavior": "Shoes have size and colour variations with per-size stock, a size chart modal, and size/colour filters",
       "verification": "bash scripts/verify.sh full  # + http_check on a seeded shoe product for 'Size Chart'",
-      "state": "not_started",
-      "evidence": ""
+      "state": "active",
+      "evidence": "started"
     },
     {
       "id": "F23",

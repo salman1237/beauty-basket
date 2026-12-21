@@ -36,6 +36,14 @@ return [
         'secret' => env('STRIPE_SECRET'),
     ],
 
+    // Optional shopping assistant (F21). Off unless ASSISTANT_ENABLED=true. With no key it answers from
+    // catalogue search only and never calls an external service.
+    'assistant' => [
+        'enabled' => (bool) env('ASSISTANT_ENABLED', false),
+        'key' => env('ANTHROPIC_API_KEY'),
+        'model' => env('ASSISTANT_MODEL', 'claude-haiku-5-5'),
+    ],
+
     'paytm' => [
         'env' => env('PAYTM_ENVIRONMENT'),
         'merchant_id' => env('PAYTM_MERCHANT_ID'),
