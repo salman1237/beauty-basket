@@ -163,6 +163,29 @@ class QueryStringFilter
     }
 
 
+    /** Size labels (comma separated): products with an in-stock variant in any of those sizes. */
+    public function size($query, $labels)
+    {
+        $labels = array_filter(is_array($labels) ? $labels : explode(',', $labels));
+
+        $uids = VariationValue::whereHas('variation', fn ($q) => $q->where('type', 'text')->whereHas('translations', fn ($t) => $t->whereIn(\Illuminate\Support\Facades\DB::raw('LOWER(name)'), \Modules\Product\Filters\Facets::SIZE_NAMES)))
+            ->whereHas('translations', fn ($q) => $q->whereIn('label', $labels))
+            ->pluck('uid');
+
+        $query->whereHas('variants', function ($variantQuery) use ($uids) {
+            $variantQuery->where('is_active', true)->where('in_stock', true)->where(function ($q) use ($uids) {
+                foreach ($uids as $uid) {
+                    $q->orWhere('uids', 'LIKE', "%{$uid}%");
+                }
+
+                if ($uids->isEmpty()) {
+                    $q->whereRaw('1 = 0');
+                }
+            });
+        });
+    }
+
+
     public function category($query, $slug)
     {
         $query->whereHas('categories', function ($categoryQuery) use ($slug) {

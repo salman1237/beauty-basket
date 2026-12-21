@@ -37,4 +37,12 @@ return [
     'section_popular_brands' => "Popular Brands",
     'section_dermatologist' => "Dermatologist banner",
     'section_promo_tiles' => "Promo tiles",
+    'size_chart' => 'Size Chart',
+    'size_chart_title' => 'Shoe size chart',
+    'size_chart_note' => 'Measure your foot from heel to longest toe. If you are between sizes, choose the larger one.',
+    'size_eu' => 'EU',
+    'size_uk' => 'UK',
+    'size_us' => 'US',
+    'size_cm' => 'Foot length (cm)',
+    'size_close' => 'Close',
 ];

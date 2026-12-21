@@ -148,6 +148,7 @@
             </div>
         </div>
     </section>
+    @include('storefront::public.products.show.size_chart')
 @endsection
 
 @push('globals')

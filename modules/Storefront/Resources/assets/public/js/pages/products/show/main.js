@@ -390,30 +390,18 @@ Alpine.data("ProductShow", ({ product, variant, reviewCount, avgRating }) => ({
     },
 
     isVariationValueEnabled(variationUid, variationIndex, valueUid) {
-        // check if enabled first variation values
-        if (variationIndex === 0) {
-            return this.doesVariantExist(valueUid);
-        }
+        // A value is selectable while some in-stock variant combines it with the other selected values
+        // (so picking a colour greys out sizes that are sold out in that colour, and vice versa).
+        const others = Object.entries(this.cartItemForm.variations)
+            .filter(([uid]) => uid !== variationUid)
+            .map(([, valueUid]) => valueUid);
 
-        // check if enabled variation values between first and last variation
-        if (
-            variationIndex > 0 &&
-            variationIndex < this.product.variations.length - 1
-        ) {
-            return this.doesVariantExist(valueUid);
-        }
+        const wanted = [...others, valueUid];
 
-        // check if enabled last variation values
-        if (variationIndex === this.product.variations.length - 1) {
-            const variations = this.cartItemForm.variations;
-            const valueUids = Object.values(variations).filter(
-                (uid) => uid !== variations[variationUid]
-            );
-
-            valueUids.push(valueUid);
-
-            return this.doesVariantExist(valueUids.sort().join("."));
-        }
+        return this.product.variants.some(
+            ({ uids, is_out_of_stock }) =>
+                !is_out_of_stock && wanted.every((uid) => uids.split(".").includes(uid))
+        );
     },
 
     setActiveVariationsValue() {

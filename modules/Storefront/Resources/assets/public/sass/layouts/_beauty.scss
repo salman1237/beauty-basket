@@ -1102,3 +1102,47 @@ html[data-theme="dark"] .header-logo img {
         gap: 6px;
     }
 }
+
+// Size filter + size chart
+.facet-sizes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+
+    .facet-size {
+        min-width: 40px;
+        padding: 4px 8px;
+        border: 1px solid var(--border-color-5);
+        border-radius: 6px;
+        background: var(--color-white);
+        color: var(--color-black);
+        font-size: 13px;
+
+        &.active {
+            border-color: var(--color-primary);
+            background: var(--color-primary);
+            color: var(--color-white);
+        }
+    }
+}
+
+.size-chart-link {
+    margin-inline-start: 12px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-primary);
+    font-size: 13px;
+    text-decoration: underline;
+}
+
+.size-chart-modal {
+    .modal-content {
+        background: var(--color-white);
+        color: var(--color-black);
+    }
+
+    .table {
+        color: var(--color-black);
+    }
+}

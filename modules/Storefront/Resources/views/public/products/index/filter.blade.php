@@ -114,6 +114,26 @@
             </div>
         </template>
 
+        <template x-if="facets.sizes.length">
+            <div class="filter-section">
+                <h6>{{ trans('storefront::products.size') }}</h6>
+
+                <div class="facet-sizes">
+                    <template x-for="size in facets.sizes" :key="size.label">
+                        <button
+                            type="button"
+                            class="facet-size"
+                            :class="{ active: selectedSizes.includes(size.label) }"
+                            :title="size.label + ' (' + size.count + ')'"
+                            :aria-pressed="selectedSizes.includes(size.label)"
+                            @click="toggleSize(size.label)"
+                            x-text="size.label"
+                        ></button>
+                    </template>
+                </div>
+            </div>
+        </template>
+
         <template x-for="attribute in attributeFilters" :key="attribute.id">
             <div class="filter-section">
                 <h6 x-text="attribute.name"></h6>

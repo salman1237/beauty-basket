@@ -35,6 +35,7 @@ class Facets
             'brands' => $this->brands(),
             'ratings' => $this->ratings(),
             'shades' => $this->shades(),
+            'sizes' => $this->sizes(),
         ];
     }
 
@@ -124,6 +125,34 @@ class Facets
             ->reject(fn ($group, $label) => $label === '')
             ->map(fn ($group, $label) => ['label' => (string) $label, 'hex' => $group->first()->hex, 'count' => $group->pluck('product_id')->unique()->count()])
             ->sortBy('label')->values()->all();
+    }
+
+
+    /** Size-like variation names (text variations); sizes are merged by label across products. */
+    public const SIZE_NAMES = ['size', 'সাইজ'];
+
+
+    public function sizes(): array
+    {
+        $ids = $this->idsExcept(['size']);
+
+        if ($ids->isEmpty()) {
+            return [];
+        }
+
+        $rows = DB::table('product_variations as pv')
+            ->join('variations as v', 'v.id', '=', 'pv.variation_id')
+            ->join('variation_translations as vt', 'vt.variation_id', '=', 'v.id')
+            ->join('variation_values as vv', 'vv.variation_id', '=', 'v.id')
+            ->where('v.type', 'text')->whereIn(DB::raw('LOWER(vt.name)'), self::SIZE_NAMES)->whereIn('pv.product_id', $ids)
+            ->get(['pv.product_id', 'vv.id as value_id']);
+
+        $labels = VariationValue::whereIn('id', $rows->pluck('value_id')->unique())->get()->keyBy('id');
+
+        return $rows->groupBy(fn ($row) => $labels[$row->value_id]->label ?? '')
+            ->reject(fn ($group, $label) => $label === '')
+            ->map(fn ($group, $label) => ['label' => (string) $label, 'count' => $group->pluck('product_id')->unique()->count()])
+            ->sortBy('label', SORT_NATURAL)->values()->all();
     }
 
 

@@ -224,8 +224,8 @@
       "priority": "P0",
       "behavior": "Shoes have size and colour variations with per-size stock, a size chart modal, and size/colour filters",
       "verification": "bash scripts/verify.sh full  # + http_check on a seeded shoe product for 'Size Chart'",
-      "state": "active",
-      "evidence": "started"
+      "state": "passing",
+      "evidence": "verify full OK incl. http_check 'Size Chart' + size-chart-modal on urban-runner-sneaker; Pest ShoeSizesTest; Chromium shoes.mjs: size facets 38-42, size 40 filter 15->2 cards, chip, combines with colour filter, size chart modal 10 rows opens/closes (Esc), per-size/colour stock greys out sold-out combos (1,1,0 per colour), shade picker/quick view regression OK"
     },
     {
       "id": "F23",
@@ -233,8 +233,8 @@
       "priority": "P0",
       "behavior": "Checkout validates BD mobile numbers (01[3-9]XXXXXXXX), supports Buy Now, and shows a free-shipping progress bar",
       "verification": "vendor/bin/pest --filter=CheckoutPhone   # or an equivalent scripted POST check in verify.sh",
-      "state": "not_started",
-      "evidence": ""
+      "state": "active",
+      "evidence": "started"
     },
     {
       "id": "F24",

@@ -26,9 +26,10 @@ Alpine.data(
     }) => ({
         fetchingProducts: false,
         products: { data: [] },
-        facets: { categories: [], brands: [], ratings: [], shades: [] },
+        facets: { categories: [], brands: [], ratings: [], shades: [], sizes: [] },
         selectedBrands: initialBrandSlug ? initialBrandSlug.split(",") : [],
         selectedShades: [],
+        selectedSizes: [],
         selectedRating: null,
         contextBrandSlug: initialBrandSlug,
         contextCategorySlug: initialCategorySlug,
@@ -103,6 +104,14 @@ Alpine.data(
                 })
             );
 
+            this.selectedSizes.forEach((label) =>
+                chips.push({
+                    key: "size:" + label,
+                    label: trans("storefront::products.size_chip", { size: label }),
+                    remove: () => this.toggleSize(label),
+                })
+            );
+
             Object.entries(this.queryParams.attribute || {}).forEach(([slug, values]) =>
                 values.forEach((value) =>
                     chips.push({
@@ -166,6 +175,15 @@ Alpine.data(
             this.fetchProducts({ updateAttributeFilters: false });
         },
 
+        toggleSize(label) {
+            this.selectedSizes = this.selectedSizes.includes(label)
+                ? this.selectedSizes.filter((s) => s !== label)
+                : [...this.selectedSizes, label];
+
+            this.resetPage();
+            this.fetchProducts({ updateAttributeFilters: false });
+        },
+
         resetPage() {
             this.currentPage = 1;
             this.queryParams.page = 1;
@@ -174,6 +192,7 @@ Alpine.data(
         clearFilters() {
             this.selectedBrands = this.contextBrandSlug ? [this.contextBrandSlug] : [];
             this.selectedShades = [];
+            this.selectedSizes = [];
             this.selectedRating = null;
             this.queryParams.attribute = {};
             this.queryParams.variation = {};
@@ -339,6 +358,7 @@ Alpine.data(
                         ...this.queryParams,
                         brand: this.selectedBrands.join(",") || null,
                         shade: this.selectedShades.join(",") || null,
+                        size: this.selectedSizes.join(",") || null,
                         rating: this.selectedRating,
                     })
                 );

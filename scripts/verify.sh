@@ -203,6 +203,9 @@ layer_full() {
     http_check "/" 200 "$sec"
   done
   # F14: order tracking page
+  # F22: shoe size chart + size filter
+  http_check "/products/urban-runner-sneaker" 200 "Size Chart"
+  http_check "/products/urban-runner-sneaker" 200 "size-chart-modal"
   # F20: dark mode toggle + pre-paint theme script
   http_check "/" 200 "theme-toggle"
   http_check "/" 200 "bb-theme"
