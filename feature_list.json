@@ -188,8 +188,8 @@
       "priority": "P2",
       "behavior": "Visitors can request a dermatologist appointment; admin manages the queue; confirmation is sent",
       "verification": "vendor/bin/pest --filter=Appointment   # requires dev dependencies",
-      "state": "active",
-      "evidence": "started"
+      "state": "passing",
+      "evidence": "Pest AppointmentTest; verify full OK incl. /appointments/new; Chromium: request submitted, bad phone rejected, admin queue shows it, confirm works; also fixed missing Admin-role grants for F15/F16/F18 admin pages via migration (e2e admin_pages.mjs: all 200)"
     },
     {
       "id": "F19",
@@ -197,8 +197,8 @@
       "priority": "P0",
       "behavior": "Language switcher toggles English/Bangla; storefront, account and checkout strings exist in bn; Bangla font renders",
       "verification": "bash scripts/verify.sh full  # + http_check '/bn' 200 and lang=\"bn\" in the HTML",
-      "state": "not_started",
-      "evidence": ""
+      "state": "active",
+      "evidence": "started"
     },
     {
       "id": "F20",

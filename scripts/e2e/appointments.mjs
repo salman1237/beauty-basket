@@ -1,0 +1,36 @@
+import { chromium } from 'playwright';
+const base = 'http://localhost:8000';
+const b = await chromium.launch();
+const p = await b.newPage();
+const errs = []; p.on('pageerror', e => errs.push(String(e)));
+await p.goto(base + '/en/appointments/new', { waitUntil: 'networkidle' });
+await p.fill('#ap-name', 'E2E Appointment');
+await p.fill('#ap-phone', '01712345678');
+await p.fill('#ap-email', 'e2e@example.test');
+await p.fill('#ap-concern', 'E2E acne concern');
+const d = new Date(Date.now() + 3 * 864e5).toISOString().slice(0, 16);
+await p.fill('#ap-preferred_at', d);
+await p.click('.appointment-form button[type=submit]');
+await p.waitForLoadState('networkidle');
+console.log('after submit url', p.url());
+console.log('thanks shown', (await p.content()).includes('was received'));
+// bad phone is rejected
+await p.fill('#ap-name', 'Bad Phone'); await p.fill('#ap-phone', '12345'); await p.fill('#ap-concern', 'x'); await p.fill('#ap-preferred_at', d);
+await p.click('.appointment-form button[type=submit]');
+await p.waitForLoadState('networkidle');
+console.log('bad phone rejected', (await p.content()).includes('error-message'));
+// admin queue
+await p.goto(base + '/admin/login', { waitUntil: 'networkidle' });
+await p.fill('input[name=email]', 'admin@beautybasket.test');
+await p.fill('input[name=password]', process.env.ADMIN_PASSWORD);
+await p.click('button[type=submit]');
+await p.waitForLoadState('networkidle');
+await p.goto(base + '/admin/appointments', { waitUntil: 'networkidle' });
+console.log('queue has request', (await p.content()).includes('E2E Appointment'));
+const row = p.locator('.appointment-row', { hasText: 'E2E Appointment' }).first();
+await row.locator('select[name=status]').selectOption('confirmed');
+await row.locator('button[type=submit]').click();
+await p.waitForLoadState('networkidle');
+console.log('confirmed shown', (await p.content()).includes('Appointment updated'));
+console.log('errors', errs.length ? errs : 'none');
+await b.close();
