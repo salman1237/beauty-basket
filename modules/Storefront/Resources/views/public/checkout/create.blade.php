@@ -50,6 +50,7 @@
         FleetCart.stripeEnabled = {{ setting("stripe_enabled") ? 'true' : 'false' }},
         FleetCart.stripeIntegrationType = '{{ setting("stripe_integration_type") }}',
         FleetCart.langs['storefront::checkout.payment_for_order'] = '{{ trans("storefront::checkout.payment_for_order") }}';
+        FleetCart.langs['order::validation.bd_mobile'] = '{{ trans("order::validation.bd_mobile") }}';
         FleetCart.bkashMerchantNumber = '{{ setting("bkash_merchant_number") }}';
         FleetCart.bkashQrImage = '{{ setting("bkash_qr_image") }}';
     </script>

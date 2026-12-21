@@ -227,20 +227,19 @@ Alpine.data(
         },
 
         validatePhone() {
-            const phone = this.form.customer_phone;
+            // Accept +88 / 88 prefixes, spaces and dashes; store the canonical 01XXXXXXXXX form.
+            const phone = String(this.form.customer_phone || "")
+                .replace(/[\s\-()]+/g, "")
+                .replace(/^\+?88(?=01)/, "");
             this.phoneError = null;
-            
-            if (!phone) {
-                this.phoneError = "Phone number is required.";
+
+            // BD mobile format: 01[3-9] followed by 8 digits
+            if (!/^01[3-9]\d{8}$/.test(phone)) {
+                this.phoneError = trans("order::validation.bd_mobile");
                 return false;
             }
-            
-            // BD phone format validation (01 followed by 9 digits)
-            const phoneRegex = /^01[3-9]\d{8}$/;
-            if (!phoneRegex.test(phone)) {
-                this.phoneError = "Please enter a valid 11-digit Bangladeshi phone number (e.g., 017XXXXXXXX).";
-                return false;
-            }
+
+            this.form.customer_phone = phone;
             
             return true;
         },

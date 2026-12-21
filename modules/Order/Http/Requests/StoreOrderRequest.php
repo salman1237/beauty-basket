@@ -31,6 +31,11 @@ class StoreOrderRequest extends Request
         if (!Cart::allItemsAreVirtual() && !$this->input('shipping_method')) {
             throw new CheckoutException(trans('checkout::messages.no_shipping_method'));
         }
+
+        // Store phones in one canonical form (01XXXXXXXXX) so order tracking and SMS match.
+        if (is_string($this->input('customer_phone')) && \Modules\Order\Rules\BangladeshMobile::isValid($this->input('customer_phone'))) {
+            $this->merge(['customer_phone' => \Modules\Order\Rules\BangladeshMobile::normalize($this->input('customer_phone'))]);
+        }
     }
 
 
@@ -44,7 +49,7 @@ class StoreOrderRequest extends Request
         return array_merge(
             [
                 'customer_email' => ['nullable', 'email', $this->emailUniqueRule()],
-                'customer_phone' => ['required'],
+                'customer_phone' => ['required', new \Modules\Order\Rules\BangladeshMobile],
                 'create_an_account' => 'boolean',
                 'password' => 'required_if:create_an_account,1',
                 'ship_to_a_different_address' => 'boolean',

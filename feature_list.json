@@ -153,7 +153,7 @@
       "behavior": "/track-order accepts order number + phone and shows the status timeline with courier name/tracking number; wrong combinations return a generic not-found",
       "verification": "bash scripts/verify.sh full  # + http_check '/track-order' 200",
       "state": "passing",
-      "evidence": "Pest OrderTrackingTest (phone match, timeline, columns); verify full OK; POST /track-order wrong combo returns generic not-found"
+      "evidence": "Pest OrderTrackingTest; verify full OK; Chromium tracking.mjs on a real COD order: admin Shipment box saved courier+tracking, /track-order with +8801712345678 shows timeline with courier, tracking number and Shipped step; wrong phone and unknown order both return the same generic not-found"
     },
     {
       "id": "F15",
@@ -233,8 +233,8 @@
       "priority": "P0",
       "behavior": "Checkout validates BD mobile numbers (01[3-9]XXXXXXXX), supports Buy Now, and shows a free-shipping progress bar",
       "verification": "vendor/bin/pest --filter=CheckoutPhone   # or an equivalent scripted POST check in verify.sh",
-      "state": "active",
-      "evidence": "started"
+      "state": "passing",
+      "evidence": "Pest CheckoutPhoneTest (7 valid/8 invalid formats, normalisation, translated message); verify full OK incl. cart free-shipping-bar; Chromium checkout.mjs: bar 'Add BDT 1,482.00 more' -> 'You have unlocked free delivery!', invalid phone blocked with translated message, valid phone placed a COD order (POST 200 orderId, stored as 01712345678); Buy Now verified earlier (F08)"
     },
     {
       "id": "F24",
@@ -242,8 +242,8 @@
       "priority": "P1",
       "behavior": "Admin has low-stock and near-expiry reports",
       "verification": "bash scripts/verify.sh full  # + admin report route returns 302 (auth) not 500",
-      "state": "not_started",
-      "evidence": ""
+      "state": "active",
+      "evidence": "started"
     },
     {
       "id": "F25",

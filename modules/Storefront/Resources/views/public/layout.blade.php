@@ -59,7 +59,9 @@
                 compareList: {!! $compareList !!},
                 langs: {
                     'storefront::storefront.something_went_wrong': '{{ trans('storefront::storefront.something_went_wrong') }}',
-                    'storefront::layouts.more_results': '{{ trans('storefront::layouts.more_results') }}'
+                    'storefront::layouts.more_results': '{{ trans('storefront::layouts.more_results') }}',
+                    'storefront::beauty.free_shipping_remaining': '{{ trans('storefront::beauty.free_shipping_remaining') }}',
+                    'storefront::beauty.free_shipping_unlocked': '{{ trans('storefront::beauty.free_shipping_unlocked') }}'
                 },
             };
         </script>

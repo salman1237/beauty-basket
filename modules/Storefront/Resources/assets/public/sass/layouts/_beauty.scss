@@ -1146,3 +1146,28 @@ html[data-theme="dark"] .header-logo img {
         color: var(--color-black);
     }
 }
+
+// Free-shipping progress bar
+.free-shipping-bar {
+    margin: 12px 0;
+
+    .free-shipping-text {
+        margin-bottom: 6px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .free-shipping-track {
+        height: 8px;
+        border-radius: 4px;
+        background: var(--color-gray-lite);
+        overflow: hidden;
+
+        span {
+            display: block;
+            height: 100%;
+            background: var(--color-green);
+            transition: width var(--transition-250);
+        }
+    }
+}

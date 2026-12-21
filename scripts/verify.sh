@@ -203,6 +203,8 @@ layer_full() {
     http_check "/" 200 "$sec"
   done
   # F14: order tracking page
+  # F23: free-shipping progress bar markup on cart
+  http_check "/cart" 200 "free-shipping-bar"
   # F22: shoe size chart + size filter
   http_check "/products/urban-runner-sneaker" 200 "Size Chart"
   http_check "/products/urban-runner-sneaker" 200 "size-chart-modal"

@@ -33,4 +33,6 @@ return [
     'size_us' => 'ইউএস',
     'size_cm' => 'পায়ের দৈর্ঘ্য (সেমি)',
     'size_close' => 'বন্ধ করুন',
+    'free_shipping_remaining' => 'ফ্রি ডেলিভারির জন্য আরও :amount যোগ করুন',
+    'free_shipping_unlocked' => 'আপনি ফ্রি ডেলিভারি পেয়েছেন!',
 ];

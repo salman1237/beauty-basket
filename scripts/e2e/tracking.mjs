@@ -1,0 +1,38 @@
+import { chromium } from 'playwright';
+const base = 'http://localhost:8000';
+const orderId = process.env.ORDER_ID || '1';
+const b = await chromium.launch();
+const p = await b.newPage();
+const errs = []; p.on('pageerror', e => errs.push(String(e)));
+await p.goto(base + '/admin/login', { waitUntil: 'networkidle' });
+await p.fill('input[name=email]', process.env.ADMIN_EMAIL || 'admin@beautybasket.test');
+await p.fill('input[name=password]', process.env.ADMIN_PASSWORD);
+await p.click('button[type=submit]');
+await p.waitForLoadState('networkidle');
+await p.goto(`${base}/admin/orders/${orderId}`, { waitUntil: 'networkidle' });
+await p.fill('input[name=courier_name]', 'Pathao Courier');
+await p.fill('input[name=tracking_number]', 'PTH-E2E-1001');
+await p.click('.order-shipment-wrapper button[type=submit]');
+await p.waitForLoadState('networkidle');
+console.log('shipment saved', (await p.content()).includes('Shipment details saved'));
+const track = async (phone) => {
+  await p.goto(base + '/en/track-order', { waitUntil: 'networkidle' });
+  await p.waitForTimeout(1500); // honeypot rejects instant submits
+  await p.fill('#order_number', orderId);
+  await p.fill('#phone', phone);
+  await p.click('.track-order-form button[type=submit]');
+  await p.waitForLoadState('networkidle');
+  return p.content();
+};
+let html = await track('+8801712345678');
+console.log('right phone: timeline', html.includes('track-timeline'), '| courier', html.includes('Pathao Courier'), '| tracking', html.includes('PTH-E2E-1001'), '| shipped step reached', /class="reached">\s*Shipped/.test(html));
+html = await track('01912345678');
+console.log('wrong phone: generic not-found', html.includes('could not find an order'), '| no timeline', !html.includes('track-timeline'));
+html = await track('01712345678');
+console.log('order 99999: n/a');
+await p.goto(base + '/en/track-order', { waitUntil: 'networkidle' });
+await p.waitForTimeout(1500); await p.fill('#order_number', '99999'); await p.fill('#phone', '01712345678');
+await p.click('.track-order-form button[type=submit]'); await p.waitForLoadState('networkidle');
+console.log('missing order: generic not-found', (await p.content()).includes('could not find an order'));
+console.log('errors', errs.length ? errs : 'none');
+await b.close();

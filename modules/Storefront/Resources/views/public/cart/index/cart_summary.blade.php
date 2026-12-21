@@ -19,6 +19,8 @@
                 @endif
             </div>
 
+            @include('storefront::public.partials.free_shipping_bar')
+
             <div class="order-summary-bottom">
                 <a
                     href="{{ route('checkout.create') }}"

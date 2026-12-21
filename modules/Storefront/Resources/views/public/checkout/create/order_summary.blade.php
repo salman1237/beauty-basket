@@ -66,6 +66,8 @@
             @include('storefront::public.checkout.create.coupon')
         </div>
 
+        @include('storefront::public.partials.free_shipping_bar')
+
         <div class="order-summary-middle" :class="{ loading: loadingOrderSummary }">
             <ul class="list-inline order-summary-list">
                 <li>

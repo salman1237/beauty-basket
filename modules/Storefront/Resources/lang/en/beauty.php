@@ -45,4 +45,6 @@ return [
     'size_us' => 'US',
     'size_cm' => 'Foot length (cm)',
     'size_close' => 'Close',
+    'free_shipping_remaining' => 'Add :amount more for free delivery',
+    'free_shipping_unlocked' => 'You have unlocked free delivery!',
 ];
