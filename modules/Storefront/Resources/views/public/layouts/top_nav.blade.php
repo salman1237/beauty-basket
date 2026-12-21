@@ -16,6 +16,18 @@
                             </a>
                         </li>
 
+                        <li>
+                            <button
+                                type="button"
+                                class="theme-toggle"
+                                aria-label="{{ trans('storefront::beauty.toggle_dark_mode') }}"
+                                title="{{ trans('storefront::beauty.toggle_dark_mode') }}"
+                                onclick="(function(){var d=document.documentElement,n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem('bb-theme',n)}catch(e){}})()"
+                            >
+                                <i class="las la-adjust"></i>
+                            </button>
+                        </li>
+
                         @if (is_multilingual())
                             <div
                                 x-data="{

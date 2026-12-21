@@ -21,6 +21,17 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="{{ font_url(setting('storefront_display_font', 'Poppins')) }}" rel="stylesheet">
 
+        <script>
+            // Apply the saved (or OS) theme before first paint to avoid a light flash.
+            (function () {
+                try {
+                    var saved = localStorage.getItem('bb-theme');
+                    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+                    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+                } catch (e) {}
+            })();
+        </script>
+
         @include('storefront::public.partials.variables')
 
         @vite([

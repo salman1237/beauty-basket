@@ -203,6 +203,9 @@ layer_full() {
     http_check "/" 200 "$sec"
   done
   # F14: order tracking page
+  # F20: dark mode toggle + pre-paint theme script
+  http_check "/" 200 "theme-toggle"
+  http_check "/" 200 "bb-theme"
   # F19: Bangla locale
   http_check "/bn" 200 "lang=\"bn\""
   http_check "/bn/cart" 200 "আমার কার্ট"

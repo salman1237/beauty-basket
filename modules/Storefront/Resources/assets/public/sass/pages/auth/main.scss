@@ -120,7 +120,7 @@ body {
                 display: block;
                 width: 13px;
                 height: 13px;
-                background: #fff;
+                background: var(--color-white);
                 box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 5px 0px;
                 border-radius: 4px;
                 transform: translateX(-50%) rotate(130deg);
@@ -135,7 +135,7 @@ body {
                 content: "";
                 width: 30px;
                 height: 9px;
-                background: #fff;
+                background: var(--color-white);
                 position: absolute;
                 bottom: -14px;
                 left: 50%;
@@ -509,7 +509,7 @@ body {
                         display: flex;
                         align-items: center;
                         justify-content: center;
-                        background: #fff;
+                        background: var(--color-white);
                         border-radius: var(--default-border-radius);
                         padding: 13px;
                         text-decoration: none;
@@ -1428,5 +1428,27 @@ body {
                 }
             }
         }
+    }
+}
+
+// Dark mode for the standalone auth pages (they define their own palette)
+html[data-theme="dark"] {
+    --color-dark: #f2f2f5;
+    --color-dark-2: #b4b4bf;
+    --color-dark-3: #a8a8b4;
+    --color-light: #15161c;
+    --color-border: #30323d;
+    --color-red: #ff8f84;
+    --color-primary: #f06595;
+    color-scheme: dark;
+
+    body {
+        background: #15161c;
+        color: #f2f2f5;
+    }
+
+    .dropdown span,
+    .dropdown .dropdown-toggle {
+        color: #f2f2f5;
     }
 }

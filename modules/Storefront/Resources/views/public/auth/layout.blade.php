@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html>
     <head>
+        <script>
+            (function () {
+                try {
+                    var saved = localStorage.getItem('bb-theme');
+                    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+                    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+                } catch (e) {}
+            })();
+        </script>
         <base href="{{ url('/') }}">
         <meta charset="UTF-8">
         <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">

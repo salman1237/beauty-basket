@@ -206,8 +206,8 @@
       "priority": "P2",
       "behavior": "Dark mode toggle persists the choice and respects prefers-color-scheme; contrast >= 4.5:1",
       "verification": "manual contrast check recorded in evidence + bash scripts/verify.sh full",
-      "state": "active",
-      "evidence": "started"
+      "state": "passing",
+      "evidence": "Chromium dark_mode.mjs: OS dark -> data-theme=dark, toggle flips and persists across reload (localStorage), saved choice beats OS; automated WCAG contrast audit of /en, product, cart, listing, login, track-order in dark: 0 failures below 4.5:1 (3:1 large text) after fixes (dark primary #f06595 = 6.0:1 on #15161c); verify full OK"
     },
     {
       "id": "F21",
@@ -215,8 +215,8 @@
       "priority": "P2",
       "behavior": "Optional AI shopping assistant answers product and delivery questions from catalogue/FAQ data via a rate-limited server route",
       "verification": "vendor/bin/pest --filter=Assistant   # requires dev dependencies",
-      "state": "not_started",
-      "evidence": ""
+      "state": "active",
+      "evidence": "started"
     },
     {
       "id": "F22",
