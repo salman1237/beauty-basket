@@ -3,11 +3,12 @@
 Session log. **Read at the start, update at the end.** Newest entry first. Keep it short: state, not story.
 
 ## Current state (2026-12-21)
-- **Active feature:** none yet. Promote the next item per `docs/Gap_Analysis.md` §4 (order: F00 -> H2 -> F01 -> F02..F04 -> F05..F08 ...).
+- **Active feature:** none (H2, H7 done). Next: F01. Promote the next item per `docs/Gap_Analysis.md` §4 (order: F00 -> H2 -> F01 -> F02..F04 -> F05..F08 ...).
 - **Environment:** app runs locally against the legacy DB `skoder_fleet_raahaan` (98 tables, 116 products) via the throwaway MariaDB user in `scripts/env.local.sh`. A clean `beauty_basket` DB does not exist yet (ticket F25).
 - **Not verified yet:** Pest tests (dev dependencies not installed), production deploy path, `public/build` rebuild (`npm run build` never run in this repo copy).
 
 ## Done
+- 2026-12-21 (Linux box): installed PHP 8.3, MariaDB, Composer; `composer install`, `npm ci && npm run build`; clean `beauty_basket` DB migrated + seeded (admin created via Install classes, BD districts seeded). **H2 and H7 passing.**
 - Project runs locally (XAMPP MariaDB + `php artisan serve`), storefront and admin login return 200.
 - Harness pack created from the "Working with coding agents" workshop: CLAUDE.md router, AGENTS.md, `docs/*`, `feature_list.json`, `DECISIONS.md`, `init.sh`, `scripts/verify.sh`, `.claude/` settings + hooks + skills + reviewer.
 - Explored the codebase (38 modules, previous BD customisations) and perfectobd.com; wrote `docs/Gap_Analysis.md` and `docs/Design_Reference.md` with screenshots.

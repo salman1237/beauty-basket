@@ -75,7 +75,7 @@ layer_static() {
 
   # Repo hygiene: forbidden files must never be tracked or staged
   if in_git; then
-    tracked=$(git ls-files | grep -E '(^|/)\.env($|\.[^e])|\.sql$|\.zip$|(^|/)error_log$|^storage/app/public/.+|^vendor/|^node_modules/|^public/build/' | head -5)
+    tracked=$(git ls-files | grep -v '^storage/app/public/\.gitignore$' | grep -E '(^|/)\.env($|\.[^e])|\.sql$|\.zip$|(^|/)error_log$|^storage/app/public/.+|^vendor/|^node_modules/|^public/build/' | head -5)
     if [ -n "$tracked" ]; then
       fail "forbidden files are tracked by git" "$(echo "$tracked" | tr '\n' ' ')" "git rm --cached <file> and make sure .gitignore covers it (docs/Risks.md R-4)"
     else
@@ -151,6 +151,7 @@ layer_full() {
   http_check "/admin/login" 200 "login"
   http_check "/bd-districts" 200 "Dhaka"
   http_check "/cart" 200
+  http_check "/cpanel-setup" 404
   # Soft-404 (known defect H7): unknown URLs currently return 200 with a "Page Not Found" body.
   # Warning until feature H7 is `passing` in feature_list.json, then a hard failure (the check turns itself on).
   if node -e 'const f=JSON.parse(require("fs").readFileSync("feature_list.json","utf8")).features.find(x=>x.id==="H7");process.exit(f&&f.state==="passing"?0:1)' 2>/dev/null; then

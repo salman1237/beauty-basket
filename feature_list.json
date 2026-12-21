@@ -17,8 +17,8 @@
       "priority": "P0",
       "behavior": "GET /cpanel-setup returns 404 and check_logo.php is removed; the old behaviour (storage:link, cache clear) is available only as an authenticated admin action or a documented CLI command",
       "verification": "bash scripts/verify.sh full  # with http_check '/cpanel-setup' 404 added",
-      "state": "not_started",
-      "evidence": ""
+      "state": "passing",
+      "evidence": "2026-12-21: bash scripts/verify.sh full -> VERIFY OK; GET /cpanel-setup -> 404; check_logo.php removed; CLI alternative in docs/Local_Setup.md"
     },
     {
       "id": "H7",
@@ -26,8 +26,8 @@
       "priority": "P0",
       "behavior": "Unknown storefront URLs and missing products/categories/brands return HTTP 404 while still rendering the branded 404 page (today they return 200: a soft-404 that harms SEO)",
       "verification": "bash scripts/verify.sh full  # the 404 checks become hard failures once this item is passing",
-      "state": "not_started",
-      "evidence": ""
+      "state": "passing",
+      "evidence": "2026-12-21: bash scripts/verify.sh full -> VERIFY OK; unknown URL, /products/<missing>, /brands/<missing> -> 404 with branded page (Handler.php)"
     },
     {
       "id": "F01",

@@ -45,3 +45,11 @@ App `8000`, MariaDB `3306`. Change the app port with `PORT=8080 bash scripts/ser
 
 ## Admin access
 The admin login is `/admin/login`. Credentials live in the DB (legacy data); create a fresh admin for Beauty Basket through the installer. Never write credentials into docs or commits.
+
+## Deploy helpers (replaces the removed `/cpanel-setup` route, H2)
+Run these from a shell on the server, never through an HTTP route:
+```bash
+php artisan optimize:clear     # caches
+php artisan storage:link       # public/storage symlink
+```
+The old one-off "fix media paths in `files.path`" script is retired; it was specific to the RAAHAAN migration.
