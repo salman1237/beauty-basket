@@ -574,3 +574,213 @@
         max-width: 900px;
     }
 }
+
+// Beauty Basket home sections
+.bb-section {
+    padding-block: 24px;
+
+    .bb-section-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-bottom: 16px;
+
+        h2 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        a {
+            color: var(--color-primary);
+            font-weight: 600;
+        }
+    }
+}
+
+.bb-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 16px;
+}
+
+.bb-hero {
+    padding-block: 32px;
+
+    .bb-hero-inner {
+        padding: 48px 32px;
+        border-radius: 16px;
+        background: linear-gradient(120deg, var(--color-primary) 0%, var(--color-primary-alpha-80) 100%);
+        color: #fff;
+
+        h1 {
+            max-width: 560px;
+            font-size: 36px;
+        }
+
+        .btn {
+            margin-top: 12px;
+            background: #fff;
+            color: var(--color-primary);
+        }
+    }
+}
+
+.bb-tile-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0;
+
+    li a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 150px;
+        height: 70px;
+        padding: 8px;
+        border: 1px solid #eee;
+        border-radius: 10px;
+        background: #fff;
+        font-weight: 600;
+    }
+
+    img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+    }
+}
+
+.bb-best-sellers {
+    background: var(--color-primary-alpha-10);
+}
+
+.bb-circles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin: 0;
+
+    a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        width: 110px;
+        color: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        text-align: center;
+    }
+
+    .bb-circle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 88px;
+        height: 88px;
+        overflow: hidden;
+        border-radius: 50%;
+        background: var(--color-primary-alpha-15);
+        color: var(--color-primary);
+        font-size: 28px;
+        font-weight: 700;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+}
+
+.bb-offer-cards {
+    margin-bottom: 16px;
+}
+
+.bb-brand-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+
+    .bb-brand-card {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 16px;
+        border: 1px solid #eee;
+        border-radius: 12px;
+        color: inherit;
+
+        img {
+            max-height: 48px;
+            max-width: 140px;
+            object-fit: contain;
+            object-position: left;
+        }
+
+        small {
+            opacity: 0.7;
+        }
+    }
+}
+
+.bb-derm-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 32px;
+    border-radius: 16px;
+    background: #2b2b3a;
+    color: #fff;
+
+    h2 {
+        margin: 0 0 6px;
+        color: #fff;
+    }
+
+    p {
+        margin: 0;
+        opacity: 0.85;
+    }
+}
+
+.bb-promo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+
+    @media (max-width: 767px) {
+        grid-template-columns: 1fr;
+    }
+
+    .bb-promo-tile {
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        min-height: 180px;
+        overflow: hidden;
+        border-radius: 14px;
+        background: var(--color-primary-alpha-30);
+        color: #fff;
+        font-size: 20px;
+        font-weight: 700;
+
+        img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        span {
+            position: relative;
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.55));
+        }
+    }
+}

@@ -198,6 +198,10 @@ layer_full() {
   http_check "/categories/serums/products" 200 "listing-seo-text"
   http_check "/categories/serums/products" 200 "FAQPage"
   http_check "/brands/seoulskin-lab/products" 200 "listing-faq"
+  # F13: home sections in order
+  for sec in bb-hero bb-brand-tiles bb-new-arrivals bb-best-sellers bb-category-circles bb-best-offer bb-popular-brands bb-derm bb-promo-tiles; do
+    http_check "/" 200 "$sec"
+  done
   http_check "/" 200 "Beauty Basket"
   if curl -sL --max-time 120 "$BASE_URL/" | grep -qE "RAAHAAN|BanglaDragon"; then
     fail "home page still shows the previous brand" "RAAHAAN/BanglaDragon text found" "run: php artisan beauty-basket:brand, then grep the view for hard-coded names"

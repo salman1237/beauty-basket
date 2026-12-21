@@ -1,3 +1,4 @@
+import "../../components/ProductCard";
 import "./sections/Hero";
 import "./sections/HomeFeatures";
 import "./sections/FeaturedCateogires";

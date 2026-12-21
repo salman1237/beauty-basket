@@ -3,7 +3,11 @@
 @section('title', setting('store_tagline'))
 
 @section('content')
-    @includeUnless(is_null($slider), 'storefront::public.home.sections.hero')
+    @foreach (\Modules\Storefront\BeautyHome::SECTIONS as $bbSection)
+        @if (\Modules\Storefront\BeautyHome::enabled($bbSection))
+            @include("storefront::public.home.sections.bb.{$bbSection}")
+        @endif
+    @endforeach
 
     @if (setting('storefront_features_section_enabled'))
         @include('storefront::public.home.sections.home_features')

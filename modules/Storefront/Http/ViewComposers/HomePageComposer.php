@@ -38,6 +38,7 @@ class HomePageComposer
             'productTabsTwo' => $this->productTabsTwo(),
             'oneColumnBanner' => $this->oneColumnBanner(),
             'blog' => $this->blog(),
+            'bb' => \Modules\Storefront\BeautyHome::class,
         ]);
     }
 

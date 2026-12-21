@@ -34,6 +34,7 @@ class BrandCommand extends Command
             'storefront_favicon' => $favicon->id,
             'default_timezone' => 'Asia/Dhaka',
             'supported_locales' => ['en', 'bn'],
+            ...collect(\Modules\Storefront\BeautyHome::SECTIONS)->mapWithKeys(fn ($section) => ["bb_home_{$section}_enabled" => setting("bb_home_{$section}_enabled", true)])->all(),
             'default_locale' => 'en',
             'supported_currencies' => ['BDT'],
             'default_currency' => 'BDT',

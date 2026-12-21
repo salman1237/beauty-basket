@@ -37,6 +37,7 @@ class StorefrontTabs extends Tabs
 
 
         $this->group('home_page_sections', trans('storefront::storefront.tabs.group.home_page_sections'))
+            ->add($this->beautyHome())
             ->add($this->sliderBanners())
             ->add($this->threeColumnFullWidthBanners())
             ->add($this->featuredCategories())
@@ -267,6 +268,17 @@ class StorefrontTabs extends Tabs
                 'tabTwoProducts' => $this->getProductListFromSetting('storefront_product_tabs_1_section_tab_2_products'),
                 'tabThreeProducts' => $this->getProductListFromSetting('storefront_product_tabs_1_section_tab_3_products'),
                 'tabFourProducts' => $this->getProductListFromSetting('storefront_product_tabs_1_section_tab_4_products'),
+            ]);
+        });
+    }
+
+
+    private function beautyHome()
+    {
+        return tap(new Tab('beauty_home', trans('storefront::beauty.admin_home_tab')), function (Tab $tab) {
+            $tab->weight(1);
+            $tab->view('storefront::admin.storefront.tabs.beauty_home', [
+                'sections' => \Modules\Storefront\BeautyHome::SECTIONS,
             ]);
         });
     }

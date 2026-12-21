@@ -143,8 +143,8 @@
       "priority": "P0",
       "behavior": "Home page renders the Perfecto-style section order (hero, brand tiles, New Arrivals, Best Sellers, category circles, Today's Best Offer, Popular Brands, Dermatologist banner, promo tiles), each toggleable in admin",
       "verification": "bash scripts/verify.sh full  # + http_check '/' for 'New Arrivals' and 'Best Sellers'",
-      "state": "active",
-      "evidence": ""
+      "state": "passing",
+      "evidence": "2026-12-21: verify.sh full OK (home contains all 9 bb-* sections); Pest HomeSectionsTest; Chromium: order hero>brand tiles>new arrivals>best sellers>category circles>best offer>popular brands>dermatologist>promo tiles, 20 cards, no JS errors (scripts/e2e/home.mjs). Admin toggles: Storefront settings > Home page sections > 'Beauty Basket Home' (bb_home_*_enabled). Toggle UI not exercised in browser."
     },
     {
       "id": "F14",
@@ -152,7 +152,7 @@
       "priority": "P0",
       "behavior": "/track-order accepts order number + phone and shows the status timeline with courier name/tracking number; wrong combinations return a generic not-found",
       "verification": "bash scripts/verify.sh full  # + http_check '/track-order' 200",
-      "state": "not_started",
+      "state": "active",
       "evidence": ""
     },
     {
