@@ -53,3 +53,6 @@ php artisan optimize:clear     # caches
 php artisan storage:link       # public/storage symlink
 ```
 The old one-off "fix media paths in `files.path`" script is retired; it was specific to the RAAHAAN migration.
+
+### After changing translations or running new migrations
+Run `php artisan optimize:clear`, otherwise stale caches can keep serving English strings on `/bn` pages. New admin permissions are granted to the first (Admin) role by migrations (see `modules/User/Database/Migrations/*grant_new_permissions*`); other roles must be ticked in the Roles screen.

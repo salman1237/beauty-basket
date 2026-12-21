@@ -203,6 +203,10 @@ layer_full() {
     http_check "/" 200 "$sec"
   done
   # F14: order tracking page
+  # F19: Bangla locale
+  http_check "/bn" 200 "lang=\"bn\""
+  http_check "/bn/cart" 200 "আমার কার্ট"
+  http_check "/bn/login" 200 "সাইন ইন"
   # F18: appointment request form
   http_check "/appointments/new" 200 "ap-concern"
   # F17: reviews histogram + verified badge

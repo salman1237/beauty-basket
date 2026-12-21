@@ -197,8 +197,8 @@
       "priority": "P0",
       "behavior": "Language switcher toggles English/Bangla; storefront, account and checkout strings exist in bn; Bangla font renders",
       "verification": "bash scripts/verify.sh full  # + http_check '/bn' 200 and lang=\"bn\" in the HTML",
-      "state": "active",
-      "evidence": "started"
+      "state": "passing",
+      "evidence": "verify full OK incl. http_check /bn lang=\"bn\", /bn/cart, /bn/login Bangla; Pest BanglaParityTest (16 file parity checks); Chromium language.mjs: switcher lists English/Bengali, bn pages Bangla, Noto Sans Bengali font faces loaded, no JS errors"
     },
     {
       "id": "F20",
@@ -206,8 +206,8 @@
       "priority": "P2",
       "behavior": "Dark mode toggle persists the choice and respects prefers-color-scheme; contrast >= 4.5:1",
       "verification": "manual contrast check recorded in evidence + bash scripts/verify.sh full",
-      "state": "not_started",
-      "evidence": ""
+      "state": "active",
+      "evidence": "started"
     },
     {
       "id": "F21",

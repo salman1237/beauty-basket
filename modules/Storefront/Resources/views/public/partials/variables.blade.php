@@ -1,6 +1,6 @@
 <style>
     :root {
-        --base-font-family: "{{ setting('storefront_display_font', 'Poppins') }}", sans-serif;
+        --base-font-family: "{{ setting('storefront_display_font', 'Poppins') }}", "Noto Sans Bengali", sans-serif;
         --color-primary: {{ tinycolor($themeColor->toString())->toHexString() }};
         --color-primary-hover: {{ tinycolor($themeColor->toString())->darken(8)->toString() }};
         --color-primary-alpha-10: {{ tinycolor($themeColor->toString())->setAlpha(0.10)->toString() }};

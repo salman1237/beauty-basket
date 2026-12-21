@@ -47,3 +47,6 @@ Perfecto content mixes Bangla and English (product descriptions, FAQs, reviews).
 
 ## D-008 Harness
 See `docs/Workflow.md`. Hooks block destructive commands and edits to protected paths; `scripts/verify.sh` is the single verification entry point.
+
+## D-009 Bangla font (F19)
+Added `@fontsource/noto-sans-bengali` (OFL licence, self-hosted, no network calls at runtime, Bengali subset only downloaded when a page uses Bengali glyphs) so Bangla renders even on devices without a Bangla system font. The font stack is `<display font>, "Noto Sans Bengali", sans-serif`.

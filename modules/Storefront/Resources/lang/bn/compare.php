@@ -1,0 +1,17 @@
+<?php
+
+return [
+    'compare' => 'তুলনা',
+    'no_product' => 'তুলনার তালিকায় কোনো পণ্য নেই।',
+    'product_overview' => 'পণ্যের সারসংক্ষেপ',
+    'description' => 'বিবরণ',
+    'rating' => 'রেটিং',
+    'availability' => 'প্রাপ্যতা',
+    'in_stock' => 'স্টকে আছে',
+    'out_of_stock' => 'স্টকে নেই',
+    'price' => 'মূল্য',
+    'actions' => 'কার্যক্রম',
+    'add_to_cart' => 'কার্টে যোগ করুন',
+    'add_to_wishlist' => 'উইশলিস্টে যোগ করুন',
+    'view_options' => 'অপশন দেখুন',
+];

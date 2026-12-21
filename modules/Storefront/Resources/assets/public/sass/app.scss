@@ -2,6 +2,10 @@ $grid-columns: 18;
 
 @import "bootstrap/scss/bootstrap";
 
+// Self-hosted Bangla glyphs (only downloaded when a page contains Bengali text)
+@import "@fontsource/noto-sans-bengali/bengali-400.css";
+@import "@fontsource/noto-sans-bengali/bengali-600.css";
+
 /*rtl:begin:ignore*/
 @import "line-awesome/dist/line-awesome/css/line-awesome";
 /*rtl:end:ignore*/
