@@ -62,7 +62,7 @@
       "priority": "P0",
       "behavior": "Attribute sets Skin Type, Skin Concern, Finish, Gender, Origin exist (seeded, filterable) and appear as sidebar filters on /products",
       "verification": "bash scripts/verify.sh full  # + http_check '/products' 200 'Skin Concern'",
-      "state": "not_started",
+      "state": "active",
       "evidence": ""
     },
     {
