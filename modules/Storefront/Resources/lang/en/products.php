@@ -34,4 +34,5 @@ return [
     'clear_filters' => 'Clear filters',
     'rating_and_up' => ':rating★ and up',
     'result_count' => ':count products',
+    'faq' => 'FAQ',
 ];

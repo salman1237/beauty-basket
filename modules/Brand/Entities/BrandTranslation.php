@@ -11,5 +11,5 @@ class BrandTranslation extends TranslationModel
      *
      * @var array
      */
-    protected $fillable = ['name', 'tagline'];
+    protected $fillable = ['name', 'tagline', 'seo_text', 'faq_text'];
 }

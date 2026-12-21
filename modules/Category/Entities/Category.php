@@ -54,7 +54,7 @@ class Category extends Model implements Sitemapable
      *
      * @var array
      */
-    protected $translatedAttributes = ['name'];
+    protected $translatedAttributes = ['name', 'seo_text', 'faq_text'];
 
     /**
      * The attribute that will be slugged.

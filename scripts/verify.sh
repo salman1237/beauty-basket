@@ -194,6 +194,10 @@ layer_full() {
   json_check "/products?brand=glowdora,velvet-luxe" "velvet-luxe"
   json_check "/products?rating=4" "vitamin-c-serum"
   json_check "/products?shade=Rosewood" "matte-lip-crayon"
+  # F12: SEO text + FAQ accordion on category and brand pages
+  http_check "/categories/serums/products" 200 "listing-seo-text"
+  http_check "/categories/serums/products" 200 "FAQPage"
+  http_check "/brands/seoulskin-lab/products" 200 "listing-faq"
   http_check "/" 200 "Beauty Basket"
   if curl -sL --max-time 120 "$BASE_URL/" | grep -qE "RAAHAAN|BanglaDragon"; then
     fail "home page still shows the previous brand" "RAAHAAN/BanglaDragon text found" "run: php artisan beauty-basket:brand, then grep the view for hard-coded names"

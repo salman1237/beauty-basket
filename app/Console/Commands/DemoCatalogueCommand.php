@@ -50,6 +50,7 @@ class DemoCatalogueCommand extends Command
         $this->faqs();
         $this->campaigns();
         $this->reviews();
+        $this->seoBlocks();
         Cache::flush();
         $this->info('Demo catalogue ready: ' . Product::withoutGlobalScopes()->count() . ' products.');
 
@@ -204,6 +205,33 @@ class DemoCatalogueCommand extends Command
 
             $sale->products()->sync($rows);
             FlashSale::flushLive();
+        }
+    }
+
+    private function seoBlocks(): void
+    {
+        $blocks = [
+            ['category_translations', 'category_id', 'serums', 'categories',
+                "Serums are lightweight, concentrated treatments that target one concern at a time: dullness, dark spots, pores or dryness. Pick one active, use it consistently for 4 to 6 weeks, and always finish with sunscreen in the morning.",
+                "Q: Can I layer two serums?\nA: Yes, apply the thinnest texture first and give each layer a minute to absorb.\n\nQ: Morning or night?\nA: Vitamin C works best in the morning; niacinamide can go morning and night.",
+                "সিরাম হালকা, ঘনীভূত ট্রিটমেন্ট যা একটি নির্দিষ্ট সমস্যায় কাজ করে।",
+                "Q: দুটি সিরাম একসাথে ব্যবহার করা যাবে?\nA: হ্যাঁ, পাতলা টেক্সচার আগে লাগান।"],
+            ['brand_translations', 'brand_id', 'seoulskin-lab', 'brands',
+                "SeoulSkin Lab formulates science-led skincare inspired by Korean routines: gentle cleansers, brightening serums and barrier-repair moisturisers.",
+                "Q: Are SeoulSkin Lab products authentic?\nA: Yes. Every item is sourced from the brand's authorised distributors.\n\nQ: Is the range suitable for sensitive skin?\nA: Most items are fragrance-free; patch test first.",
+                "সিওলস্কিন ল্যাব কোরিয়ান রুটিন থেকে অনুপ্রাণিত বিজ্ঞানভিত্তিক স্কিনকেয়ার তৈরি করে।",
+                "Q: পণ্যগুলো কি আসল?\nA: হ্যাঁ, অনুমোদিত ডিস্ট্রিবিউটর থেকে সংগৃহীত।"],
+        ];
+
+        foreach ($blocks as [$table, $fk, $slug, $parent, $textEn, $faqEn, $textBn, $faqBn]) {
+            $id = DB::table($parent)->where('slug', $slug)->value('id');
+
+            if (! $id || filled(DB::table($table)->where([$fk => $id, 'locale' => 'en'])->value('seo_text'))) {
+                continue;
+            }
+
+            DB::table($table)->where([$fk => $id, 'locale' => 'en'])->update(['seo_text' => $textEn, 'faq_text' => $faqEn]);
+            DB::table($table)->where([$fk => $id, 'locale' => 'bn'])->update(['seo_text' => $textBn, 'faq_text' => $faqBn]);
         }
     }
 

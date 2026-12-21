@@ -79,6 +79,9 @@
                                         <div class="hide" id="slug-field">
                                             {{ Form::text('slug', trans('category::attributes.slug'), $errors) }}
                                         </div>
+
+                                        {{ Form::textarea('seo_text', trans('category::attributes.seo_text'), $errors, null, ['rows' => 6]) }}
+                                        {{ Form::textarea('faq_text', trans('category::attributes.faq_text'), $errors, null, ['rows' => 8]) }}
                                     </div>
                                 </div>
                             </div>

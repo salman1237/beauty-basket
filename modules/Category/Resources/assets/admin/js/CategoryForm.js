@@ -100,6 +100,8 @@ export default class {
         $('#name').val(category.name);
 
         $('#slug').val(category.slug);
+        $('#seo_text').val(category.seo_text || '');
+        $('#faq_text').val(category.faq_text || '');
         $('#slug-field').removeClass('hide');
         $('.category-details-tab .seo-tab').removeClass('hide');
 
@@ -138,6 +140,8 @@ export default class {
         $('#name').val('');
 
         $('#slug').val('');
+        $('#seo_text').val('');
+        $('#faq_text').val('');
         $('#slug-field').addClass('hide');
         $('.category-details-tab .seo-tab').addClass('hide');
 

@@ -134,8 +134,8 @@
       "priority": "P1",
       "behavior": "Category and brand pages render an SEO text block and FAQ accordion from admin-managed translatable fields",
       "verification": "bash scripts/verify.sh full  # + http_check on a seeded category for 'Frequently Asked Questions'",
-      "state": "active",
-      "evidence": ""
+      "state": "passing",
+      "evidence": "2026-12-21: Pest FaqTextTest (parser + per-locale save); verify.sh full OK (/categories/serums/products and /brands/seoulskin-lab/products contain listing-seo-text, FAQPage); Chromium: SEO text renders, 2 FAQ items, 2nd opens (scripts/e2e/listing_seo.mjs). Admin: seo_text/faq_text fields on brand SEO tab and category SEO tab (FAQ in 'Q:/A:' text format)."
     },
     {
       "id": "F13",
@@ -143,7 +143,7 @@
       "priority": "P0",
       "behavior": "Home page renders the Perfecto-style section order (hero, brand tiles, New Arrivals, Best Sellers, category circles, Today's Best Offer, Popular Brands, Dermatologist banner, promo tiles), each toggleable in admin",
       "verification": "bash scripts/verify.sh full  # + http_check '/' for 'New Arrivals' and 'Best Sellers'",
-      "state": "not_started",
+      "state": "active",
       "evidence": ""
     },
     {

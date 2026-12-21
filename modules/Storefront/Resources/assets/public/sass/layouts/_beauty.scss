@@ -554,3 +554,23 @@
     font-size: 13px;
     opacity: 0.75;
 }
+
+// Category / brand SEO block
+.listing-seo {
+    padding-block: 24px;
+    border-top: 1px solid #eee;
+
+    .listing-seo-text {
+        max-width: 900px;
+        margin-bottom: 20px;
+        line-height: 1.7;
+    }
+
+    .listing-faq-title {
+        margin-bottom: 12px;
+    }
+
+    .listing-faq {
+        max-width: 900px;
+    }
+}

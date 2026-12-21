@@ -70,6 +70,8 @@
             </div>
         </div>
     </section>
+
+    @include('storefront::public.products.index.seo_block')
 @endsection
 
 @push('globals')

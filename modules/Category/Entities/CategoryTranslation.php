@@ -11,5 +11,5 @@ class CategoryTranslation extends TranslationModel
      *
      * @var array
      */
-    protected $fillable = ['name'];
+    protected $fillable = ['name', 'seo_text', 'faq_text'];
 }

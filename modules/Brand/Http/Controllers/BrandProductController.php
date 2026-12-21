@@ -34,6 +34,8 @@ class BrandProductController
         return view('storefront::public.products.index', [
             'brandName' => $brand->name,
             'brandTagline' => $brand->tagline,
+            'seoText' => $brand->seo_text,
+            'faqItems' => \Modules\Storefront\FaqText::parse($brand->faq_text),
             'brandBanner' => $brand->banner->path,
         ]);
     }

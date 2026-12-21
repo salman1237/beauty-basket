@@ -33,6 +33,8 @@ class CategoryProductController
 
         return view('storefront::public.products.index', [
             'categoryName' => $category->name,
+            'seoText' => $category->seo_text,
+            'faqItems' => \Modules\Storefront\FaqText::parse($category->faq_text),
             'categoryBanner' => $category->banner->path,
         ]);
     }
