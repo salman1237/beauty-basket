@@ -10,6 +10,7 @@ use Illuminate\Support\Str;
 use Modules\Attribute\Entities\Attribute;
 use Modules\Brand\Entities\Brand;
 use Modules\Category\Entities\Category;
+use Modules\FlashSale\Entities\FlashSale;
 use Modules\Media\Entities\File;
 use Modules\Product\Entities\Product;
 use Modules\Variation\Entities\Variation;
@@ -47,6 +48,7 @@ class DemoCatalogueCommand extends Command
         $this->call('beauty-basket:attributes');
         $this->assignAttributes();
         $this->faqs();
+        $this->campaigns();
         Cache::flush();
         $this->info('Demo catalogue ready: ' . Product::withoutGlobalScopes()->count() . ' products.');
 
@@ -166,6 +168,36 @@ class DemoCatalogueCommand extends Command
                 $faq = $product->faqs()->create(['position' => $position]);
                 $faq->fill(['en' => ['question' => $qEn, 'answer' => $aEn], 'bn' => ['question' => $qBn, 'answer' => $aBn]])->save();
             }
+        }
+    }
+
+    /** Two live flash-deal campaigns on non-variant products (flash prices apply to those). */
+    private function campaigns(): void
+    {
+        $defs = [
+            ['Skincare Week', 'স্কিনকেয়ার সপ্তাহ', 3, ['vitamin-c-serum', 'niacinamide-serum', 'gentle-foam-cleanser', 'ceramide-moisturizer']],
+            ['Daily Essentials Deal', 'ডেইলি এসেনশিয়ালস ডিল', 7, ['daily-sunscreen-spf50', 'argan-shampoo', 'volume-mascara', 'salicylic-cleanser']],
+        ];
+
+        foreach ($defs as [$en, $bn, $days, $slugs]) {
+            if (DB::table('flash_sale_translations')->where('campaign_name', $en)->exists()) {
+                continue;
+            }
+
+            $sale = FlashSale::create(['en' => ['campaign_name' => $en], 'bn' => ['campaign_name' => $bn]]);
+            $rows = [];
+
+            foreach ($slugs as $position => $slug) {
+                $product = Product::withoutGlobalScopes()->where('slug', $slug)->first();
+
+                if ($product) {
+                    $base = $product->getRawOriginal('price');
+                    $rows[$product->id] = ['end_date' => now()->addDays($days)->toDateString(), 'price' => round($base * 0.75), 'qty' => 40, 'position' => $position];
+                }
+            }
+
+            $sale->products()->sync($rows);
+            FlashSale::flushLive();
         }
     }
 

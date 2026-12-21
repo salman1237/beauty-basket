@@ -26,7 +26,13 @@ export default function (product) {
         },
 
         get hasSpecialPrice() {
-            return this.item.special_price !== null;
+            // flash-deal products have no special_price, but a selling price below the regular price
+            const selling = this.item?.selling_price?.inCurrentCurrency?.amount;
+
+            return (
+                this.item.special_price !== null ||
+                (selling !== undefined && selling < this.regularPrice)
+            );
         },
 
         get hasPercentageSpecialPrice() {

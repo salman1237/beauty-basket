@@ -62,6 +62,7 @@ class LayoutComposer
             'footerMenuTwo' => $this->getFooterMenuTwo(),
             'footerTags' => $this->getFooterTags(),
             'copyrightText' => $this->getCopyrightText(),
+            'flashDealPills' => \Modules\FlashSale\Entities\FlashSale::liveCampaigns(),
             'acceptedPaymentMethodsImage' => $this->getAcceptedPaymentMethodsImage(),
             'schemaMarkup' => $this->getSchemaMarkup(),
         ]);

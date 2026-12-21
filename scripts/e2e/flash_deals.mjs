@@ -1,0 +1,20 @@
+// Browser check for F09 (offers page, header pills, landing page countdown ticking, flash prices on cards). See quick_view.mjs for setup.
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: 1280, height: 1000 } });
+const errs=[]; p.on('pageerror', e => errs.push(e.message));
+await p.goto('http://localhost:8000/en/offers', { waitUntil: 'networkidle' });
+console.log('pills', await p.locator('.flash-deal-pills .flash-pill').allInnerTexts());
+console.log('offer cards', await p.locator('.flash-offer-card h3').allInnerTexts());
+await p.locator('.flash-offer-card').first().click();
+await p.waitForLoadState('networkidle');
+console.log('landing', p.url());
+console.log('h1', await p.locator('h1').innerText(), '| countdown', (await p.locator('.flash-countdown').first().innerText()).replace(/\s+/g,' '));
+const t1 = await p.locator('.flash-countdown-unit').last().innerText(); await p.waitForTimeout(2100);
+const t2 = await p.locator('.flash-countdown-unit').last().innerText();
+console.log('ticking', t1 !== t2);
+console.log('cards', await p.locator('.flash-deal-grid .product-card').count());
+console.log('prices', (await p.locator('.flash-deal-grid .product-price').allInnerTexts()).map(s=>s.replace(/\s+/g,' ')));
+await p.screenshot({ path: 'deals.png' });
+console.log('errors', errs);
+await b.close();

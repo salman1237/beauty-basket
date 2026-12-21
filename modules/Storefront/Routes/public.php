@@ -15,3 +15,7 @@ Route::delete('storefront/cookie-bar', 'CookieBarController@destroy')->name('sto
 // BD Location API routes for checkout
 Route::get('bd-districts', 'BdLocationController@districts')->name('bd.districts.index');
 Route::get('bd-districts/{district}/thanas', 'BdLocationController@thanas')->name('bd.districts.thanas');
+
+// Flash-deal campaigns (F09)
+Route::get('offers', 'FlashDealController@index')->name('offers.index');
+Route::get('flash-deals/{slug}', 'FlashDealController@show')->name('flash_deals.show');

@@ -7,4 +7,6 @@
     </div>
 </section>
 
+@include('storefront::public.layouts.flash_deal_pills')
+
 @include('storefront::public.layouts.navigation.bottom_navigation_menu')

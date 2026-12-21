@@ -107,8 +107,8 @@
       "priority": "P0",
       "behavior": "Multiple named flash-deal campaigns, each with /flash-deals/{slug} landing page, countdown and header pill; /offers lists active campaigns",
       "verification": "bash scripts/verify.sh full  # + http_check '/flash-deals/clearance-sale' 200 and '/offers' 200 on seeded data",
-      "state": "active",
-      "evidence": ""
+      "state": "passing",
+      "evidence": "2026-12-21: Pest FlashDealsTest (two live campaigns priced at once, expired ignored); verify.sh full OK (/offers, /flash-deals/skincare-week, unknown slug 404); Chromium: header pills, offers cards, ticking countdown, flash prices on cards (scripts/e2e/flash_deals.mjs)"
     },
     {
       "id": "F10",
@@ -116,7 +116,7 @@
       "priority": "P0",
       "behavior": "Brands have logo, banner and tagline; /brands index and header Brands panel list them; brand pages show product grid and filters",
       "verification": "bash scripts/verify.sh full  # + http_check '/brands' 200",
-      "state": "not_started",
+      "state": "active",
       "evidence": ""
     },
     {
@@ -251,8 +251,8 @@
       "priority": "P0",
       "behavior": "A sanitised seeder creates a demo catalogue of cosmetics and shoes with shades, sizes, brands and campaigns, with no customer data",
       "verification": "php artisan db:seed --class=BeautyBasketDemoSeeder && bash scripts/verify.sh full",
-      "state": "blocked",
-      "evidence": "2026-12-21: partial. php artisan beauty-basket:demo creates 4 fictional brands, 13 categories, 15 products (shades, sizes, attributes, OOS shade), SVG images, no customer data. Remaining: flash-deal campaigns (needs F09) then re-verify."
+      "state": "passing",
+      "evidence": "2026-12-21: php artisan beauty-basket:demo (idempotent, rerun keeps 15 products): 4 fictional brands, 13 categories, 15 products with shades/sizes/attributes/FAQs, SVG images, 2 live flash campaigns, no customer data; verify.sh full checks it"
     }
   ]
 }

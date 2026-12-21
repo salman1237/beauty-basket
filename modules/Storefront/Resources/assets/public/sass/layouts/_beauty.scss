@@ -302,3 +302,85 @@
     color: var(--color-primary);
     background: var(--color-primary-alpha-10);
 }
+
+// Flash deals: pills, countdown, landing pages
+.flash-deal-pills {
+    background: var(--color-primary-alpha-10);
+
+    .container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding-block: 8px;
+    }
+
+    .flash-pill {
+        padding: 4px 14px;
+        border: 1px solid var(--color-primary);
+        border-radius: 16px;
+        background: #fff;
+        color: var(--color-primary);
+        font-size: 13px;
+        font-weight: 600;
+
+        &:hover,
+        &.flash-pill-all {
+            background: var(--color-primary);
+            color: #fff;
+        }
+    }
+}
+
+.flash-countdown {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+
+    .flash-countdown-unit {
+        padding: 4px 8px;
+        border-radius: 6px;
+        background: var(--color-primary);
+        color: #fff;
+
+        b {
+            font-size: 16px;
+        }
+    }
+}
+
+.flash-deal-page {
+    padding-block: 24px;
+
+    .flash-deal-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .flash-deal-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 16px;
+    }
+
+    .flash-offer-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 16px;
+    }
+
+    .flash-offer-card {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 20px;
+        border: 1px solid var(--color-primary-alpha-30);
+        border-radius: 12px;
+        background: var(--color-primary-alpha-10);
+        color: inherit;
+    }
+}

@@ -181,6 +181,10 @@ layer_full() {
   http_check "/products/vitamin-c-serum" 200 "Buy Now"
   http_check "/products/vitamin-c-serum" 200 "FAQPage"
   http_check "/products/vitamin-c-serum" 200 "How to use"
+  # F09: flash-deal campaigns
+  http_check "/offers" 200 "Skincare Week"
+  http_check "/flash-deals/skincare-week" 200 "Ends in"
+  http_check "/flash-deals/definitely-not-a-campaign" 404
   http_check "/" 200 "Beauty Basket"
   if curl -sL --max-time 120 "$BASE_URL/" | grep -qE "RAAHAAN|BanglaDragon"; then
     fail "home page still shows the previous brand" "RAAHAAN/BanglaDragon text found" "run: php artisan beauty-basket:brand, then grep the view for hard-coded names"
