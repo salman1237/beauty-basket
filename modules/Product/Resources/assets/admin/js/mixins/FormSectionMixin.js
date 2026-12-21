@@ -39,6 +39,7 @@ export default {
                     "variations",
                     "variants",
                     "options",
+                    "faqs",
                 ],
                 "product-form-right-sections": [
                     "price",

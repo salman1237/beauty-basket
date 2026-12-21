@@ -238,3 +238,67 @@
         background: linear-gradient(to top right, transparent 47%, #666 49%, #666 51%, transparent 53%);
     }
 }
+
+// Product page: benefits, save chip, buy now, trust box, FAQ
+.product-benefits {
+    margin: 12px 0;
+    padding: 10px 14px;
+    border-left: 3px solid var(--color-primary);
+    background: var(--color-primary-alpha-10);
+    border-radius: 0 8px 8px 0;
+
+    h6 {
+        margin-bottom: 4px;
+        color: var(--color-primary);
+    }
+
+    p {
+        margin: 0;
+        font-size: 14px;
+    }
+}
+
+.save-chip {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    background: #e6f7ee;
+    color: #0a7d3c;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.btn-buy-now {
+    margin-inline-start: 10px;
+    border: 2px solid var(--color-primary);
+    background: #fff;
+    color: var(--color-primary);
+    font-weight: 600;
+
+    &:hover:not(:disabled) {
+        background: var(--color-primary);
+        color: #fff;
+    }
+}
+
+.product-trust-box {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 16px;
+    margin: 16px 0 0;
+    padding: 12px 0;
+    border-top: 1px solid #eee;
+    font-size: 13px;
+
+    i {
+        color: var(--color-primary);
+        font-size: 18px;
+        vertical-align: middle;
+    }
+}
+
+.product-faq .accordion-button:not(.collapsed) {
+    color: var(--color-primary);
+    background: var(--color-primary-alpha-10);
+}

@@ -46,6 +46,7 @@ class DemoCatalogueCommand extends Command
 
         $this->call('beauty-basket:attributes');
         $this->assignAttributes();
+        $this->faqs();
         Cache::flush();
         $this->info('Demo catalogue ready: ' . Product::withoutGlobalScopes()->count() . ' products.');
 
@@ -140,6 +141,32 @@ class DemoCatalogueCommand extends Command
                 'attrs' => ['gender' => 'Women'],
             ],
         ];
+    }
+
+    private function faqs(): void
+    {
+        $items = [
+            'vitamin-c-serum' => [
+                ['Can I use it with sunscreen?', 'Yes. Apply it before moisturiser and always finish with sunscreen in the morning.', 'সানস্ক্রিনের সাথে ব্যবহার করা যাবে?', 'হ্যাঁ। ময়েশ্চারাইজারের আগে লাগান এবং সকালে শেষে সানস্ক্রিন ব্যবহার করুন।'],
+                ['Is it suitable for sensitive skin?', 'Patch test first. Start with every other day if your skin is sensitive.', 'সংবেদনশীল ত্বকে চলবে?', 'আগে প্যাচ টেস্ট করুন। সংবেদনশীল ত্বকে প্রথমে একদিন পর পর ব্যবহার করুন।'],
+            ],
+            'niacinamide-serum' => [
+                ['How long until I see results?', 'Most people notice smoother skin and fewer breakouts in 4 to 6 weeks.', 'কতদিনে ফল পাব?', 'সাধারণত ৪ থেকে ৬ সপ্তাহে ত্বক মসৃণ হয় ও ব্রণ কমে।'],
+            ],
+        ];
+
+        foreach ($items as $slug => $faqs) {
+            $product = Product::withoutGlobalScopes()->where('slug', $slug)->first();
+
+            if (! $product || $product->faqs()->exists()) {
+                continue;
+            }
+
+            foreach ($faqs as $position => [$qEn, $aEn, $qBn, $aBn]) {
+                $faq = $product->faqs()->create(['position' => $position]);
+                $faq->fill(['en' => ['question' => $qEn, 'answer' => $aEn], 'bn' => ['question' => $qBn, 'answer' => $aBn]])->save();
+            }
+        }
     }
 
     private function parentOf(string $cat): string

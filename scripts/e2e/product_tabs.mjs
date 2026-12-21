@@ -1,0 +1,22 @@
+// Browser check for F07/F08 (tabs, FAQ accordion, save chip, Buy Now). See quick_view.mjs for setup.
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: 1280, height: 1100 } });
+const errs=[]; p.on('pageerror', e => errs.push(e.message));
+await p.goto('http://localhost:8000/en/products/vitamin-c-serum', { waitUntil: 'networkidle' });
+console.log('tabs', await p.locator('.product-details-tab .nav-link').allInnerTexts());
+console.log('save chip', await p.locator('.save-chip').allInnerTexts(), 'benefits', await p.locator('.product-benefits').count(), 'trust', await p.locator('.product-trust-box li').count());
+await p.locator('a[href="#faq"]').click();
+await p.waitForTimeout(400);
+const q = p.locator('.product-faq .accordion-button');
+console.log('faq items', await q.count());
+await q.nth(1).click(); await p.waitForTimeout(500);
+console.log('2nd open', await p.locator('.product-faq .accordion-collapse.show').count());
+const ld = await p.locator('script[type="application/ld+json"]').allInnerTexts();
+console.log('FAQPage ld+json', ld.some(t => t.includes('FAQPage')));
+await p.screenshot({ path: 'pdp3.png' });
+await p.locator('.btn-buy-now').click();
+await p.waitForURL(/checkout/, { timeout: 10000 }).catch(()=>{});
+console.log('after buy now', p.url());
+console.log('errors', errs);
+await b.close();

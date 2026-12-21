@@ -16,6 +16,7 @@ Alpine.data("ProductShow", ({ product, variant, reviewCount, avgRating }) => ({
     product: product,
     item: variant || product,
     addingToCart: false,
+    buyingNow: false,
     oldMediaLength: null,
     activeVariationValues: {},
     variationImagePath: null,
@@ -685,6 +686,42 @@ Alpine.data("ProductShow", ({ product, variant, reviewCount, avgRating }) => ({
             })
             .finally(() => {
                 this.addingToCart = false;
+            });
+    },
+
+    get savingAmount() {
+        const item = this.item;
+
+        if (!item?.price || item.special_price === null || item.special_price === undefined || !item.selling_price) {
+            return 0;
+        }
+
+        return Math.max(
+            0,
+            item.price.inCurrentCurrency.amount - item.selling_price.inCurrentCurrency.amount
+        );
+    },
+
+    buyNow() {
+        if (this.isAddToCartDisabled || this.buyingNow) return;
+
+        this.buyingNow = true;
+
+        axios
+            .post(route("cart.items.store"), {
+                ...this.cartItemForm,
+                ...(this.hasAnyVariant && { variant_id: this.item.id }),
+            })
+            .then(() => {
+                window.location.href = route("checkout.create");
+            })
+            .catch(({ response }) => {
+                if (response.status === 422) {
+                    this.errors.record(response.data.errors);
+                }
+
+                notify(response.data.message);
+                this.buyingNow = false;
             });
     },
 

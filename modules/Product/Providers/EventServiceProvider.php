@@ -7,6 +7,7 @@ use Modules\Product\Events\ProductViewed;
 use Modules\Product\Listeners\StoreSearchTerm;
 use Modules\Product\Events\ShowingProductList;
 use Modules\Product\Listeners\SaveProductVariants;
+use Modules\Product\Listeners\SaveProductFaqs;
 use Modules\Product\Listeners\AddToRecentlyViewed;
 use Modules\Product\Listeners\IncrementProductView;
 use Modules\Product\Listeners\SaveProductVariations;
@@ -41,5 +42,6 @@ class EventServiceProvider extends ServiceProvider
 
         Product::saved(SaveProductVariations::class);
         Product::saved(SaveProductVariants::class);
+        Product::saved(SaveProductFaqs::class);
     }
 }

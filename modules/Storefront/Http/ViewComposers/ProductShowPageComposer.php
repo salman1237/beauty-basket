@@ -27,6 +27,7 @@ class ProductShowPageComposer
             'features' => Feature::all(),
             'banner' => Banner::getProductPageBanner(),
             'productSchemaMarkup' => $this->schemaMarkup($product),
+            'faqSchemaMarkup' => $this->faqSchemaMarkup($product),
             'categoryBreadcrumb' => $this->getCategoryBreadCrumb($product->categories->nest()),
         ]);
     }
@@ -43,6 +44,22 @@ class ProductShowPageComposer
             ->description($product->short_description)
             ->aggregateRating($this->aggregateRatingSchema($product))
             ->offers($this->offersSchema($product));
+    }
+
+
+    private function faqSchemaMarkup(Product $product)
+    {
+        if ($product->faqs->isEmpty()) {
+            return null;
+        }
+
+        return Schema::fAQPage()->mainEntity(
+            $product->faqs->map(
+                fn ($faq) => Schema::question()
+                    ->name($faq->question)
+                    ->acceptedAnswer(Schema::answer()->text($faq->answer))
+            )->all()
+        );
     }
 
 

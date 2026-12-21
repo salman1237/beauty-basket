@@ -19,5 +19,6 @@
         @include('product::admin.products.layouts.sections.variations')
         @include('product::admin.products.layouts.sections.variants')
         @include('product::admin.products.layouts.sections.options')
+        @include('product::admin.products.layouts.sections.faqs')
     </div>
 </draggable>

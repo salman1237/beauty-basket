@@ -1,0 +1,25 @@
+// Admin check for F02/F03/F08: log in, edit a product, add a FAQ + unit label, save. Needs a local dev admin; set ADMIN_EMAIL / ADMIN_PASSWORD / PRODUCT_ID env vars.
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: 1400, height: 1000 } });
+const errs = []; p.on('pageerror', e => errs.push(e.message));
+await p.goto('http://localhost:8000/admin/login', { waitUntil: 'networkidle' });
+await p.fill('input[name=email]', (process.env.ADMIN_EMAIL));
+await p.fill('input[name=password]', (process.env.ADMIN_PASSWORD));
+await p.click('button[type=submit]');
+await p.waitForLoadState('networkidle');
+console.log('after login', p.url());
+await p.goto(`http://localhost:8000/admin/products/${process.env.PRODUCT_ID}/edit`, { waitUntil: 'networkidle' });
+await p.waitForSelector('#app');
+console.log('cosmetic inputs', await p.locator('#unit_label, #country_of_origin, #barcode, #expiry_note, #ingredients, #how_to_use, #benefits').count());
+await p.click('text=Add FAQ');
+await p.fill('input[name="faqs[0][question]"]', 'Admin added question?');
+await p.fill('textarea[name="faqs[0][answer]"]', 'Admin added answer.');
+await p.fill('#unit_label', '77 ml');
+await p.screenshot({ path: 'admin.png', fullPage: false });
+console.log(await p.locator('button').evaluateAll(a=>a.map(b=>b.type+':'+b.innerText.trim()+':'+b.id).filter(x=>/save|submit/i.test(x))));
+await p.locator('button.btn-primary:has-text("Save")').first().click();
+await p.waitForTimeout(3000);
+console.log('url after save', p.url());
+console.log('errors', errs);
+await b.close();

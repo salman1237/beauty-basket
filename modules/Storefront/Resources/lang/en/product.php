@@ -42,4 +42,10 @@ return [
     'show_more' => 'Show More',
     'show_less' => 'Show Less',
     'all_variants' => 'All Variants',
+    'ingredients' => 'Ingredients',
+    'how_to_use' => 'How to use',
+    'faq' => 'FAQ',
+    'benefits' => 'Benefits',
+    'save_amount' => 'Save :amount',
+    'buy_now' => 'Buy Now',
 ];

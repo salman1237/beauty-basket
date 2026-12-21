@@ -32,6 +32,7 @@ return [
         'linked_products' => 'Linked Products',
         'seo' => 'SEO',
         'additional' => 'Additional',
+        'faqs' => 'FAQs',
     ],
 
     'attributes' => [
@@ -181,5 +182,9 @@ return [
 
             'select_template' => 'Select Template',
         ],
+    ],
+    'faqs' => [
+        'add' => 'Add FAQ',
+        'remove' => 'Remove',
     ],
 ];

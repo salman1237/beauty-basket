@@ -24,6 +24,7 @@ class ProductEditResource extends JsonResource
             'name' => $this->name,
             'description' => $this->description,
             'short_description' => $this->short_description,
+            'faqs' => $this->faqs->map(fn ($faq) => ['id' => $faq->id, 'question' => $faq->question, 'answer' => $faq->answer])->values(),
             'ingredients' => $this->ingredients,
             'how_to_use' => $this->how_to_use,
             'benefits' => $this->benefits,

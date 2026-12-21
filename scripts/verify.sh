@@ -176,6 +176,11 @@ layer_full() {
   json_check "/products" "6 Shades"
   # F06: variant picker on a seeded multi-shade product
   http_check "/products/matte-lip-crayon" 200 "All Variants"
+  # F07/F08: tabs, Buy Now, FAQ accordion + FAQPage JSON-LD
+  http_check "/products/vitamin-c-serum" 200 "Ingredients"
+  http_check "/products/vitamin-c-serum" 200 "Buy Now"
+  http_check "/products/vitamin-c-serum" 200 "FAQPage"
+  http_check "/products/vitamin-c-serum" 200 "How to use"
   http_check "/" 200 "Beauty Basket"
   if curl -sL --max-time 120 "$BASE_URL/" | grep -qE "RAAHAAN|BanglaDragon"; then
     fail "home page still shows the previous brand" "RAAHAAN/BanglaDragon text found" "run: php artisan beauty-basket:brand, then grep the view for hard-coded names"

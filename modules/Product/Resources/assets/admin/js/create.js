@@ -28,6 +28,7 @@ new Vue({
             variations: [],
             variants: [],
             options: [],
+            faqs: [],
             slug: null,
         },
         errors: new Errors(),

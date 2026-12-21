@@ -47,6 +47,12 @@ trait EloquentRelations
     }
 
 
+    public function faqs(): HasMany
+    {
+        return $this->hasMany(\Modules\Product\Entities\ProductFaq::class)->orderBy('position');
+    }
+
+
     public function attributes(): HasMany
     {
         return $this->hasMany(ProductAttribute::class);

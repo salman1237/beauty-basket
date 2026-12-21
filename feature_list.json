@@ -89,8 +89,8 @@
       "priority": "P0",
       "behavior": "Product page has Description, Ingredients, How to use, FAQ tabs, Benefits block, trust box, Save ৳X chip and Buy Now (goes straight to checkout)",
       "verification": "bash scripts/verify.sh full  # + http_check on seeded product for 'Ingredients' and 'Buy Now'",
-      "state": "active",
-      "evidence": ""
+      "state": "passing",
+      "evidence": "2026-12-21: verify.sh full OK (/products/vitamin-c-serum has Ingredients, How to use, Buy Now, FAQPage); Chromium run: tabs Description/Ingredients/How to use/FAQ/Reviews/Specification, Benefits block, trust box (4), 'Save BDT 277.00' chip, Buy Now lands on /en/checkout (scripts/e2e/product_tabs.mjs)"
     },
     {
       "id": "F08",
@@ -98,8 +98,8 @@
       "priority": "P0",
       "behavior": "Admin can add per-product FAQ items (repeatable, en + bn) and they render as an accordion with FAQPage JSON-LD",
       "verification": "bash scripts/verify.sh full  # + http_check for 'FAQPage' in a seeded product",
-      "state": "not_started",
-      "evidence": ""
+      "state": "passing",
+      "evidence": "2026-12-21: Pest ProductFaqTest; admin form (Chromium, logged in) added FAQ + unit_label and saved to product_faq_translations; storefront accordion opens 2nd item; FAQPage JSON-LD present; verify.sh full OK (scripts/e2e/admin_product_form.mjs)"
     },
     {
       "id": "F09",
@@ -107,7 +107,7 @@
       "priority": "P0",
       "behavior": "Multiple named flash-deal campaigns, each with /flash-deals/{slug} landing page, countdown and header pill; /offers lists active campaigns",
       "verification": "bash scripts/verify.sh full  # + http_check '/flash-deals/clearance-sale' 200 and '/offers' 200 on seeded data",
-      "state": "not_started",
+      "state": "active",
       "evidence": ""
     },
     {

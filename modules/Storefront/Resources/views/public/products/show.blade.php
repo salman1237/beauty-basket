@@ -75,6 +75,30 @@
                                     </a>
                                 </li>
 
+                                @if (filled($product->ingredients))
+                                    <li class="nav-item" role="presentation">
+                                        <a href="#ingredients" data-bs-toggle="tab" class="nav-link">
+                                            {{ trans('storefront::product.ingredients') }}
+                                        </a>
+                                    </li>
+                                @endif
+
+                                @if (filled($product->how_to_use))
+                                    <li class="nav-item" role="presentation">
+                                        <a href="#how-to-use" data-bs-toggle="tab" class="nav-link">
+                                            {{ trans('storefront::product.how_to_use') }}
+                                        </a>
+                                    </li>
+                                @endif
+
+                                @if ($product->faqs->isNotEmpty())
+                                    <li class="nav-item" role="presentation">
+                                        <a href="#faq" data-bs-toggle="tab" class="nav-link">
+                                            {{ trans('storefront::product.faq') }}
+                                        </a>
+                                    </li>
+                                @endif
+
                                 @if (setting('reviews_enabled'))
                                     <li class="nav-item" role="presentation">
                                         <a
@@ -102,6 +126,9 @@
 
                         <div class="tab-content">
                             @include('storefront::public.products.show.tab_description')
+                            @include('storefront::public.products.show.tab_ingredients')
+                            @include('storefront::public.products.show.tab_how_to_use')
+                            @include('storefront::public.products.show.tab_faq')
                             @include('storefront::public.products.show.tab_reviews')
                             @include('storefront::public.products.show.tab_specification')
                         </div>
@@ -118,9 +145,14 @@
 
 @push('globals')
     {!! $productSchemaMarkup->toScript() !!}
+
+    @if ($faqSchemaMarkup)
+        {!! $faqSchemaMarkup->toScript() !!}
+    @endif
     
     <script>
         FleetCart.langs['storefront::product.left_in_stock'] = '{{ trans('storefront::product.left_in_stock') }}';
+        FleetCart.langs['storefront::product.save_amount'] = '{{ trans('storefront::product.save_amount') }}';
         FleetCart.langs['storefront::product.reviews'] = '{{ trans("storefront::product.reviews") }}';
         FleetCart.langs['storefront::product.review_submitted'] = '{{ trans("storefront::product.review_submitted") }}';
     </script>

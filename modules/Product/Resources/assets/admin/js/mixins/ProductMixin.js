@@ -58,6 +58,18 @@ export default {
     },
 
     methods: {
+        addFaq() {
+            if (!Array.isArray(this.form.faqs)) {
+                this.$set(this.form, "faqs", []);
+            }
+
+            this.form.faqs.push({ id: null, question: "", answer: "" });
+        },
+
+        removeFaq(index) {
+            this.form.faqs.splice(index, 1);
+        },
+
         fullscreenMode() {
             $(".fullscreen-mode-open").on("click", (e) => {
                 e.preventDefault();

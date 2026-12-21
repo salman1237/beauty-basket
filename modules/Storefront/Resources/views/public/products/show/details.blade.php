@@ -34,6 +34,14 @@
             {!! $product->short_description !!}
         </div>
 
+        @if (filled($product->benefits))
+            <div class="product-benefits">
+                <h6>{{ trans('storefront::product.benefits') }}</h6>
+
+                <p>{!! nl2br(e($product->benefits)) !!}</p>
+            </div>
+        @endif
+
         <div class="details-info-top-actions">
             <button
                 class="btn btn-wishlist"
@@ -81,6 +89,10 @@
                 {!! $item->formatted_price !!}
             </div>
         @endif
+
+        <template x-if="savingAmount > 0">
+            <span class="save-chip" x-text="trans('storefront::product.save_amount', { amount: formatCurrency(savingAmount) })"></span>
+        </template>
 
         <form
             @input="errors.clear($event.target.name)"
@@ -151,9 +163,21 @@
                 >
                     {{ trans($item->is_active ? 'storefront::product.add_to_cart' : 'storefront::product.unavailable') }}
                 </button>
+
+                <button
+                    type="button"
+                    class="btn btn-buy-now"
+                    :class="{'btn-loading': buyingNow }"
+                    :disabled="isAddToCartDisabled"
+                    @click="buyNow"
+                >
+                    {{ trans('storefront::product.buy_now') }}
+                </button>
             </div>
         </form>
     </div>
+
+    @include('storefront::public.products.show.trust_box')
 
     <div class="details-info-bottom">
         <ul class="list-inline additional-info">

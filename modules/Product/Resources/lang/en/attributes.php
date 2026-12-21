@@ -73,4 +73,6 @@ return [
         '*.qty' => 'Quantity',
         '*.in_stock' => 'Stock Availability',
     ],
+    'faq_question' => 'Question',
+    'faq_answer' => 'Answer',
 ];
