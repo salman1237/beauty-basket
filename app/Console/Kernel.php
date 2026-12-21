@@ -17,6 +17,7 @@ class Kernel extends ConsoleKernel
         Commands\ScaffoldEntityCommand::class,
         Commands\BrandCommand::class,
         Commands\SeedAttributesCommand::class,
+        Commands\DemoCatalogueCommand::class,
     ];
 
 

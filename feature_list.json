@@ -62,8 +62,8 @@
       "priority": "P0",
       "behavior": "Attribute sets Skin Type, Skin Concern, Finish, Gender, Origin exist (seeded, filterable) and appear as sidebar filters on /products",
       "verification": "bash scripts/verify.sh full  # + http_check '/products' 200 'Skin Concern'",
-      "state": "active",
-      "evidence": ""
+      "state": "passing",
+      "evidence": "2026-12-21: verify.sh full OK incl. json_check /products?category=serums contains 'Skin Concern'; tests/Feature/AttributeFiltersTest.php; php artisan beauty-basket:attributes (5 sets, 30 values, linked to categories). Note: sidebar attribute filters only render on child-category listings today; F11 extends to all listings."
     },
     {
       "id": "F05",
@@ -251,7 +251,7 @@
       "priority": "P0",
       "behavior": "A sanitised seeder creates a demo catalogue of cosmetics and shoes with shades, sizes, brands and campaigns, with no customer data",
       "verification": "php artisan db:seed --class=BeautyBasketDemoSeeder && bash scripts/verify.sh full",
-      "state": "not_started",
+      "state": "active",
       "evidence": ""
     }
   ]

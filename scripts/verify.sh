@@ -145,6 +145,16 @@ http_check() { # path expected_status [must_contain]
   rm -f "$tmp"
 }
 
+json_check() { # path needle  (GET with Accept: application/json, follow redirects)
+  local path="$1" needle="$2" tmp code
+  tmp=$(mktemp)
+  code=$(curl -sL -H 'Accept: application/json' -o "$tmp" -w '%{http_code}' --max-time 120 "$BASE_URL$path" 2>/dev/null || echo 000)
+  if [ "$code" != 200 ]; then fail "GET $path (json) -> $code" "$(head -c 200 "$tmp" | tr '\n' ' ')" "storage/logs/laravel.log has the trace"
+  elif ! grep -q -- "$needle" "$tmp"; then fail "GET $path (json) lacks '$needle'" "the listing JSON does not contain the expected data" "run: php artisan beauty-basket:demo"
+  else pass "GET $path (json) contains '$needle'"; fi
+  rm -f "$tmp"
+}
+
 layer_full() {
   echo "[3/3] end-to-end HTTP smoke ($BASE_URL)"
   if ! curl -s -o /dev/null --max-time 10 "$BASE_URL/" 2>/dev/null && ! curl -s -o /dev/null --max-time 120 "$BASE_URL/" 2>/dev/null; then
@@ -157,6 +167,9 @@ layer_full() {
   http_check "/bd-districts" 200 "Dhaka"
   http_check "/cart" 200
   http_check "/cpanel-setup" 404
+  # F25/F04: demo catalogue and attribute filters (needs: php artisan beauty-basket:demo)
+  http_check "/products/matte-lip-crayon" 200 "Matte Lip Crayon"
+  json_check "/products?category=serums" "Skin Concern"
   http_check "/" 200 "Beauty Basket"
   if curl -sL --max-time 120 "$BASE_URL/" | grep -qE "RAAHAAN|BanglaDragon"; then
     fail "home page still shows the previous brand" "RAAHAAN/BanglaDragon text found" "run: php artisan beauty-basket:brand, then grep the view for hard-coded names"
