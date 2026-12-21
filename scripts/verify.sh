@@ -202,6 +202,8 @@ layer_full() {
   for sec in bb-hero bb-brand-tiles bb-new-arrivals bb-best-sellers bb-category-circles bb-best-offer bb-popular-brands bb-derm bb-promo-tiles; do
     http_check "/" 200 "$sec"
   done
+  # F14: order tracking page
+  http_check "/track-order" 200 "Track your order"
   http_check "/" 200 "Beauty Basket"
   if curl -sL --max-time 120 "$BASE_URL/" | grep -qE "RAAHAAN|BanglaDragon"; then
     fail "home page still shows the previous brand" "RAAHAAN/BanglaDragon text found" "run: php artisan beauty-basket:brand, then grep the view for hard-coded names"

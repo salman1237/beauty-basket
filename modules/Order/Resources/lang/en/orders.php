@@ -39,4 +39,8 @@ return [
     'coupon' => 'Coupon',
     'tax' => 'Tax',
     'total' => 'Total',
+    'shipment' => 'Shipment',
+    'courier_name' => 'Courier name',
+    'tracking_number' => 'Tracking number',
+    'save_shipment' => 'Save shipment',
 ];

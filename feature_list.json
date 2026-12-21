@@ -152,8 +152,8 @@
       "priority": "P0",
       "behavior": "/track-order accepts order number + phone and shows the status timeline with courier name/tracking number; wrong combinations return a generic not-found",
       "verification": "bash scripts/verify.sh full  # + http_check '/track-order' 200",
-      "state": "active",
-      "evidence": ""
+      "state": "passing",
+      "evidence": "Pest OrderTrackingTest (phone match, timeline, columns); verify full OK; POST /track-order wrong combo returns generic not-found"
     },
     {
       "id": "F15",
@@ -161,8 +161,8 @@
       "priority": "P1",
       "behavior": "Logged-in shoppers can ask a product question; staff answer in admin; answered Q&A shows publicly",
       "verification": "vendor/bin/pest --filter=ProductQa   # requires dev dependencies",
-      "state": "not_started",
-      "evidence": ""
+      "state": "active",
+      "evidence": "started"
     },
     {
       "id": "F16",

@@ -26,6 +26,12 @@ Route::put('orders/{order}/status', [
     'middleware' => 'can:admin.orders.edit',
 ]);
 
+Route::put('orders/{order}/tracking', [
+    'as' => 'admin.orders.tracking.update',
+    'uses' => 'OrderTrackingController@update',
+    'middleware' => 'can:admin.orders.edit',
+]);
+
 Route::post('orders/{order}/email', [
     'as' => 'admin.orders.email.store',
     'uses' => 'OrderEmailController@store',

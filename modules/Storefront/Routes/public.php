@@ -19,3 +19,7 @@ Route::get('bd-districts/{district}/thanas', 'BdLocationController@thanas')->nam
 // Flash-deal campaigns (F09)
 Route::get('offers', 'FlashDealController@index')->name('offers.index');
 Route::get('flash-deals/{slug}', 'FlashDealController@show')->name('flash_deals.show');
+
+// Order tracking (F14): look up by order number + phone, rate limited, generic not-found
+Route::get('track-order', 'OrderTrackingController@create')->name('track_order.create');
+Route::post('track-order', 'OrderTrackingController@show')->name('track_order.show')->middleware(['throttle:10,1', \Spatie\Honeypot\ProtectAgainstSpam::class]);

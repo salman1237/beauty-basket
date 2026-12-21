@@ -784,3 +784,39 @@
         }
     }
 }
+
+// Order tracking
+.track-order {
+    padding-block: 32px;
+
+    .track-order-form {
+        max-width: 420px;
+    }
+
+    .track-order-notfound {
+        margin-top: 16px;
+        color: #b42318;
+    }
+
+    .track-timeline {
+        display: flex;
+        gap: 8px;
+        margin: 16px 0;
+        padding: 0;
+        list-style: none;
+
+        li {
+            flex: 1;
+            padding: 8px;
+            border-top: 4px solid #ddd;
+            font-size: 13px;
+            opacity: 0.6;
+
+            &.reached {
+                border-color: var(--color-primary);
+                opacity: 1;
+                font-weight: 600;
+            }
+        }
+    }
+}
