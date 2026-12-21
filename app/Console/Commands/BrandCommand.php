@@ -33,7 +33,13 @@ class BrandCommand extends Command
             'storefront_custom_theme_color' => self::PRIMARY,
             'storefront_favicon' => $favicon->id,
             'default_timezone' => 'Asia/Dhaka',
+            'supported_locales' => ['en', 'bn'],
+            'default_locale' => 'en',
+            'supported_currencies' => ['BDT'],
+            'default_currency' => 'BDT',
         ]);
+
+        \Modules\Currency\Entities\CurrencyRate::updateOrCreate(['currency' => 'BDT'], ['rate' => 1]);
 
         Cache::flush();
         $this->info('Beauty Basket branding applied.');

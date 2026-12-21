@@ -44,8 +44,8 @@
       "priority": "P0",
       "behavior": "Products have unit_label, country_of_origin, barcode, expiry_note columns, editable in admin and saved/validated; existing products are unaffected",
       "verification": "php artisan migrate:status | grep cosmetic_fields && bash scripts/verify.sh runtime",
-      "state": "not_started",
-      "evidence": ""
+      "state": "passing",
+      "evidence": "2026-12-21: migrate:status shows cosmetic_fields ran; tests/Feature/CosmeticFieldsTest.php passes; verify.sh full OK. Admin inputs in product 'Additional' section, validated in SaveProductRequest."
     },
     {
       "id": "F03",
@@ -53,8 +53,8 @@
       "priority": "P0",
       "behavior": "Products have translatable ingredients, how_to_use and benefits (en + bn) editable in admin",
       "verification": "php artisan migrate:status | grep product_text_fields && bash scripts/verify.sh runtime",
-      "state": "not_started",
-      "evidence": ""
+      "state": "passing",
+      "evidence": "2026-12-21: ingredients/how_to_use/benefits translatable (product_translations), en+bn rows saved per CosmeticFieldsTest; verify.sh full OK"
     },
     {
       "id": "F04",

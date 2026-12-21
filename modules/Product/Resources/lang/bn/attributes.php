@@ -1,0 +1,11 @@
+<?php
+
+return [
+    'unit_label' => 'ইউনিট / সাইজ (যেমন ৫০ মি.লি.)',
+    'country_of_origin' => 'উৎপত্তিস্থল দেশ',
+    'barcode' => 'বারকোড',
+    'expiry_note' => 'মেয়াদ সংক্রান্ত নোট',
+    'ingredients' => 'উপাদান',
+    'how_to_use' => 'ব্যবহারবিধি',
+    'benefits' => 'উপকারিতা',
+];

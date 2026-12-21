@@ -59,6 +59,10 @@ class Product extends Model implements Sitemapable
         'tax_class_id',
         'slug',
         'sku',
+        'unit_label',
+        'country_of_origin',
+        'barcode',
+        'expiry_note',
         'price',
         'special_price',
         'special_price_type',
@@ -122,6 +126,9 @@ class Product extends Model implements Sitemapable
         'name',
         'description',
         'short_description',
+        'ingredients',
+        'how_to_use',
+        'benefits',
     ];
 
 

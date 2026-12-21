@@ -122,6 +122,11 @@ layer_runtime() {
   pending=$(echo "$m" | sed 's/\x1b\[[0-9;]*m//g' | grep -c 'Pending')
   [ "$pending" -eq 0 ] && pass "database reachable, no pending migrations" || fail "$pending pending migration(s)" "code expects tables/columns that are not in this DB" "php artisan migrate   (forward only)"
 
+  if [ -x vendor/bin/pest ]; then
+    if out=$("$PHP" vendor/bin/pest 2>&1); then pass "pest tests pass ($(echo "$out" | grep -E '^\s+Tests:' | sed 's/^ *//'))"; else fail "pest tests failed" "$(echo "$out" | grep -v DEPRECATED | tail -15 | tr '\n' ' ')" "run: vendor/bin/pest"; fi
+  else
+    warn "vendor/bin/pest missing (composer install without --no-dev)"
+  fi
   r=$("$PHP" artisan route:list --json 2>/dev/null | head -c 2 )
   [ "$r" = "[{" ] && pass "route list builds" || fail "route:list failed" "a provider or route file throws on boot" "run: php artisan route:list and read the exception"
 }
@@ -129,7 +134,7 @@ layer_runtime() {
 http_check() { # path expected_status [must_contain]
   local path="$1" want="$2" needle="${3:-}" tmp code
   tmp=$(mktemp)
-  code=$(curl -s -o "$tmp" -w '%{http_code}' --max-time 120 "$BASE_URL$path" 2>/dev/null || echo 000)
+  code=$(curl -sL -o "$tmp" -w '%{http_code}' --max-time 120 "$BASE_URL$path" 2>/dev/null || echo 000)
   if [ "$code" != "$want" ]; then
     fail "GET $path -> $code (wanted $want)" "$( [ "$code" = 000 ] && echo "server not reachable at $BASE_URL" || head -c 200 "$tmp" | tr '\n' ' ')" "$( [ "$code" = 000 ] && echo "start it: bash scripts/serve.sh" || echo "open $BASE_URL$path and read the error; storage/logs/laravel.log has the trace")"
   elif [ -n "$needle" ] && ! grep -qi -- "$needle" "$tmp"; then
@@ -153,7 +158,7 @@ layer_full() {
   http_check "/cart" 200
   http_check "/cpanel-setup" 404
   http_check "/" 200 "Beauty Basket"
-  if curl -s --max-time 120 "$BASE_URL/" | grep -qE "RAAHAAN|BanglaDragon"; then
+  if curl -sL --max-time 120 "$BASE_URL/" | grep -qE "RAAHAAN|BanglaDragon"; then
     fail "home page still shows the previous brand" "RAAHAAN/BanglaDragon text found" "run: php artisan beauty-basket:brand, then grep the view for hard-coded names"
   else
     pass "home page has no RAAHAAN/BanglaDragon text"
@@ -164,7 +169,7 @@ layer_full() {
     http_check "/definitely-not-a-page-$$" 404
     http_check "/products/definitely-not-a-product-$$" 404
   else
-    code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 120 "$BASE_URL/definitely-not-a-page-$$" 2>/dev/null || echo 000)
+    code=$(curl -sL -o /dev/null -w "%{http_code}" --max-time 120 "$BASE_URL/definitely-not-a-page-$$" 2>/dev/null || echo 000)
     if [ "$code" = 404 ]; then pass "unknown URL returns 404 (H7 can be marked passing)"; else warn "unknown URL returns $code, not 404 (soft-404, ticket H7)"; fi
   fi
 }

@@ -43,3 +43,6 @@ function something()
 {
     // ..
 }
+
+// Tests\ is not in composer autoload; load the Laravel base case explicitly.
+require_once __DIR__ . "/TestCase.php";

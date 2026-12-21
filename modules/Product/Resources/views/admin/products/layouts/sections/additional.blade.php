@@ -21,6 +21,34 @@
             </div>
         </div>
 
+        @foreach (['unit_label', 'country_of_origin', 'barcode', 'expiry_note'] as $field)
+            <div class="form-group">
+                <label for="{{ $field }}" class="col-sm-12 control-label text-left">
+                    {{ trans("product::attributes.{$field}") }}
+                </label>
+
+                <div class="col-sm-12">
+                    <input type="text" name="{{ $field }}" id="{{ $field }}" class="form-control" v-model="form.{{ $field }}">
+
+                    <span class="help-block text-red" v-if="errors.has('{{ $field }}')" v-text="errors.get('{{ $field }}')"></span>
+                </div>
+            </div>
+        @endforeach
+
+        @foreach (['ingredients', 'how_to_use', 'benefits'] as $field)
+            <div class="form-group">
+                <label for="{{ $field }}" class="col-sm-12 control-label text-left">
+                    {{ trans("product::attributes.{$field}") }}
+                </label>
+
+                <div class="col-sm-12">
+                    <textarea name="{{ $field }}" rows="5" id="{{ $field }}" class="form-control" v-model="form.{{ $field }}"></textarea>
+
+                    <span class="help-block text-red" v-if="errors.has('{{ $field }}')" v-text="errors.get('{{ $field }}')"></span>
+                </div>
+            </div>
+        @endforeach
+
         <div class="form-group">
             <label for="new-from" class="col-sm-12 control-label text-left">
                 {{ trans('product::attributes.new_from') }}
