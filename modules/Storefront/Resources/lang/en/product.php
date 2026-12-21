@@ -41,4 +41,5 @@ return [
     'related_products' => 'Related Products',
     'show_more' => 'Show More',
     'show_less' => 'Show Less',
+    'all_variants' => 'All Variants',
 ];

@@ -234,6 +234,7 @@ class DemoCatalogueCommand extends Command
         }
 
         foreach ($combos as $i => $combo) {
+            $oos = $i % 7 === 6 || (isset($s['shades']) && $s['shades'] >= 6 && $i === count($combos) - 1);
             $uids = collect($combo)->pluck('uid')->sort()->values()->all();
             $variant = $product->variants()->withoutGlobalScope('active')->create([
                 'uid' => implode('.', $uids), 'uids' => implode('.', $uids),
@@ -241,7 +242,7 @@ class DemoCatalogueCommand extends Command
                 'sku' => strtoupper(Str::limit($product->sku, 6, '')) . '-' . ($i + 1),
                 'price' => $s['price'], 'special_price' => isset($s['special']) ? round($s['price'] * (100 - $s['special']) / 100) : null,
                 'special_price_type' => isset($s['special']) ? 'fixed' : null,
-                'manage_stock' => 1, 'qty' => $i % 7 === 6 ? 0 : 25, 'in_stock' => $i % 7 === 6 ? 0 : 1,
+                'manage_stock' => 1, 'qty' => $oos ? 0 : 25, 'in_stock' => $oos ? 0 : 1,
                 'is_default' => $i === 0, 'is_active' => 1, 'position' => $i + 1,
             ]);
             $colour = collect($combo)->pluck('colour')->filter()->first() ?? '#d6336c';

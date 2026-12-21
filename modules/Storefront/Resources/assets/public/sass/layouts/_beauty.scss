@@ -217,3 +217,24 @@
         text-align: center;
     }
 }
+
+// Product page: variant picker extras
+.all-variants {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.custom-selection li.disabled {
+    position: relative;
+    opacity: 0.35;
+    cursor: not-allowed;
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top right, transparent 47%, #666 49%, #666 51%, transparent 53%);
+    }
+}

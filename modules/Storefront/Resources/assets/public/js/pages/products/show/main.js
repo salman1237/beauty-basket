@@ -473,7 +473,10 @@ Alpine.data("ProductShow", ({ product, variant, reviewCount, avgRating }) => ({
     },
 
     doesVariantExist(uid) {
-        return this.product.variants.some(({ uids }) => uids.includes(uid));
+        // a value is selectable only while at least one in-stock variant uses it
+        return this.product.variants.some(
+            ({ uids, is_out_of_stock }) => uids.includes(uid) && !is_out_of_stock
+        );
     },
 
     setVariant() {

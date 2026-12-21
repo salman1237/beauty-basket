@@ -80,8 +80,8 @@
       "priority": "P0",
       "behavior": "Product page variant picker shows shade swatches with name/code, 'All Variants: (N)', swaps gallery image per shade, and disables out-of-stock variants",
       "verification": "bash scripts/verify.sh full  # + http_check on a seeded multi-shade product for 'All Variants'",
-      "state": "active",
-      "evidence": ""
+      "state": "passing",
+      "evidence": "2026-12-21: verify.sh full OK (/products/matte-lip-crayon contains 'All Variants'); headless Chromium: 'All Variants: (6)', clicking shade updates label and swaps gallery to that shade's image, out-of-stock shade has disabled class + 'Out of stock' title (scripts/e2e/shade_picker.mjs)"
     },
     {
       "id": "F07",
@@ -89,7 +89,7 @@
       "priority": "P0",
       "behavior": "Product page has Description, Ingredients, How to use, FAQ tabs, Benefits block, trust box, Save ৳X chip and Buy Now (goes straight to checkout)",
       "verification": "bash scripts/verify.sh full  # + http_check on seeded product for 'Ingredients' and 'Buy Now'",
-      "state": "not_started",
+      "state": "active",
       "evidence": ""
     },
     {

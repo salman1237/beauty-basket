@@ -9,11 +9,20 @@
                 </label>
             </div>
 
-            <div class="col-lg-18">               
+            <div class="col-lg-18">
+                <span class="all-variants">
+                    {{ trans('storefront::product.all_variants') }}: ({{ $variation->values->count() }})
+                </span>
+
                 <ul class="list-inline form-custom-radio custom-selection">
                     @foreach ($variation->values as $value)
                         <li
+                            @if ($variation->type === 'color')
+                                data-shade-code="{{ $value->color }}"
+                            @endif
                             :title="
+                                !isVariationValueEnabled('{{ $variation->uid }}', {{ $loop->parent->index }}, '{{ $value->uid }}') ?
+                                '{{ $value->label }} - {{ trans('storefront::product_card.out_of_stock_variant') }}' :
                                 isVariationValueEnabled('{{ $variation->uid }}', {{ $loop->parent->index }}, '{{ $value->uid }}') &&
                                 !isActiveVariationValue('{{ $variation->uid }}', '{{ $value->uid }}') ?
                                 '{{ trans('storefront::product.click_to_select') }} {{ $value->label }}' :
