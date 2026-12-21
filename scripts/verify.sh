@@ -203,6 +203,7 @@ layer_full() {
     http_check "/" 200 "$sec"
   done
   # F14: order tracking page
+  http_check "/products/matte-lip-crayon" 200 "product-qa-form\|qa-question\|Q&amp;A"
   http_check "/track-order" 200 "Track your order"
   http_check "/" 200 "Beauty Basket"
   if curl -sL --max-time 120 "$BASE_URL/" | grep -qE "RAAHAAN|BanglaDragon"; then

@@ -20,6 +20,7 @@ class SidebarExtender extends BaseSidebarExtender
                     $this->auth->hasAnyAccess([
                         'admin.products.create',
                         'admin.products.index',
+                        'admin.product_questions.index',
                         'admin.categories.index',
                         'admin.attributes.index',
                         'admin.attribute_sets.index',
@@ -33,6 +34,14 @@ class SidebarExtender extends BaseSidebarExtender
                     $item->route('admin.products.create');
                     $item->authorize(
                         $this->auth->hasAccess('admin.products.create')
+                    );
+                });
+
+                $item->item(trans('product::sidebar.questions'), function (Item $item) {
+                    $item->weight(45);
+                    $item->route('admin.product_questions.index');
+                    $item->authorize(
+                        $this->auth->hasAccess('admin.product_questions.index')
                     );
                 });
 

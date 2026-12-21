@@ -820,3 +820,18 @@
         }
     }
 }
+
+// Product Q&A
+.product-qa-item {
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.product-qa-form {
+    margin-top: 16px;
+    max-width: 560px;
+
+    .btn {
+        margin-top: 8px;
+    }
+}

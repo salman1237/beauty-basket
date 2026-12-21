@@ -47,6 +47,12 @@ trait EloquentRelations
     }
 
 
+    public function answeredQuestions(): HasMany
+    {
+        return $this->hasMany(\Modules\Product\Entities\ProductQuestion::class)->answered()->latest();
+    }
+
+
     public function faqs(): HasMany
     {
         return $this->hasMany(\Modules\Product\Entities\ProductFaq::class)->orderBy('position');

@@ -46,3 +46,21 @@ Route::get('products/index/table', [
     'uses' => 'ProductController@table',
     'middleware' => 'can:admin.products.index',
 ]);
+
+Route::get('product-questions', [
+    'as' => 'admin.product_questions.index',
+    'uses' => 'ProductQuestionController@index',
+    'middleware' => 'can:admin.product_questions.index',
+]);
+
+Route::put('product-questions/{id}', [
+    'as' => 'admin.product_questions.update',
+    'uses' => 'ProductQuestionController@update',
+    'middleware' => 'can:admin.product_questions.edit',
+]);
+
+Route::delete('product-questions/{id}', [
+    'as' => 'admin.product_questions.destroy',
+    'uses' => 'ProductQuestionController@destroy',
+    'middleware' => 'can:admin.product_questions.destroy',
+]);

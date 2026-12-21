@@ -99,6 +99,12 @@
                                     </li>
                                 @endif
 
+                                <li class="nav-item" role="presentation">
+                                    <a href="#qa" data-bs-toggle="tab" class="nav-link">
+                                        {{ trans('storefront::product_qa.tab', ['count' => $product->answeredQuestions->count()]) }}
+                                    </a>
+                                </li>
+
                                 @if (setting('reviews_enabled'))
                                     <li class="nav-item" role="presentation">
                                         <a
@@ -129,6 +135,7 @@
                             @include('storefront::public.products.show.tab_ingredients')
                             @include('storefront::public.products.show.tab_how_to_use')
                             @include('storefront::public.products.show.tab_faq')
+                            @include('storefront::public.products.show.tab_qa')
                             @include('storefront::public.products.show.tab_reviews')
                             @include('storefront::public.products.show.tab_specification')
                         </div>

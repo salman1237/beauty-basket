@@ -11,3 +11,7 @@ Route::get('products/{slug}/quick-view', 'ProductQuickViewController@show')->nam
 Route::post('products/{id}/price', 'ProductPriceController@show')->name('products.price.show');
 
 Route::get('suggestions', 'SuggestionController@index')->name('suggestions.index');
+
+Route::post('products/{id}/questions', 'ProductQuestionController@store')
+    ->name('products.questions.store')
+    ->middleware(['auth', 'throttle:5,1', \Spatie\Honeypot\ProtectAgainstSpam::class]);

@@ -161,8 +161,8 @@
       "priority": "P1",
       "behavior": "Logged-in shoppers can ask a product question; staff answer in admin; answered Q&A shows publicly",
       "verification": "vendor/bin/pest --filter=ProductQa   # requires dev dependencies",
-      "state": "active",
-      "evidence": "started"
+      "state": "passing",
+      "evidence": "Pest ProductQaTest (answered-only visibility, permissions); verify full OK; Q&A tab renders, admin route guarded"
     },
     {
       "id": "F16",
@@ -170,8 +170,8 @@
       "priority": "P1",
       "behavior": "Loyalty points are earned on delivered orders, shown on product page/cart, redeemable at checkout, with an account ledger and admin adjustments",
       "verification": "vendor/bin/pest --filter=Loyalty   # requires dev dependencies",
-      "state": "not_started",
-      "evidence": ""
+      "state": "active",
+      "evidence": "started"
     },
     {
       "id": "F17",

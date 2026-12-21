@@ -7,4 +7,10 @@ return [
         'edit' => 'product::permissions.edit',
         'destroy' => 'product::permissions.destroy',
     ],
+
+    'admin.product_questions' => [
+        'index' => 'product::permissions.questions_index',
+        'edit' => 'product::permissions.questions_edit',
+        'destroy' => 'product::permissions.questions_destroy',
+    ],
 ];
