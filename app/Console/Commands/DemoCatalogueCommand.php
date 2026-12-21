@@ -49,6 +49,7 @@ class DemoCatalogueCommand extends Command
         $this->assignAttributes();
         $this->faqs();
         $this->campaigns();
+        $this->reviews();
         Cache::flush();
         $this->info('Demo catalogue ready: ' . Product::withoutGlobalScopes()->count() . ' products.');
 
@@ -203,6 +204,35 @@ class DemoCatalogueCommand extends Command
 
             $sale->products()->sync($rows);
             FlashSale::flushLive();
+        }
+    }
+
+    /** Fictional reviewers only ("Demo Shopper ..."); no real customer data. */
+    private function reviews(): void
+    {
+        $plan = [
+            'vitamin-c-serum' => [5, 5, 4, 5, 3],
+            'niacinamide-serum' => [4, 4, 5],
+            'matte-lip-crayon' => [5, 4, 4, 2],
+            'cushion-foundation' => [3, 4],
+            'daily-sunscreen-spf50' => [5, 5, 5, 4],
+            'urban-runner-sneaker' => [4, 3, 5, 1],
+        ];
+        $comments = [5 => 'Absolutely love it, will buy again.', 4 => 'Very good, does what it says.', 3 => 'Decent, but not amazing.', 2 => 'Not for me.', 1 => 'Disappointed with the quality.'];
+
+        foreach ($plan as $slug => $ratings) {
+            $id = DB::table('products')->where('slug', $slug)->value('id');
+
+            if (! $id || DB::table('reviews')->where('product_id', $id)->where('reviewer_name', 'like', 'Demo Shopper%')->exists()) {
+                continue;
+            }
+
+            foreach ($ratings as $i => $rating) {
+                DB::table('reviews')->insert([
+                    'product_id' => $id, 'reviewer_id' => null, 'rating' => $rating, 'reviewer_name' => 'Demo Shopper ' . chr(65 + $i),
+                    'comment' => $comments[$rating], 'is_approved' => 1, 'created_at' => now()->subDays($i + 1), 'updated_at' => now()->subDays($i + 1),
+                ]);
+            }
         }
     }
 

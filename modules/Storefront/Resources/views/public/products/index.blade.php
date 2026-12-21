@@ -74,6 +74,8 @@
 
 @push('globals')
     <script>
+        FleetCart.langs['storefront::products.rating_and_up'] = '{{ trans("storefront::products.rating_and_up") }}';
+        FleetCart.langs['storefront::products.result_count'] = '{{ trans("storefront::products.result_count") }}';
         FleetCart.langs['storefront::products.showing_results'] = '{{ trans("storefront::products.showing_results") }}';
     </script>
     

@@ -1,4 +1,16 @@
 <div class="search-result">
+    <template x-if="hasActiveFilters">
+        <div class="active-filters">
+            <template x-for="chip in activeFilters" :key="chip.key">
+                <button type="button" class="filter-chip" @click="chip.remove()">
+                    <span x-text="chip.label"></span> <i class="las la-times"></i>
+                </button>
+            </template>
+
+            <button type="button" class="filter-clear" @click="clearFilters()">{{ trans('storefront::products.clear_filters') }}</button>
+        </div>
+    </template>
+
     <div class="search-result-top">
         <div class="content-left">
             <template x-if="queryParams.query">
@@ -27,6 +39,8 @@
         </div>
 
         <div class="content-right">
+            <span class="result-count" x-show="!fetchingProducts" x-text="trans('storefront::products.result_count', { count: products.total || 0 })"></span>
+
             <div class="sorting-bar">
                 <div class="mobile-view-filter" @click.stop="$store.layout.openSidebarFilter()">
                     <i class="las la-sliders-h"></i>

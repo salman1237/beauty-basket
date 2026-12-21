@@ -189,6 +189,11 @@ layer_full() {
   http_check "/brands" 200 "Everyday glow, made simple"
   http_check "/brands" 200 "brands-panel"
   http_check "/brands/glowdora/products" 200 "Everyday glow, made simple"
+  # F11: listing facets and filters (brand multi-select, rating, shade, counts)
+  json_check "/products" '"facets"'
+  json_check "/products?brand=glowdora,velvet-luxe" "velvet-luxe"
+  json_check "/products?rating=4" "vitamin-c-serum"
+  json_check "/products?shade=Rosewood" "matte-lip-crayon"
   http_check "/" 200 "Beauty Basket"
   if curl -sL --max-time 120 "$BASE_URL/" | grep -qE "RAAHAAN|BanglaDragon"; then
     fail "home page still shows the previous brand" "RAAHAAN/BanglaDragon text found" "run: php artisan beauty-basket:brand, then grep the view for hard-coded names"

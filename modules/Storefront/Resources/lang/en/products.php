@@ -26,4 +26,12 @@ return [
     ],
     'no_product_found' => 'Oops! No product found.',
     'showing_results' => 'Showing :from-:to of :total results',
+    'categories' => 'Categories',
+    'brand' => 'Brand',
+    'rating' => 'Rating',
+    'and_up' => '& up',
+    'shade' => 'Shade',
+    'clear_filters' => 'Clear filters',
+    'rating_and_up' => ':rating★ and up',
+    'result_count' => ':count products',
 ];

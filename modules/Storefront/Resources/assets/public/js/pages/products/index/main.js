@@ -26,6 +26,12 @@ Alpine.data(
     }) => ({
         fetchingProducts: false,
         products: { data: [] },
+        facets: { categories: [], brands: [], ratings: [], shades: [] },
+        selectedBrands: initialBrandSlug ? initialBrandSlug.split(",") : [],
+        selectedShades: [],
+        selectedRating: null,
+        contextBrandSlug: initialBrandSlug,
+        contextCategorySlug: initialCategorySlug,
         attributeFilters: [],
         variationFilters: [],
         initialBrandName,
@@ -47,6 +53,134 @@ Alpine.data(
             sort: initialSort,
             perPage: initialPerPage,
             page: initialPage,
+        },
+
+        // active filter chips: [{ key, label, remove() }]
+        get activeFilters() {
+            const chips = [];
+            const isContextBrand = (slug) => this.contextBrandSlug === slug;
+
+            if (
+                this.queryParams.category &&
+                this.queryParams.category !== this.contextCategorySlug
+            ) {
+                const category = this.facets.categories.find(
+                    (c) => c.slug === this.queryParams.category
+                );
+
+                chips.push({
+                    key: "category:" + this.queryParams.category,
+                    label: category ? category.name : this.queryParams.category,
+                    remove: () => this.selectCategory(this.contextCategorySlug, ""),
+                });
+            }
+
+            this.selectedBrands
+                .filter((slug) => !isContextBrand(slug))
+                .forEach((slug) => {
+                    const brand = this.facets.brands.find((b) => b.slug === slug);
+
+                    chips.push({
+                        key: "brand:" + slug,
+                        label: brand ? brand.name : slug,
+                        remove: () => this.toggleBrand(slug),
+                    });
+                });
+
+            if (this.selectedRating) {
+                chips.push({
+                    key: "rating",
+                    label: trans("storefront::products.rating_and_up", { rating: this.selectedRating }),
+                    remove: () => this.setRating(null),
+                });
+            }
+
+            this.selectedShades.forEach((label) =>
+                chips.push({
+                    key: "shade:" + label,
+                    label,
+                    remove: () => this.toggleShade(label),
+                })
+            );
+
+            Object.entries(this.queryParams.attribute || {}).forEach(([slug, values]) =>
+                values.forEach((value) =>
+                    chips.push({
+                        key: "attr:" + slug + ":" + value,
+                        label: value,
+                        remove: () => this.toggleAttributeFilter(slug, value),
+                    })
+                )
+            );
+
+            if (this.queryParams.fromPrice > minPrice || this.queryParams.toPrice < maxPrice) {
+                chips.push({
+                    key: "price",
+                    label: `${this.queryParams.fromPrice} - ${this.queryParams.toPrice}`,
+                    remove: () => this.updatePriceRange(minPrice, maxPrice),
+                });
+            }
+
+            return chips;
+        },
+
+        get hasActiveFilters() {
+            return this.activeFilters.length > 0;
+        },
+
+        categoryCount(slug) {
+            const category = this.facets.categories.find((c) => c.slug === slug);
+
+            return category ? category.count : 0;
+        },
+
+        selectCategory(slug, name) {
+            this.categoryName = name;
+            this.queryParams.category = slug || null;
+            this.queryParams.attribute = {};
+            this.resetPage();
+            this.fetchProducts();
+        },
+
+        toggleBrand(slug) {
+            this.selectedBrands = this.selectedBrands.includes(slug)
+                ? this.selectedBrands.filter((s) => s !== slug)
+                : [...this.selectedBrands, slug];
+
+            this.resetPage();
+            this.fetchProducts({ updateAttributeFilters: false });
+        },
+
+        setRating(min) {
+            this.selectedRating = this.selectedRating === min ? null : min;
+            this.resetPage();
+            this.fetchProducts({ updateAttributeFilters: false });
+        },
+
+        toggleShade(label) {
+            this.selectedShades = this.selectedShades.includes(label)
+                ? this.selectedShades.filter((s) => s !== label)
+                : [...this.selectedShades, label];
+
+            this.resetPage();
+            this.fetchProducts({ updateAttributeFilters: false });
+        },
+
+        resetPage() {
+            this.currentPage = 1;
+            this.queryParams.page = 1;
+        },
+
+        clearFilters() {
+            this.selectedBrands = this.contextBrandSlug ? [this.contextBrandSlug] : [];
+            this.selectedShades = [];
+            this.selectedRating = null;
+            this.queryParams.attribute = {};
+            this.queryParams.variation = {};
+            this.queryParams.category = this.contextCategorySlug || null;
+            this.resetPage();
+            this.$refs.priceRange.noUiSlider.set([minPrice, maxPrice]);
+            this.fetchProducts();
         },
 
         get emptyProducts() {
@@ -139,6 +273,7 @@ Alpine.data(
                 this.queryParams.attribute[slug].push(value);
             }
 
+            this.resetPage();
             this.fetchProducts({ updateAttributeFilters: false });
         },
 
@@ -200,10 +335,19 @@ Alpine.data(
 
             try {
                 const response = await axios.get(
-                    route("products.index", this.queryParams)
+                    route("products.index", {
+                        ...this.queryParams,
+                        brand: this.selectedBrands.join(",") || null,
+                        shade: this.selectedShades.join(",") || null,
+                        rating: this.selectedRating,
+                    })
                 );
 
                 this.products = response.data.products;
+
+                if (response.data.facets) {
+                    this.facets = response.data.facets;
+                }
 
                 if (options.updateAttributeFilters !== false) {
                     this.attributeFilters = response.data.attributes;

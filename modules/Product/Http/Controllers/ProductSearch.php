@@ -8,6 +8,7 @@ use Modules\Product\Entities\Product;
 use Modules\Category\Entities\Category;
 use Modules\Attribute\Entities\Attribute;
 use Modules\Variation\Entities\Variation;
+use Modules\Product\Filters\Facets;
 use Modules\Product\Filters\ProductFilter;
 use Modules\Product\Events\ShowingProductList;
 
@@ -40,18 +41,22 @@ trait ProductSearch
 
         event(new ShowingProductList($products));
 
+        $facets = new Facets(collect($productIds));
+
         return response()->json([
             'products' => $products,
-            'attributes' => $this->getAttributes($productIds),
+            'attributes' => $this->getAttributes($productIds, $facets),
             'variations' => $this->getVariations(),
+            'facets' => $facets->all(),
         ]);
     }
 
 
-    private function getAttributes($productIds)
+    private function getAttributes($productIds, Facets $facets)
     {
+        // Shop, brand, tag and root-category listings: attributes that exist on the matching products.
         if (!request()->filled('category') || $this->filteringViaRootCategory()) {
-            return collect();
+            return $facets->attributes($facets->idsExcept(['attribute']));
         }
 
         return Attribute::with('values')

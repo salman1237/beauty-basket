@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Query\JoinClause;
 use Modules\Attribute\Entities\Attribute;
 use Modules\Attribute\Entities\AttributeValue;
+use Modules\Variation\Entities\VariationValue;
 
 class QueryStringFilter
 {
@@ -116,10 +117,48 @@ class QueryStringFilter
     }
 
 
+    /** One slug, or several separated by commas. */
     public function brand($query, $slug)
     {
-        $query->whereHas('brand', function ($brandQuery) use ($slug) {
-            $brandQuery->where('slug', $slug);
+        $slugs = array_filter(is_array($slug) ? $slug : explode(',', $slug));
+
+        $query->whereHas('brand', function ($brandQuery) use ($slugs) {
+            $brandQuery->whereIn('slug', $slugs);
+        });
+    }
+
+
+    /** Minimum average rating (1 to 5) over approved reviews. */
+    public function rating($query, $minimum)
+    {
+        $minimum = max(1, min(5, (int) $minimum));
+
+        $query->whereIn('products.id', function ($sub) use ($minimum) {
+            $sub->select('product_id')->from('reviews')->where('is_approved', 1)
+                ->groupBy('product_id')->havingRaw('AVG(rating) >= ?', [$minimum]);
+        });
+    }
+
+
+    /** Shade / colour labels (comma separated): products with a variant that uses any of them. */
+    public function shade($query, $labels)
+    {
+        $labels = array_filter(is_array($labels) ? $labels : explode(',', $labels));
+
+        $uids = VariationValue::whereHas('variation', fn ($q) => $q->where('type', 'color'))
+            ->whereHas('translations', fn ($q) => $q->whereIn('label', $labels))
+            ->pluck('uid');
+
+        $query->whereHas('variants', function ($variantQuery) use ($uids) {
+            $variantQuery->where(function ($q) use ($uids) {
+                foreach ($uids as $uid) {
+                    $q->orWhere('uids', 'LIKE', "%{$uid}%");
+                }
+
+                if ($uids->isEmpty()) {
+                    $q->whereRaw('1 = 0');
+                }
+            });
         });
     }
 

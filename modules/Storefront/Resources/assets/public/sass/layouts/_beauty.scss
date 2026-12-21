@@ -473,3 +473,84 @@
     font-weight: 600;
     color: var(--color-primary);
 }
+
+// Listing filters: facets, chips, result count
+.facet-list {
+    max-height: 220px;
+    overflow: auto;
+    margin: 0;
+
+    li a {
+        display: flex;
+        gap: 6px;
+        padding: 3px 0;
+        color: inherit;
+
+        small {
+            margin-inline-start: auto;
+            opacity: 0.6;
+        }
+    }
+
+    li.active a {
+        color: var(--color-primary);
+        font-weight: 700;
+    }
+
+    .facet-stars {
+        color: #f5a623;
+        letter-spacing: 1px;
+    }
+}
+
+.facet-shades {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    .facet-shade {
+        width: 26px;
+        height: 26px;
+        border: 2px solid #fff;
+        border-radius: 50%;
+        box-shadow: 0 0 0 1px #ccc;
+        cursor: pointer;
+
+        &.active {
+            box-shadow: 0 0 0 2px var(--color-primary);
+        }
+    }
+}
+
+.active-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+
+    .filter-chip {
+        padding: 3px 10px;
+        border: 1px solid var(--color-primary);
+        border-radius: 14px;
+        background: var(--color-primary-alpha-10);
+        color: var(--color-primary);
+        font-size: 12px;
+        cursor: pointer;
+    }
+
+    .filter-clear {
+        border: 0;
+        background: none;
+        color: #555;
+        text-decoration: underline;
+        font-size: 12px;
+        cursor: pointer;
+    }
+}
+
+.result-count {
+    margin-inline-end: 12px;
+    font-size: 13px;
+    opacity: 0.75;
+}
