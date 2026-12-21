@@ -251,8 +251,8 @@
       "priority": "P0",
       "behavior": "A sanitised seeder creates a demo catalogue of cosmetics and shoes with shades, sizes, brands and campaigns, with no customer data",
       "verification": "php artisan db:seed --class=BeautyBasketDemoSeeder && bash scripts/verify.sh full",
-      "state": "active",
-      "evidence": ""
+      "state": "blocked",
+      "evidence": "2026-12-21: partial. php artisan beauty-basket:demo creates 4 fictional brands, 13 categories, 15 products (shades, sizes, attributes, OOS shade), SVG images, no customer data. Remaining: flash-deal campaigns (needs F09) then re-verify."
     }
   ]
 }
