@@ -51,6 +51,7 @@ class DemoCatalogueCommand extends Command
         $this->campaigns();
         $this->reviews();
         $this->seoBlocks();
+        $this->stockHealth();
         Cache::flush();
         $this->info('Demo catalogue ready: ' . Product::withoutGlobalScopes()->count() . ' products.');
 
@@ -270,6 +271,18 @@ class DemoCatalogueCommand extends Command
                     'comment' => $comments[$rating], 'is_approved' => 1, 'is_verified' => $i % 2 === 0, 'created_at' => now()->subDays($i + 1), 'updated_at' => now()->subDays($i + 1),
                 ]);
             }
+        }
+    }
+
+    /** A few expiring and low-stock items so the admin reports have something to show in the demo. */
+    private function stockHealth(): void
+    {
+        foreach (['vitamin-c-serum' => 25, 'matte-lip-crayon' => 52, 'cushion-foundation' => -3, 'daily-sunscreen-spf50' => 400, 'niacinamide-serum' => 300] as $slug => $days) {
+            DB::table('products')->where('slug', $slug)->whereNull('expires_at')->update(['expires_at' => now()->addDays($days)->toDateString()]);
+        }
+
+        foreach (['argan-shampoo' => 4, 'cushion-foundation' => 0] as $slug => $qty) {
+            DB::table('products')->where('slug', $slug)->where('manage_stock', 1)->where('qty', '>', $qty)->update(['qty' => $qty, 'in_stock' => $qty > 0]);
         }
     }
 

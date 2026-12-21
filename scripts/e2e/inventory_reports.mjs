@@ -1,0 +1,35 @@
+import { chromium } from 'playwright';
+const base = 'http://localhost:8000';
+const b = await chromium.launch();
+const p = await b.newPage();
+const errs = []; p.on('pageerror', e => errs.push(String(e)));
+await p.goto(base + '/admin/login', { waitUntil: 'networkidle' });
+await p.fill('input[name=email]', process.env.ADMIN_EMAIL || 'admin@beautybasket.test');
+await p.fill('input[name=password]', process.env.ADMIN_PASSWORD);
+await p.click('button[type=submit]');
+await p.waitForLoadState('networkidle');
+let r = await p.goto(base + '/admin/reports/low-stock', { waitUntil: 'networkidle' });
+console.log('low-stock', r.status(), 'rows', await p.locator('.low-stock-table tbody tr').count(), '| sold-out labels', await p.locator('.low-stock-table .label-danger').count());
+await p.fill('input[name=threshold]', '3');
+await p.click('button:has-text("Apply")'); await p.waitForLoadState('networkidle');
+console.log('threshold 3 rows', await p.locator('.low-stock-table tbody tr').count());
+r = await p.goto(base + '/admin/reports/near-expiry', { waitUntil: 'networkidle' });
+console.log('near-expiry', r.status(), 'rows', await p.locator('.near-expiry-table tbody tr').count(), '| expired labels', await p.locator('.near-expiry-table .label-danger').count());
+await p.fill('input[name=days]', '400');
+await p.click('button:has-text("Apply")'); await p.waitForLoadState('networkidle');
+console.log('window 400 days rows', await p.locator('.near-expiry-table tbody tr').count());
+console.log('sidebar links', await p.locator('a[href$="/admin/reports/low-stock"], a[href$="/admin/reports/near-expiry"]').count() > 0);
+// expiry date field on the product form saves
+const id = process.env.PRODUCT_ID || '1';
+await p.goto(`${base}/admin/products/${id}/edit`, { waitUntil: 'networkidle' });
+const before = await p.inputValue('#expires_at').catch(() => 'no-field');
+console.log('expires_at field value before:', before);
+await p.fill('#expires_at', '2027-03-01');
+await p.locator('button.btn-primary:has-text("Save")').first().click();
+await p.waitForLoadState('networkidle');
+await p.waitForTimeout(1500);
+await p.goto(`${base}/admin/products/${id}/edit`, { waitUntil: 'networkidle' });
+console.log('expires_at after save:', await p.inputValue('#expires_at'));
+if (before && before !== 'no-field') { await p.fill('#expires_at', before); await p.locator('button.btn-primary:has-text("Save")').first().click(); await p.waitForLoadState('networkidle'); await p.waitForTimeout(1000); }
+console.log('errors', errs.length ? errs : 'none');
+await b.close();

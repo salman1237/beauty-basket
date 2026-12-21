@@ -7,3 +7,15 @@ Route::get('reports', [
     'uses' => 'ReportController@index',
     'middleware' => 'can:admin.reports.index',
 ]);
+
+Route::get('reports/low-stock', [
+    'as' => 'admin.reports.low_stock',
+    'uses' => 'InventoryReportController@lowStock',
+    'middleware' => 'can:admin.reports.index',
+]);
+
+Route::get('reports/near-expiry', [
+    'as' => 'admin.reports.near_expiry',
+    'uses' => 'InventoryReportController@nearExpiry',
+    'middleware' => 'can:admin.reports.index',
+]);

@@ -19,6 +19,22 @@ class SidebarExtender extends BaseSidebarExtender
                 $item->authorize(
                     $this->auth->hasAccess('admin.reports.index')
                 );
+
+                $item->item(trans('report::inventory.low_stock'), function (Item $item) {
+                    $item->weight(30);
+                    $item->route('admin.reports.low_stock');
+                    $item->authorize(
+                        $this->auth->hasAccess('admin.reports.index')
+                    );
+                });
+
+                $item->item(trans('report::inventory.near_expiry'), function (Item $item) {
+                    $item->weight(31);
+                    $item->route('admin.reports.near_expiry');
+                    $item->authorize(
+                        $this->auth->hasAccess('admin.reports.index')
+                    );
+                });
             });
         });
     }

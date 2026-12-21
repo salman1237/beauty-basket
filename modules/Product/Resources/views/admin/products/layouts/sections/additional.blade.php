@@ -35,6 +35,18 @@
             </div>
         @endforeach
 
+        <div class="form-group">
+            <label for="expires_at" class="col-sm-12 control-label text-left">
+                {{ trans('product::attributes.expires_at') }}
+            </label>
+
+            <div class="col-sm-12">
+                <input type="date" name="expires_at" id="expires_at" class="form-control" v-model="form.expires_at">
+
+                <span class="help-block text-red" v-if="errors.has('expires_at')" v-text="errors.get('expires_at')"></span>
+            </div>
+        </div>
+
         @foreach (['ingredients', 'how_to_use', 'benefits'] as $field)
             <div class="form-group">
                 <label for="{{ $field }}" class="col-sm-12 control-label text-left">

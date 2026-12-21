@@ -8,4 +8,5 @@ return [
     'ingredients' => 'উপাদান',
     'how_to_use' => 'ব্যবহারবিধি',
     'benefits' => 'উপকারিতা',
+    'expires_at' => 'মেয়াদ শেষের তারিখ',
 ];

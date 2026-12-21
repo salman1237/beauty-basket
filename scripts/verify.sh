@@ -145,6 +145,13 @@ http_check() { # path expected_status [must_contain]
   rm -f "$tmp"
 }
 
+redirect_check() { # path expected_status  (no redirect following: protected admin routes must answer 302, never 500)
+  local path="$1" want="$2" code
+  code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 120 "$BASE_URL$path" 2>/dev/null || echo 000)
+  if [ "$code" = "$want" ]; then pass "GET $path -> $code (auth gate, no redirect followed)"
+  else fail "GET $path -> $code (wanted $want)" "protected admin route did not behave as an auth gate" "storage/logs/laravel.log has the trace"; fi
+}
+
 json_check() { # path needle  (GET with Accept: application/json, follow redirects)
   local path="$1" needle="$2" tmp code
   tmp=$(mktemp)
@@ -203,6 +210,9 @@ layer_full() {
     http_check "/" 200 "$sec"
   done
   # F14: order tracking page
+  # F24: admin inventory reports sit behind auth (302), never 500
+  redirect_check "/admin/reports/low-stock" 302
+  redirect_check "/admin/reports/near-expiry" 302
   # F23: free-shipping progress bar markup on cart
   http_check "/cart" 200 "free-shipping-bar"
   # F22: shoe size chart + size filter

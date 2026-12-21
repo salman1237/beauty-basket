@@ -242,8 +242,8 @@
       "priority": "P1",
       "behavior": "Admin has low-stock and near-expiry reports",
       "verification": "bash scripts/verify.sh full  # + admin report route returns 302 (auth) not 500",
-      "state": "active",
-      "evidence": "started"
+      "state": "passing",
+      "evidence": "Pest InventoryReportsTest (low-stock threshold/sort, near-expiry window incl. expired); verify full OK incl. admin /reports/low-stock and /near-expiry -> 302 (auth gate, not 500); Chromium inventory_reports.mjs: both reports 200 with rows, sold-out/expired labels, filters work, sidebar links, expires_at product field saves"
     },
     {
       "id": "F25",

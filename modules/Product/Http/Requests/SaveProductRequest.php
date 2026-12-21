@@ -50,6 +50,7 @@ class SaveProductRequest extends Request
                 'country_of_origin' => 'nullable|string|max:100',
                 'barcode' => 'nullable|string|max:64',
                 'expiry_note' => 'nullable|string|max:255',
+                'expires_at' => 'nullable|date',
                 'ingredients' => 'nullable|string|max:20000',
                 'how_to_use' => 'nullable|string|max:20000',
                 'benefits' => 'nullable|string|max:20000',

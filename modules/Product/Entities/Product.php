@@ -63,6 +63,7 @@ class Product extends Model implements Sitemapable
         'country_of_origin',
         'barcode',
         'expiry_note',
+        'expires_at',
         'price',
         'special_price',
         'special_price_type',
@@ -93,6 +94,7 @@ class Product extends Model implements Sitemapable
         'start_date' => 'datetime',
         'end_date' => 'datetime',
         'deleted_at' => 'datetime',
+        'expires_at' => 'date',
     ];
 
 

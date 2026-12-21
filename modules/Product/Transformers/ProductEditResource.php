@@ -32,6 +32,7 @@ class ProductEditResource extends JsonResource
             'country_of_origin' => $this->country_of_origin,
             'barcode' => $this->barcode,
             'expiry_note' => $this->expiry_note,
+            'expires_at' => $this->expires_at?->format('Y-m-d'),
             'brand_id' => $this->brand_id ?? '',
             'categories' => $this->categories->pluck('id'),
             'tags' => $this->tags->pluck('id'),

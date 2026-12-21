@@ -75,4 +75,5 @@ return [
     ],
     'faq_question' => 'Question',
     'faq_answer' => 'Answer',
+    'expires_at' => 'Expiry Date',
 ];
