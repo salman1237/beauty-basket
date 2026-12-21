@@ -78,7 +78,9 @@
             @yield('content')
 
             @include('storefront::public.home.sections.newsletter_subscription')
+            @include('storefront::public.layouts.trust_badges')
             @include('storefront::public.layouts.footer')
+            @include('storefront::public.layouts.mini_bag')
 
             <div
                 class="overlay"

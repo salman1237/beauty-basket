@@ -3,7 +3,7 @@
         <div class="top-nav">
             <div class="d-flex justify-content-between">
                 <div class="top-nav-left d-none d-lg-block">
-                    <span>{{ setting('storefront_welcome_text') }}</span>
+                    <span>{{ setting('storefront_welcome_text') ?: trans('storefront::beauty.utility_bar', ['amount' => number_format((float) setting('free_shipping_min_amount', 2000))]) }}</span>
                 </div>
 
                 <div class="top-nav-right">

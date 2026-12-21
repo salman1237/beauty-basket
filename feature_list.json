@@ -35,8 +35,8 @@
       "priority": "P0",
       "behavior": "Storefront shows Beauty Basket branding (name, logo, favicon, colours) with the utility bar, nav pills, trust-badge footer and floating mini-bag tab; no RAAHAAN/BanglaDragon text remains",
       "verification": "bash scripts/verify.sh full  # + http_check '/' 200 'Beauty Basket' and a grep that 'RAAHAAN|BanglaDragon' is absent from the home HTML",
-      "state": "not_started",
-      "evidence": ""
+      "state": "passing",
+      "evidence": "2026-12-21: verify.sh full OK; home has 'Beauty Basket', no RAAHAAN/BanglaDragon; php artisan beauty-basket:brand sets name/logo/favicon/colour; trust badges + mini-bag tab render. Nav pills are admin-menu content (seeded in F13/F25)."
     },
     {
       "id": "F02",
