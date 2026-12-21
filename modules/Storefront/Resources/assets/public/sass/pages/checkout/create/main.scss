@@ -1,0 +1,237 @@
+@import "../../../utils/common/_steps";
+@import "../../../utils/common/_order-summary";
+@import "layouts/_checkout-left";
+@import "layouts/_checkout-right";
+
+.checkout-wrap {
+    margin-top: 50px;
+}
+
+.checkout-form {
+    display: flex;
+    position: relative;
+    width: 1300px;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    align-items: flex-start;
+
+    .checkout-inner {
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+    }
+
+    .order-summary {
+        .cart-items {
+            margin: 0 0 17px;
+            overflow-y: auto;
+
+            &::-webkit-scrollbar {
+                width: 3px;
+            }
+        }
+    }
+}
+
+// BD Specific Checkout Styles
+.customer-information {
+    background: #fff;
+    padding: 30px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+
+    .section-title {
+        margin-bottom: 25px;
+        font-size: 18px;
+        font-weight: 600;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 15px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+
+        label {
+            font-weight: 500;
+            span { color: red; }
+        }
+    }
+
+    .bkash-info-box {
+        background: #f9f9f9;
+        border: 1px dashed #e23b70;
+        padding: 20px;
+        border-radius: 4px;
+        margin-top: 10px;
+
+        .bkash-merchant-info {
+            font-size: 16px;
+            margin-bottom: 15px;
+            .bkash-number {
+                font-weight: bold;
+                color: #e23b70;
+                font-size: 18px;
+            }
+        }
+    }
+}
+
+// Checkout Sections (Payment & Shipping)
+.checkout-section {
+    margin-bottom: 24px;
+
+    .section-title {
+        font-size: 18px;
+        font-weight: 600;
+        color: #1a1a2e;
+        margin-bottom: 12px;
+    }
+}
+
+.checkout-section-card {
+    background: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 8px;
+    padding: 6px 0;
+    overflow: hidden;
+}
+
+.checkout-option-row {
+    padding: 14px 22px;
+    transition: background-color 0.15s ease;
+
+    &:not(:last-child) {
+        border-bottom: 1px solid #f2f2f2;
+    }
+
+    &.is-selected {
+        background-color: #fafffe;
+    }
+}
+
+.checkout-option-label {
+    display: flex;
+    align-items: flex-start;
+    cursor: pointer;
+    margin: 0;
+    gap: 12px;
+
+    input[type="radio"] {
+        position: absolute;
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+}
+
+.custom-radio-circle {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #ccc;
+    border-radius: 50%;
+    margin-top: 2px;
+    position: relative;
+    transition: border-color 0.15s ease;
+
+    &::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #1a5c3a;
+        opacity: 0;
+        transition: opacity 0.15s ease;
+    }
+}
+
+input[type="radio"]:checked + .custom-radio-circle {
+    border-color: #1a5c3a;
+
+    &::after {
+        opacity: 1;
+    }
+}
+
+.checkout-option-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.checkout-option-name {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #1a1a2e;
+    line-height: 1.4;
+}
+
+.checkout-option-desc {
+    font-size: 13px;
+    color: #888;
+    line-height: 1.4;
+}
+
+// Shipping specific
+.shipping-label {
+    display: flex;
+    align-items: center;
+    width: 100%;
+
+    .checkout-option-name {
+        flex-grow: 1;
+        font-weight: 500;
+    }
+}
+
+.shipping-cost {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a2e;
+    white-space: nowrap;
+    margin-left: auto;
+}
+
+.text-line-through {
+    text-decoration: line-through;
+    color: #bbb !important;
+}
+
+.checkout-help-note {
+    font-size: 13px;
+    padding: 8px 22px 12px;
+    margin: 0;
+}
+
+.text-success {
+    color: #1a8c4e !important;
+}
+
+.text-muted {
+    color: #999 !important;
+}
+
+@media screen and (max-width: 1280px) {
+    .checkout-form {
+        .checkout-inner {
+            flex-direction: column;
+        }
+    }
+}
+
+@media screen and (max-width: 991px) {
+    .checkout-wrap {
+        margin-top: 30px;
+    }
+
+    .checkout-form {
+        flex-direction: column;
+        align-items: unset;
+    }
+}

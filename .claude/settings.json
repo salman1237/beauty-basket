@@ -1,0 +1,71 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(./**)",
+      "Bash(bash scripts/*)",
+      "Bash(bash init.sh)",
+      "Bash(php artisan list:*)",
+      "Bash(php artisan route:list:*)",
+      "Bash(php artisan migrate:status:*)",
+      "Bash(php artisan migrate)",
+      "Bash(php artisan optimize:clear)",
+      "Bash(php artisan --version)",
+      "Bash(php -l:*)",
+      "Bash(composer validate:*)",
+      "Bash(composer audit:*)",
+      "Bash(vendor/bin/pest:*)",
+      "Bash(npm run build)",
+      "Bash(npm run dev)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git checkout -b:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./scripts/env.local.sh)",
+      "Read(./**/*.sql)",
+      "Read(./storage/app/public/**)",
+      "Edit(./.env)",
+      "Edit(./.env.*)",
+      "Edit(./vendor/**)",
+      "Edit(./node_modules/**)",
+      "Edit(./public/build/**)",
+      "Edit(./bootstrap/cache/**)",
+      "Bash(rm -rf:*)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(php artisan migrate:fresh:*)",
+      "Bash(php artisan migrate:reset:*)",
+      "Bash(php artisan migrate:rollback:*)",
+      "Bash(php artisan db:wipe:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "bash .claude/hooks/block-destructive.sh" }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          { "type": "command", "command": "bash .claude/hooks/protect-paths.sh" }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "bash .claude/hooks/stop-gate.sh" }
+        ]
+      }
+    ]
+  }
+}

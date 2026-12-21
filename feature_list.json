@@ -1,0 +1,258 @@
+{
+  "_readme": "Each item = behaviour + verification command + state. WIP = 1: at most ONE item may be 'active'. States: not_started -> active -> passing, or blocked. Only a passing verification command moves an item to 'passing'; record the proof in 'evidence'. 'verify.sh http' lines mean: bash scripts/verify.sh full, plus the named check being added to scripts/verify.sh as part of the feature. Order follows docs/Gap_Analysis.md section 4.",
+  "version": 1,
+  "features": [
+    {
+      "id": "F00",
+      "fr": "harness",
+      "priority": "P0",
+      "behavior": "Repo has the harness pack (CLAUDE.md router, docs/, feature_list.json, progress file, init.sh, verify.sh, hooks, reviewer) and a clean git history without secrets, dumps, zips or uploads",
+      "verification": "bash scripts/verify.sh",
+      "state": "passing",
+      "evidence": "2026-12-21: bash scripts/verify.sh full -> VERIFY OK (0 failures, 4 known warnings: no baseline commit yet, /cpanel-setup H2, .env prod URL R-2, soft-404 H7); 24 hook cases pass"
+    },
+    {
+      "id": "H2",
+      "fr": "debt",
+      "priority": "P0",
+      "behavior": "GET /cpanel-setup returns 404 and check_logo.php is removed; the old behaviour (storage:link, cache clear) is available only as an authenticated admin action or a documented CLI command",
+      "verification": "bash scripts/verify.sh full  # with http_check '/cpanel-setup' 404 added",
+      "state": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "H7",
+      "fr": "debt",
+      "priority": "P0",
+      "behavior": "Unknown storefront URLs and missing products/categories/brands return HTTP 404 while still rendering the branded 404 page (today they return 200: a soft-404 that harms SEO)",
+      "verification": "bash scripts/verify.sh full  # the 404 checks become hard failures once this item is passing",
+      "state": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "F01",
+      "fr": "FR-1",
+      "priority": "P0",
+      "behavior": "Storefront shows Beauty Basket branding (name, logo, favicon, colours) with the utility bar, nav pills, trust-badge footer and floating mini-bag tab; no RAAHAAN/BanglaDragon text remains",
+      "verification": "bash scripts/verify.sh full  # + http_check '/' 200 'Beauty Basket' and a grep that 'RAAHAAN|BanglaDragon' is absent from the home HTML",
+      "state": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "F02",
+      "fr": "FR-2",
+      "priority": "P0",
+      "behavior": "Products have unit_label, country_of_origin, barcode, expiry_note columns, editable in admin and saved/validated; existing products are unaffected",
+      "verification": "php artisan migrate:status | grep cosmetic_fields && bash scripts/verify.sh runtime",
+      "state": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "F03",
+      "fr": "FR-2",
+      "priority": "P0",
+      "behavior": "Products have translatable ingredients, how_to_use and benefits (en + bn) editable in admin",
+      "verification": "php artisan migrate:status | grep product_text_fields && bash scripts/verify.sh runtime",
+      "state": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "F04",
+      "fr": "FR-2",
+      "priority": "P0",
+      "behavior": "Attribute sets Skin Type, Skin Concern, Finish, Gender, Origin exist (seeded, filterable) and appear as sidebar filters on /products",
+      "verification": "bash scripts/verify.sh full  # + http_check '/products' 200 'Skin Concern'",
+      "state": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "F05",
+      "fr": "FR-3",
+      "priority": "P0",
+      "behavior": "Product card shows NEW/% OFF badges, unit or variant-count label, and the CTA switches between Add to Bag and Preview Shades/Sizes; Preview opens a quick view that adds the chosen variant to the bag",
+      "verification": "bash scripts/verify.sh full  # + http_check on /products for 'Preview Shades' and a quick-view JSON endpoint 200",
+      "state": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "F06",
+      "fr": "FR-4",
+      "priority": "P0",
+      "behavior": "Product page variant picker shows shade swatches with name/code, 'All Variants: (N)', swaps gallery image per shade, and disables out-of-stock variants",
+      "verification": "bash scripts/verify.sh full  # + http_check on a seeded multi-shade product for 'All Variants'",
+      "state": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "F07",
+      "fr": "FR-4",
+      "priority": "P0",
+      "behavior": "Product page has Description, Ingredients, How to use, FAQ tabs, Benefits block, trust box, Save ৳X chip and Buy Now (goes straight to checkout)",
+      "verification": "bash scripts/verify.sh full  # + http_check on seeded product for 'Ingredients' and 'Buy Now'",
+      "state": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "F08",
+      "fr": "FR-4",
+      "priority": "P0",
+      "behavior": "Admin can add per-product FAQ items (repeatable, en + bn) and they render as an accordion with FAQPage JSON-LD",
+      "verification": "bash scripts/verify.sh full  # + http_check for 'FAQPage' in a seeded product",
+      "state": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "F09",
+      "fr": "FR-8",
+      "priority": "P0",
+      "behavior": "Multiple named flash-deal campaigns, each with /flash-deals/{slug} landing page, countdown and header pill; /offers lists active campaigns",
+      "verification": "bash scripts/verify.sh full  # + http_check '/flash-deals/clearance-sale' 200 and '/offers' 200 on seeded data",
+      "state": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "F10",
+      "fr": "FR-7",
+      "priority": "P0",
+      "behavior": "Brands have logo, banner and tagline; /brands index and header Brands panel list them; brand pages show product grid and filters",
+      "verification": "bash scripts/verify.sh full  # + http_check '/brands' 200",
+      "state": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "F11",
+      "fr": "FR-5",
+      "priority": "P0",
+      "behavior": "Listing filters: price slider, categories with counts, brand, rating, shade/colour, skin concern, skin type; active-filter chips, Clear filters, sort options, result count",
+      "verification": "bash scripts/verify.sh full  # + http_check '/products?sort=price_low_to_high' 200 and filter params 200",
+      "state": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "F12",
+      "fr": "FR-5",
+      "priority": "P1",
+      "behavior": "Category and brand pages render an SEO text block and FAQ accordion from admin-managed translatable fields",
+      "verification": "bash scripts/verify.sh full  # + http_check on a seeded category for 'Frequently Asked Questions'",
+      "state": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "F13",
+      "fr": "FR-6",
+      "priority": "P0",
+      "behavior": "Home page renders the Perfecto-style section order (hero, brand tiles, New Arrivals, Best Sellers, category circles, Today's Best Offer, Popular Brands, Dermatologist banner, promo tiles), each toggleable in admin",
+      "verification": "bash scripts/verify.sh full  # + http_check '/' for 'New Arrivals' and 'Best Sellers'",
+      "state": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "F14",
+      "fr": "FR-13",
+      "priority": "P0",
+      "behavior": "/track-order accepts order number + phone and shows the status timeline with courier name/tracking number; wrong combinations return a generic not-found",
+      "verification": "bash scripts/verify.sh full  # + http_check '/track-order' 200",
+      "state": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "F15",
+      "fr": "FR-11",
+      "priority": "P1",
+      "behavior": "Logged-in shoppers can ask a product question; staff answer in admin; answered Q&A shows publicly",
+      "verification": "vendor/bin/pest --filter=ProductQa   # requires dev dependencies",
+      "state": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "F16",
+      "fr": "FR-12",
+      "priority": "P1",
+      "behavior": "Loyalty points are earned on delivered orders, shown on product page/cart, redeemable at checkout, with an account ledger and admin adjustments",
+      "verification": "vendor/bin/pest --filter=Loyalty   # requires dev dependencies",
+      "state": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "F17",
+      "fr": "FR-15",
+      "priority": "P0",
+      "behavior": "Reviews show a 5-to-1 histogram, verified-purchase badge, and optional photos",
+      "verification": "bash scripts/verify.sh full  # + http_check on a seeded reviewed product for 'Verified'",
+      "state": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "F18",
+      "fr": "FR-14",
+      "priority": "P2",
+      "behavior": "Visitors can request a dermatologist appointment; admin manages the queue; confirmation is sent",
+      "verification": "vendor/bin/pest --filter=Appointment   # requires dev dependencies",
+      "state": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "F19",
+      "fr": "FR-17",
+      "priority": "P0",
+      "behavior": "Language switcher toggles English/Bangla; storefront, account and checkout strings exist in bn; Bangla font renders",
+      "verification": "bash scripts/verify.sh full  # + http_check '/bn' 200 and lang=\"bn\" in the HTML",
+      "state": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "F20",
+      "fr": "FR-19",
+      "priority": "P2",
+      "behavior": "Dark mode toggle persists the choice and respects prefers-color-scheme; contrast >= 4.5:1",
+      "verification": "manual contrast check recorded in evidence + bash scripts/verify.sh full",
+      "state": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "F21",
+      "fr": "FR-18",
+      "priority": "P2",
+      "behavior": "Optional AI shopping assistant answers product and delivery questions from catalogue/FAQ data via a rate-limited server route",
+      "verification": "vendor/bin/pest --filter=Assistant   # requires dev dependencies",
+      "state": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "F22",
+      "fr": "FR-9",
+      "priority": "P0",
+      "behavior": "Shoes have size and colour variations with per-size stock, a size chart modal, and size/colour filters",
+      "verification": "bash scripts/verify.sh full  # + http_check on a seeded shoe product for 'Size Chart'",
+      "state": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "F23",
+      "fr": "FR-10",
+      "priority": "P0",
+      "behavior": "Checkout validates BD mobile numbers (01[3-9]XXXXXXXX), supports Buy Now, and shows a free-shipping progress bar",
+      "verification": "vendor/bin/pest --filter=CheckoutPhone   # or an equivalent scripted POST check in verify.sh",
+      "state": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "F24",
+      "fr": "FR-21",
+      "priority": "P1",
+      "behavior": "Admin has low-stock and near-expiry reports",
+      "verification": "bash scripts/verify.sh full  # + admin report route returns 302 (auth) not 500",
+      "state": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "F25",
+      "fr": "FR-22",
+      "priority": "P0",
+      "behavior": "A sanitised seeder creates a demo catalogue of cosmetics and shoes with shades, sizes, brands and campaigns, with no customer data",
+      "verification": "php artisan db:seed --class=BeautyBasketDemoSeeder && bash scripts/verify.sh full",
+      "state": "not_started",
+      "evidence": ""
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+# DECISIONS.md
+
+Why things are the way they are. Append new entries at the bottom; never rewrite history, supersede it.
+Status: `accepted` | `proposed` (needs client/owner confirmation) | `superseded by D-xxx`.
+
+| ID | Decision | Status |
+|----|----------|--------|
+| D-001 | Keep FleetCart (modular Laravel monolith). No rewrite and no SPA. | accepted |
+| D-002 | Cosmetics data model: extend, don't fork (attributes + variations + new product columns). | proposed |
+| D-003 | Storefront stays Blade + Alpine.js + SCSS; perfectobd.com is matched visually, not technically. | accepted |
+| D-004 | Licence: the inherited FleetCart copy is a nulled build. Buy a licence before client delivery. | accepted (action pending) |
+| D-005 | Repo hygiene: secrets, DB dumps, zips, uploads and build output are never committed. | accepted |
+| D-006 | Payments for launch: COD + bKash (manual TrxID, already built). Nagad/SSLCommerz later. | proposed |
+| D-007 | Bangla + English from day one; Bangla is the secondary locale. | proposed |
+| D-008 | Harness follows the Mohibul Alam workshop pack (CLAUDE.md router, docs/, feature_list.json, progress file, init.sh, hooks, reviewer). | accepted |
+
+---
+
+## D-001 Keep FleetCart
+**Context:** the client needs a store like perfectobd.com (catalogue, shades, flash deals, reviews, bKash/COD, BD addresses). FleetCart already ships ~40 modules covering products, variations, attributes, brands, flash sale, coupons, reviews, blog, wishlist, compare, PWA, multi-currency, and the previous project already added BD districts/thanas, bKash and Dhaka shipping.
+**Decision:** build on top of it; add new modules (`Appointment`, `Loyalty`, `ProductQa`, `OrderTracking`) and extend existing ones through migrations/views.
+**Consequences:** upgrades from upstream are not possible cheaply anyway (the licence is nulled, see D-004). We accept being a long-lived fork; keep custom code in clearly named files so diffs stay small.
+
+## D-002 Cosmetics data model (proposed)
+- **Shades / sizes** -> existing `Variation` (types `text`, `color`, `image`). Shade = `color` or `image` swatch; size/volume = `text`. Shoes use `text` for size and `color` for colour.
+- **Skin type, skin concern, finish, concern, gender, country** -> existing `Attribute` sets with `is_filterable = true` (already drives sidebar filters).
+- **Ingredients, how to use, benefits** -> new **translatable** columns on `product_translations` (so Bangla/English both work) and new tabs on the product page.
+- **Country of origin, barcode (EAN), expiry/batch note, unit label (e.g. "100ml")** -> new non-translatable columns on `products` (`country_of_origin`, `barcode`, `unit_label`, `expiry_note`).
+- **Brand tagline + banner** -> new `brand_translations.tagline`.
+**Why:** zero new top-level concepts, so admin screens, search, filters and import keep working.
+**Open:** client confirms the final attribute list (`docs/Functional_Requirements.md`, FR-2).
+
+## D-003 Storefront tech
+perfectobd.com is a JS-heavy SPA. We do not copy that. Reproduce layout, tokens and behaviours with Blade partials, Alpine components and SCSS in `modules/Storefront`. Reason: SEO and speed on cheap cPanel hosting, and the whole team already knows this stack.
+
+## D-004 Licence
+`app/License.php` returns `valid() = true` and `shouldCreateLicense() = false` (early `return`), and the repo contains `Downloaded-from-NULLEB.COM.html`. FleetCart is a paid Envato item (ID in `app/FleetCart.php`). Delivering a nulled build to a paying client is a legal and security risk. **Action:** purchase a licence for this client; keep the patch out of any delivered build once licensed. Details in `docs/Risks.md`.
+
+## D-005 Repo hygiene
+Excluded from git: `.env*` (except examples), `*.sql`, `*.zip`, `storage/app/public/*` (1.6 GB of uploads), `public/build*`, `public/storage`, `error_log`, `vendor/`, `node_modules/`, `Downloaded-from-NULLEB.COM.html`. The DB must be reproducible from the installer or a private dump shared out of band.
+
+## D-006 Payments (proposed)
+Launch with COD and the existing manual bKash flow (customer pays, enters TrxID, admin verifies). Add Nagad and an aggregator (SSLCommerz) after launch. Needs client input on merchant accounts.
+
+## D-007 Languages (proposed)
+Perfecto content mixes Bangla and English (product descriptions, FAQs, reviews). FleetCart supports locales via `mcamara/laravel-localization` and translatable models; enable `bn` and make every new string translatable.
+
+## D-008 Harness
+See `docs/Workflow.md`. Hooks block destructive commands and edits to protected paths; `scripts/verify.sh` is the single verification entry point.
