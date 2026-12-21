@@ -26,6 +26,8 @@ class Review extends Model
      */
     protected $casts = [
         'is_approved' => 'boolean',
+        'is_verified' => 'boolean',
+        'photos' => 'array',
     ];
 
     /**
@@ -33,7 +35,41 @@ class Review extends Model
      *
      * @var array
      */
-    protected $appends = ['rating_percent', 'status', 'created_at_formatted'];
+    protected $appends = ['rating_percent', 'status', 'created_at_formatted', 'photo_urls'];
+
+
+    /** Count of approved reviews per star, always 5..1 (zeros included). */
+    public static function histogram(Product $product): array
+    {
+        $counts = self::where('product_id', $product->id)
+            ->select('rating', DB::raw('count(*) as c'))
+            ->groupBy('rating')
+            ->pluck('c', 'rating');
+
+        return collect([5, 4, 3, 2, 1])->mapWithKeys(fn ($star) => [$star => (int) ($counts[$star] ?? 0)])->all();
+    }
+
+
+    /** A verified purchase: the logged-in reviewer has a paid-for order containing the product. */
+    public static function isVerifiedBuyer(?int $userId, int $productId): bool
+    {
+        if (! $userId) {
+            return false;
+        }
+
+        return DB::table('order_products')
+            ->join('orders', 'orders.id', '=', 'order_products.order_id')
+            ->where('orders.customer_id', $userId)
+            ->where('order_products.product_id', $productId)
+            ->whereNotIn('orders.status', ['canceled', 'refunded', 'pending_payment'])
+            ->exists();
+    }
+
+
+    public function getPhotoUrlsAttribute(): array
+    {
+        return collect($this->photos ?? [])->map(fn ($p) => asset('storage/' . $p))->all();
+    }
 
 
     public static function countAndAvgRating(Product $product)

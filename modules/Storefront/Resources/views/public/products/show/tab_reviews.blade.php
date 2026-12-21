@@ -2,6 +2,19 @@
     <div id="reviews" class="tab-pane reviews">
         <div class="row">
             <div class="col-xl-9 col-lg-18">
+                @php($histogram = \Modules\Review\Entities\Review::histogram($product))
+                @php($histogramTotal = max(1, array_sum($histogram)))
+
+                <div class="review-histogram" aria-label="{{ trans('storefront::review_extras.histogram') }}">
+                    @foreach ($histogram as $star => $count)
+                        <div class="histogram-row" data-star="{{ $star }}">
+                            <span class="histogram-label">{{ $star }} <i class="las la-star"></i></span>
+                            <span class="histogram-bar"><span style="width: {{ round($count / $histogramTotal * 100) }}%"></span></span>
+                            <span class="histogram-count">{{ $count }}</span>
+                        </div>
+                    @endforeach
+                </div>
+
                 @if ($product->purchasedByUser())
                     <div class="review-form-wrap">
                         <form @submit.prevent="addNewReview" @input="errors.clear($event.target.name)">
@@ -44,6 +57,14 @@
 
                                             <template x-if="errors.has('rating')">
                                                 <span class="error-message" x-text="errors.get('rating')"></span>
+                                            </template>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="review-photos">{{ trans('storefront::review_extras.add_photos') }}</label>
+                                            <input type="file" id="review-photos" name="photos[]" accept="image/png,image/jpeg,image/webp" multiple @change="onReviewPhotos($event)">
+                                            <template x-if="errors.has('photos.0')">
+                                                <span class="error-message" x-text="errors.get('photos.0')"></span>
                                             </template>
                                         </div>
 
@@ -135,7 +156,17 @@
                                     </div>
                                 </div>
                                 
+                                <template x-if="review.is_verified">
+                                    <span class="verified-badge"><i class="las la-check-circle"></i> {{ trans('storefront::review_extras.verified') }}</span>
+                                </template>
                                 <p class="reviewer-message" x-text="review.comment"></p>
+                                <template x-if="review.photo_urls && review.photo_urls.length">
+                                    <div class="review-photos">
+                                        <template x-for="url in review.photo_urls" :key="url">
+                                            <a :href="url" target="_blank" rel="noopener"><img :src="url" alt="" loading="lazy"></a>
+                                        </template>
+                                    </div>
+                                </template>
 
                                 <template x-if="review.is_approved">
                                     <span class="review-date" x-text="review.created_at_formatted"></span>

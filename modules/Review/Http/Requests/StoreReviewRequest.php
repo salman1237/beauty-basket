@@ -26,6 +26,8 @@ class StoreReviewRequest extends Request
             'rating' => 'required|numeric',
             'reviewer_name' => 'required',
             'comment' => 'required',
+            'photos' => 'sometimes|array|max:3',
+            'photos.*' => 'image|mimes:jpg,jpeg,png,webp|max:2048',
             'g-recaptcha-response' => ['bail', 'sometimes', 'required', new GoogleRecaptcha()],
         ];
     }

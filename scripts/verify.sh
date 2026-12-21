@@ -203,6 +203,9 @@ layer_full() {
     http_check "/" 200 "$sec"
   done
   # F14: order tracking page
+  # F17: reviews histogram + verified badge
+  http_check "/products/vitamin-c-serum" 200 "histogram-row"
+  http_check "/products/vitamin-c-serum" 200 "Verified Purchase"
   http_check "/account/loyalty" 200 "Login"
   http_check "/products/matte-lip-crayon" 200 "product-qa-form\|qa-question\|Q&amp;A"
   http_check "/track-order" 200 "Track your order"

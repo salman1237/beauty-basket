@@ -179,8 +179,8 @@
       "priority": "P0",
       "behavior": "Reviews show a 5-to-1 histogram, verified-purchase badge, and optional photos",
       "verification": "bash scripts/verify.sh full  # + http_check on a seeded reviewed product for 'Verified'",
-      "state": "active",
-      "evidence": "started"
+      "state": "passing",
+      "evidence": "verify full OK incl. http_check histogram-row + 'Verified Purchase' on vitamin-c-serum; Pest ReviewExtrasTest; Chromium: histogram 5:3 4:1 3:1, 3 verified badges, review POST with photo 201 and photo_urls returned"
     },
     {
       "id": "F18",
@@ -188,8 +188,8 @@
       "priority": "P2",
       "behavior": "Visitors can request a dermatologist appointment; admin manages the queue; confirmation is sent",
       "verification": "vendor/bin/pest --filter=Appointment   # requires dev dependencies",
-      "state": "not_started",
-      "evidence": ""
+      "state": "active",
+      "evidence": "started"
     },
     {
       "id": "F19",

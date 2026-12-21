@@ -36,9 +36,17 @@ class ProductReviewController
             return;
         }
 
-        return Product::findOrFail($productId)
+        $product = Product::findOrFail($productId);
+
+        $photos = collect($request->file('photos', []))
+            ->map(fn ($file) => $file->store('reviews', 'public'))
+            ->all();
+
+        return $product
             ->reviews()
             ->create([
+                'is_verified' => Review::isVerifiedBuyer(auth()->id(), $product->id),
+                'photos' => $photos ?: null,
                 'reviewer_id' => auth()->id(),
                 'rating' => $request->rating,
                 'reviewer_name' => $request->reviewer_name,

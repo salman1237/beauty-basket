@@ -251,14 +251,23 @@ class DemoCatalogueCommand extends Command
         foreach ($plan as $slug => $ratings) {
             $id = DB::table('products')->where('slug', $slug)->value('id');
 
-            if (! $id || DB::table('reviews')->where('product_id', $id)->where('reviewer_name', 'like', 'Demo Shopper%')->exists()) {
+            if (! $id) {
+                continue;
+            }
+
+            if (DB::table('reviews')->where('product_id', $id)->where('reviewer_name', 'like', 'Demo Shopper%')->exists()) {
+                // Fictional demo shoppers A, C, E... are shown as verified so the badge is visible in the demo.
+                foreach (array_keys($ratings) as $i) {
+                    DB::table('reviews')->where('product_id', $id)->where('reviewer_name', 'Demo Shopper ' . chr(65 + $i))->update(['is_verified' => $i % 2 === 0]);
+                }
+
                 continue;
             }
 
             foreach ($ratings as $i => $rating) {
                 DB::table('reviews')->insert([
                     'product_id' => $id, 'reviewer_id' => null, 'rating' => $rating, 'reviewer_name' => 'Demo Shopper ' . chr(65 + $i),
-                    'comment' => $comments[$rating], 'is_approved' => 1, 'created_at' => now()->subDays($i + 1), 'updated_at' => now()->subDays($i + 1),
+                    'comment' => $comments[$rating], 'is_approved' => 1, 'is_verified' => $i % 2 === 0, 'created_at' => now()->subDays($i + 1), 'updated_at' => now()->subDays($i + 1),
                 ]);
             }
         }

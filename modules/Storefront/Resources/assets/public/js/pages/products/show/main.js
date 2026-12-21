@@ -28,6 +28,7 @@ Alpine.data("ProductShow", ({ product, variant, reviewCount, avgRating }) => ({
     avgRating,
     addingNewReview: false,
     reviewForm: {},
+    reviewPhotos: [],
     currentPage: 1,
     cartItemForm: {
         product_id: product.id,
@@ -748,6 +749,26 @@ Alpine.data("ProductShow", ({ product, variant, reviewCount, avgRating }) => ({
         }
     },
 
+    onReviewPhotos(event) {
+        this.reviewPhotos = Array.from(event.target.files || []).slice(0, 3);
+    },
+
+    reviewFormData() {
+        const data = new FormData();
+
+        Object.entries(this.reviewForm).forEach(([key, value]) => {
+            data.append(key, value);
+        });
+
+        this.reviewPhotos.forEach((file) => data.append("photos[]", file));
+
+        if (window.grecaptcha) {
+            data.append("g-recaptcha-response", grecaptcha.getResponse());
+        }
+
+        return data;
+    },
+
     addNewReview() {
         this.addingNewReview = true;
 
@@ -756,15 +777,11 @@ Alpine.data("ProductShow", ({ product, variant, reviewCount, avgRating }) => ({
                 route("products.reviews.store", {
                     productId: this.product.id,
                 }),
-                {
-                    ...this.reviewForm,
-                    ...(window.grecaptcha && {
-                        "g-recaptcha-response": grecaptcha.getResponse(),
-                    }),
-                }
+                this.reviewFormData()
             )
             .then((response) => {
                 this.reviewForm = {};
+                this.reviewPhotos = [];
                 this.reviews.total++;
                 this.reviews.data.unshift(response.data);
 
