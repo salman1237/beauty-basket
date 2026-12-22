@@ -1,5 +1,5 @@
 # Production image for Beauty Basket (Laravel 10 / PHP 8.3). Built by Dokploy on the VPS.
-FROM node:22-alpine AS assets
+FROM node:26-slim AS assets
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
