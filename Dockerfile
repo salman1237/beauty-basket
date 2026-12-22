@@ -22,7 +22,7 @@ COPY . .
 COPY --from=assets /app/public/build ./public/build
 RUN rm -rf public/storage tests node_modules \
  && mkdir -p storage/framework/{cache,sessions,views} storage/logs bootstrap/cache storage/app/public \
- && chown -R www-data:www-data storage bootstrap/cache
+ && chown -R www-data:www-data storage bootstrap/cache && chown www-data:www-data public
 RUN cp .env.example .env && chown www-data:www-data .env
 COPY docker/entrypoint.sh /etc/entrypoint.d/50-beauty-basket.sh
 RUN chmod +x /etc/entrypoint.d/50-beauty-basket.sh
