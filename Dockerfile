@@ -1,9 +1,9 @@
 # Production image for Beauty Basket (Laravel 10 / PHP 8.3). Built by Dokploy on the VPS.
 FROM node:26-slim AS assets
 WORKDIR /app
-COPY package.json package-lock.json ./
-RUN npm ci
+# npm workspaces: every modules/*/package.json must be present before `npm ci`.
 COPY . .
+RUN npm ci
 RUN npm run build
 
 FROM serversideup/php:8.3-fpm-nginx
