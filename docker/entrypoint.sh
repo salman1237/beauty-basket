@@ -18,4 +18,5 @@ if [ "$BB_SEED_DEMO" = "true" ] || [ "$BB_SEED_DEMO" = "1" ]; then
   [ -f storage/app/public/.demo-seeded ] || { php artisan beauty-basket:demo && touch storage/app/public/.demo-seeded; }
 fi
 # No config:cache / route:cache: routes are registered per locale prefix at boot and the core reads env() directly.
-php artisan view:cache
+mkdir -p resources/views/vendor/laravelpwa
+php artisan view:cache || true
