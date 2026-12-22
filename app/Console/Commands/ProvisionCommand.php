@@ -60,13 +60,6 @@ class ProvisionCommand extends Command
             $this->info('First-run setup done: admin account and base settings created.');
         }
 
-        Artisan::call('beauty-basket:brand');
-
-        if (filter_var(env('BB_SEED_DEMO', false), FILTER_VALIDATE_BOOL)) {
-            Artisan::call('beauty-basket:demo');
-            $this->info('Demo catalogue applied.');
-        }
-
         return self::SUCCESS;
     }
 }
