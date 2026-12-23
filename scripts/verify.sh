@@ -214,7 +214,12 @@ layer_full() {
   # F23: free-shipping progress bar markup on cart
   http_check "/cart" 200 "free-shipping-bar"
   # F22: shoe size chart + size filter
-  # (size chart UI renders only for products with a Size variation; the catalogue has no shoes yet, Pest covers the config)
+  http_check "/products/patent-bow-slingback-kitten-heels" 200 "Size Chart"
+  http_check "/products/patent-bow-slingback-kitten-heels" 200 "size-chart-modal"
+  # Footwear catalogue (php artisan beauty-basket:catalogue): category, colour x size cards, size filter
+  http_check "/categories/footwear/products" 200 "Footwear"
+  json_check "/products?category=footwear" "Colours"
+  json_check "/products?size=38" "ribbon-bow-pointed"
   # F20: dark mode toggle + pre-paint theme script
   http_check "/" 200 "theme-toggle"
   http_check "/" 200 "bb-theme"

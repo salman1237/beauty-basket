@@ -23,6 +23,13 @@ trait ModelAccessors
         if ($count > 0) {
             $isShade = ($this->color_variations_count ?? $this->variations->where('type', 'color')->count()) > 0;
 
+            // Colour x Size products (shoes): count the colours, not every colour/size combination.
+            if ($isShade && ($this->variations_count ?? $this->variations->count()) > 1) {
+                $colours = $this->colour_values_count ?? $this->variations->firstWhere('type', 'color')->values()->count();
+
+                return trans('storefront::product_card.colours_count', ['count' => $colours]);
+            }
+
             return trans($isShade ? 'storefront::product_card.shades_count' : 'storefront::product_card.sizes_count', ['count' => $count]);
         }
 

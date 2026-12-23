@@ -14,7 +14,13 @@ trait QueryScopes
                 'options',
                 'variants as variants_count',
                 'variations as color_variations_count' => fn ($q) => $q->where('type', 'color'),
+                'variations as variations_count',
             ])
+            ->addSelect(['colour_values_count' => \Illuminate\Support\Facades\DB::table('variation_values')
+                ->join('product_variations', 'product_variations.variation_id', '=', 'variation_values.variation_id')
+                ->join('variations', 'variations.id', '=', 'variation_values.variation_id')
+                ->whereColumn('product_variations.product_id', 'products.id')->where('variations.type', 'color')
+                ->selectRaw('count(*)')])
             ->with('reviews')
             ->withStock()
             ->withNew()

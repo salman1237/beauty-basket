@@ -1,0 +1,2400 @@
+{
+    "source": "Facebook page 'Sharik's Vogue' (photos tab, 131 photos, captured 2026-12-23). Prices are estimates.",
+    "currency": "BDT",
+    "categories": [
+        {
+            "slug": "footwear",
+            "name": "Footwear",
+            "name_bn": "জুতা",
+            "children": [
+                {
+                    "slug": "heels",
+                    "name": "Heels",
+                    "name_bn": "হিল"
+                },
+                {
+                    "slug": "flats",
+                    "name": "Flats",
+                    "name_bn": "ফ্ল্যাট"
+                },
+                {
+                    "slug": "mules-slides",
+                    "name": "Mules & Slides",
+                    "name_bn": "মিউল ও স্লাইড"
+                },
+                {
+                    "slug": "womens-sandals",
+                    "name": "Sandals",
+                    "name_bn": "স্যান্ডেল"
+                },
+                {
+                    "slug": "ankle-boots",
+                    "name": "Ankle Boots",
+                    "name_bn": "অ্যাঙ্কেল বুট"
+                }
+            ]
+        }
+    ],
+    "brands": [
+        {
+            "slug": "shariks-vogue",
+            "name": "Sharik's Vogue",
+            "name_bn": "শারিক'স ভোগ",
+            "logo_photo": 86,
+            "logo": "brand-shariks-vogue.jpg"
+        }
+    ],
+    "seo": [
+        {
+            "table": "categories",
+            "slug": "footwear",
+            "text": "Shop women's footwear in Bangladesh from Sharik's Vogue: heels, flats, mules, sandals and ankle boots in sizes 36 to 41. Trendy, elegant and affordable designs for everyday, office, parties and weddings, with cash on delivery across Bangladesh.",
+            "faq": "Q: Which sizes are available?\nA: Most designs come in EU sizes 36 to 41. Use the size chart on each product page to find your fit.\n\nQ: Can I pay on delivery?\nA: Yes, cash on delivery is available across Bangladesh.",
+            "text_bn": "শারিক'স ভোগ থেকে বাংলাদেশে মেয়েদের জুতা কিনুন: হিল, ফ্ল্যাট, মিউল, স্যান্ডেল ও অ্যাঙ্কেল বুট, সাইজ ৩৬ থেকে ৪১। প্রতিদিন, অফিস, পার্টি ও বিয়ের জন্য ট্রেন্ডি, এলিগ্যান্ট ও সাশ্রয়ী ডিজাইন, সারা দেশে ক্যাশ অন ডেলিভারি।",
+            "faq_bn": "Q: কোন সাইজ পাওয়া যায়?\nA: বেশিরভাগ ডিজাইন ৩৬ থেকে ৪১ সাইজে পাওয়া যায়। প্রতিটি পণ্যের পেজে সাইজ চার্ট দেখে নিন।\n\nQ: ডেলিভারির সময় টাকা দেওয়া যাবে?\nA: হ্যাঁ, সারা দেশে ক্যাশ অন ডেলিভারি সুবিধা আছে।"
+        }
+    ],
+    "slider": [
+        {
+            "photo": 85,
+            "image": "slide-shariks-vogue.jpg",
+            "url": "/categories/footwear/products"
+        }
+    ],
+    "products": [
+        {
+            "slug": "buckle-strap-pointed-slingback",
+            "name": "Buckle Strap Pointed Slingback",
+            "name_bn": "বাকল স্ট্র্যাপ পয়েন্টেড স্লিংব্যাক",
+            "brand": "shariks-vogue",
+            "category": "heels",
+            "price": 1050,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "Pair",
+            "origin": null,
+            "images": [
+                {
+                    "photo": 2,
+                    "color": "Nude",
+                    "file": "shoe-buckle-strap-pointed-slingback-1.jpg"
+                },
+                {
+                    "photo": 1,
+                    "color": "Nude",
+                    "file": "shoe-buckle-strap-pointed-slingback-2.jpg"
+                },
+                {
+                    "photo": 4,
+                    "color": "Coffee",
+                    "file": "shoe-buckle-strap-pointed-slingback-3.jpg"
+                },
+                {
+                    "photo": 6,
+                    "color": "Maroon",
+                    "file": "shoe-buckle-strap-pointed-slingback-4.jpg"
+                },
+                {
+                    "photo": 8,
+                    "color": "Black",
+                    "file": "shoe-buckle-strap-pointed-slingback-5.jpg"
+                }
+            ],
+            "features": [
+                "Glossy patent finish with a pointed toe",
+                "Buckle strap across the vamp and an adjustable slingback",
+                "Low block heel that is easy to walk in all day",
+                "Cushioned insole",
+                "Available colours: Nude, Coffee, Maroon, Black",
+                "Sizes: EU 36-41"
+            ],
+            "short_description": "Simple but classy: a glossy pointed slingback with a buckle strap and a comfortable low block heel.",
+            "description": "<p>Simple but classy: a glossy pointed slingback with a buckle strap and a comfortable low block heel.</p>",
+            "description_bn": "<p>যারা সিম্পলের মাঝে ক্লাসি কিছু খুঁজছেন তাদের জন্য: চকচকে পয়েন্টেড স্লিংব্যাক, বাকল স্ট্র্যাপ আর আরামদায়ক লো ব্লক হিল।</p><p>রং: নুড، কফি، মেরুন، কালো। সাইজ: ৩৬-৪১।</p>",
+            "how_to_use": "Choose your usual EU size (36-41); check the size chart if you are between sizes. Wipe with a soft dry cloth after use and store in the box away from damp and direct sun.",
+            "how_to_use_bn": "আপনার নিয়মিত সাইজটি (৩৬-৪১) বেছে নিন; দুই সাইজের মাঝামাঝি হলে সাইজ চার্ট দেখে নিন। ব্যবহারের পর নরম শুকনো কাপড়ে মুছে বক্সে রাখুন, স্যাঁতসেঁতে জায়গা ও সরাসরি রোদ থেকে দূরে।",
+            "attributes": {
+                "gender": "Women"
+            },
+            "variations": [
+                {
+                    "type": "color",
+                    "name": "Color",
+                    "name_bn": "রং",
+                    "values": [
+                        [
+                            "Nude",
+                            "নুড",
+                            "#D9B99B"
+                        ],
+                        [
+                            "Coffee",
+                            "কফি",
+                            "#5A3A29"
+                        ],
+                        [
+                            "Maroon",
+                            "মেরুন",
+                            "#7B1E2B"
+                        ],
+                        [
+                            "Black",
+                            "কালো",
+                            "#111111"
+                        ]
+                    ]
+                },
+                {
+                    "type": "text",
+                    "name": "Size",
+                    "name_bn": "সাইজ",
+                    "values": [
+                        [
+                            "36",
+                            "৩৬"
+                        ],
+                        [
+                            "37",
+                            "৩৭"
+                        ],
+                        [
+                            "38",
+                            "৩৮"
+                        ],
+                        [
+                            "39",
+                            "৩৯"
+                        ],
+                        [
+                            "40",
+                            "৪০"
+                        ],
+                        [
+                            "41",
+                            "৪১"
+                        ]
+                    ]
+                }
+            ],
+            "variation": null,
+            "occasion": "Everyday",
+            "source_note": null
+        },
+        {
+            "slug": "crystal-transparent-heels",
+            "name": "Crystal Transparent Heels",
+            "name_bn": "ক্রিস্টাল ট্রান্সপারেন্ট হিল",
+            "brand": "shariks-vogue",
+            "category": "heels",
+            "price": 1350,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "Pair",
+            "origin": null,
+            "images": [
+                {
+                    "photo": 96,
+                    "color": "Silver",
+                    "file": "shoe-crystal-transparent-heels-1.jpg"
+                },
+                {
+                    "photo": 97,
+                    "color": "Pink",
+                    "file": "shoe-crystal-transparent-heels-2.jpg"
+                },
+                {
+                    "photo": 95,
+                    "color": "Black",
+                    "file": "shoe-crystal-transparent-heels-3.jpg"
+                },
+                {
+                    "photo": 80,
+                    "color": "Pink",
+                    "file": "shoe-crystal-transparent-heels-4.jpg"
+                },
+                {
+                    "photo": 79,
+                    "color": "Silver",
+                    "file": "shoe-crystal-transparent-heels-5.jpg"
+                },
+                {
+                    "photo": 81,
+                    "color": "Black",
+                    "file": "shoe-crystal-transparent-heels-6.jpg"
+                },
+                {
+                    "photo": 116,
+                    "file": "shoe-crystal-transparent-heels-7.jpg"
+                }
+            ],
+            "features": [
+                "Clear transparent upper with a sparkling crystal strip",
+                "Metallic pointed toe with a shiny finish",
+                "Sculpted kitten heel",
+                "Slip-on mule style",
+                "Available colours: Pink, Silver, Black",
+                "Sizes: EU 36-41"
+            ],
+            "short_description": "Premium design, shiny finish and classy style: transparent pointed mules lined with sparkling crystals.",
+            "description": "<p>Premium design, shiny finish and classy style: transparent pointed mules lined with sparkling crystals.</p>",
+            "description_bn": "<p>স্বচ্ছ সৌন্দর্য আর ঝলমলে ক্রিস্টালের নিখুঁত মেলবন্ধন। পার্টি, দাওয়াত, রিসেপশন কিংবা বিশেষ দিনের লুকে এনে দেবে অনন্য এলিগ্যান্স।</p><p>রং: গোলাপি، সিলভার، কালো। সাইজ: ৩৬-৪১।</p>",
+            "how_to_use": "Choose your usual EU size (36-41); check the size chart if you are between sizes. Wipe with a soft dry cloth after use and store in the box away from damp and direct sun.",
+            "how_to_use_bn": "আপনার নিয়মিত সাইজটি (৩৬-৪১) বেছে নিন; দুই সাইজের মাঝামাঝি হলে সাইজ চার্ট দেখে নিন। ব্যবহারের পর নরম শুকনো কাপড়ে মুছে বক্সে রাখুন, স্যাঁতসেঁতে জায়গা ও সরাসরি রোদ থেকে দূরে।",
+            "attributes": {
+                "gender": "Women"
+            },
+            "variations": [
+                {
+                    "type": "color",
+                    "name": "Color",
+                    "name_bn": "রং",
+                    "values": [
+                        [
+                            "Pink",
+                            "গোলাপি",
+                            "#E8A0B4"
+                        ],
+                        [
+                            "Silver",
+                            "সিলভার",
+                            "#C0C0C0"
+                        ],
+                        [
+                            "Black",
+                            "কালো",
+                            "#111111"
+                        ]
+                    ]
+                },
+                {
+                    "type": "text",
+                    "name": "Size",
+                    "name_bn": "সাইজ",
+                    "values": [
+                        [
+                            "36",
+                            "৩৬"
+                        ],
+                        [
+                            "37",
+                            "৩৭"
+                        ],
+                        [
+                            "38",
+                            "৩৮"
+                        ],
+                        [
+                            "39",
+                            "৩৯"
+                        ],
+                        [
+                            "40",
+                            "৪০"
+                        ],
+                        [
+                            "41",
+                            "৪১"
+                        ]
+                    ]
+                }
+            ],
+            "variation": null,
+            "occasion": "Party",
+            "source_note": null
+        },
+        {
+            "slug": "suede-ankle-strap-pointed-pump",
+            "name": "Suede Ankle-Strap Pointed Pump",
+            "name_bn": "সুয়েড অ্যাঙ্কেল-স্ট্র্যাপ পয়েন্টেড পাম্প",
+            "brand": "shariks-vogue",
+            "category": "heels",
+            "price": 1250,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "Pair",
+            "origin": null,
+            "images": [
+                {
+                    "photo": 14,
+                    "file": "shoe-suede-ankle-strap-pointed-pump-1.jpg"
+                }
+            ],
+            "features": [
+                "Soft suede-look upper",
+                "Pointed toe with an open-side cut",
+                "Adjustable ankle strap",
+                "Stable block heel",
+                "Available colours: Black",
+                "Sizes: EU 36-41"
+            ],
+            "short_description": "A black suede pointed pump with an ankle strap and a stable block heel, smart for office and evenings.",
+            "description": "<p>A black suede pointed pump with an ankle strap and a stable block heel, smart for office and evenings.</p>",
+            "description_bn": "<p>অফিস কিংবা সন্ধ্যার জন্য মানানসই কালো সুয়েড পয়েন্টেড পাম্প, অ্যাঙ্কেল স্ট্র্যাপ আর স্থির ব্লক হিল।</p><p>রং: কালো। সাইজ: ৩৬-৪১।</p>",
+            "how_to_use": "Choose your usual EU size (36-41); check the size chart if you are between sizes. Wipe with a soft dry cloth after use and store in the box away from damp and direct sun.",
+            "how_to_use_bn": "আপনার নিয়মিত সাইজটি (৩৬-৪১) বেছে নিন; দুই সাইজের মাঝামাঝি হলে সাইজ চার্ট দেখে নিন। ব্যবহারের পর নরম শুকনো কাপড়ে মুছে বক্সে রাখুন, স্যাঁতসেঁতে জায়গা ও সরাসরি রোদ থেকে দূরে।",
+            "attributes": {
+                "gender": "Women"
+            },
+            "variations": [
+                {
+                    "type": "text",
+                    "name": "Size",
+                    "name_bn": "সাইজ",
+                    "values": [
+                        [
+                            "36",
+                            "৩৬"
+                        ],
+                        [
+                            "37",
+                            "৩৭"
+                        ],
+                        [
+                            "38",
+                            "৩৮"
+                        ],
+                        [
+                            "39",
+                            "৩৯"
+                        ],
+                        [
+                            "40",
+                            "৪০"
+                        ],
+                        [
+                            "41",
+                            "৪১"
+                        ]
+                    ]
+                }
+            ],
+            "variation": null,
+            "occasion": "Everyday",
+            "source_note": null
+        },
+        {
+            "slug": "pearl-strap-knot-flats",
+            "name": "Pearl Strap Knot Flats",
+            "name_bn": "পার্ল স্ট্র্যাপ নট ফ্ল্যাট",
+            "brand": "shariks-vogue",
+            "category": "flats",
+            "price": 890,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "Pair",
+            "origin": null,
+            "images": [
+                {
+                    "photo": 15,
+                    "color": "Nude",
+                    "file": "shoe-pearl-strap-knot-flats-1.jpg"
+                },
+                {
+                    "photo": 16,
+                    "color": "Black",
+                    "file": "shoe-pearl-strap-knot-flats-2.jpg"
+                }
+            ],
+            "features": [
+                "Twisted-knot pointed toe",
+                "Pearl ankle strap with a satin bow at the back",
+                "Low comfortable heel",
+                "Soft lining",
+                "Available colours: Nude, Black",
+                "Sizes: EU 36-41"
+            ],
+            "short_description": "Pointed knot-front flats finished with a pearl ankle strap and a satin bow at the heel.",
+            "description": "<p>Pointed knot-front flats finished with a pearl ankle strap and a satin bow at the heel.</p>",
+            "description_bn": "<p>পার্ল অ্যাঙ্কেল স্ট্র্যাপ আর পেছনে স্যাটিন বো সহ পয়েন্টেড নট-ফ্রন্ট ফ্ল্যাট।</p><p>রং: নুড، কালো। সাইজ: ৩৬-৪১।</p>",
+            "how_to_use": "Choose your usual EU size (36-41); check the size chart if you are between sizes. Wipe with a soft dry cloth after use and store in the box away from damp and direct sun.",
+            "how_to_use_bn": "আপনার নিয়মিত সাইজটি (৩৬-৪১) বেছে নিন; দুই সাইজের মাঝামাঝি হলে সাইজ চার্ট দেখে নিন। ব্যবহারের পর নরম শুকনো কাপড়ে মুছে বক্সে রাখুন, স্যাঁতসেঁতে জায়গা ও সরাসরি রোদ থেকে দূরে।",
+            "attributes": {
+                "gender": "Women"
+            },
+            "variations": [
+                {
+                    "type": "color",
+                    "name": "Color",
+                    "name_bn": "রং",
+                    "values": [
+                        [
+                            "Nude",
+                            "নুড",
+                            "#D9B99B"
+                        ],
+                        [
+                            "Black",
+                            "কালো",
+                            "#111111"
+                        ]
+                    ]
+                },
+                {
+                    "type": "text",
+                    "name": "Size",
+                    "name_bn": "সাইজ",
+                    "values": [
+                        [
+                            "36",
+                            "৩৬"
+                        ],
+                        [
+                            "37",
+                            "৩৭"
+                        ],
+                        [
+                            "38",
+                            "৩৮"
+                        ],
+                        [
+                            "39",
+                            "৩৯"
+                        ],
+                        [
+                            "40",
+                            "৪০"
+                        ],
+                        [
+                            "41",
+                            "৪১"
+                        ]
+                    ]
+                }
+            ],
+            "variation": null,
+            "occasion": "Everyday",
+            "source_note": null
+        },
+        {
+            "slug": "square-toe-band-heeled-slides",
+            "name": "Square-Toe Band Heeled Slides",
+            "name_bn": "স্কয়ার-টো ব্যান্ড হিল স্লাইড",
+            "brand": "shariks-vogue",
+            "category": "mules-slides",
+            "price": 950,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "Pair",
+            "origin": null,
+            "images": [
+                {
+                    "photo": 19,
+                    "file": "shoe-square-toe-band-heeled-slides-1.jpg"
+                },
+                {
+                    "photo": 92,
+                    "color": "Black",
+                    "file": "shoe-square-toe-band-heeled-slides-2.jpg"
+                },
+                {
+                    "photo": 47,
+                    "color": "Chocolate",
+                    "file": "shoe-square-toe-band-heeled-slides-3.jpg"
+                },
+                {
+                    "photo": 18,
+                    "color": "Maroon",
+                    "file": "shoe-square-toe-band-heeled-slides-4.jpg"
+                },
+                {
+                    "photo": 48,
+                    "file": "shoe-square-toe-band-heeled-slides-5.jpg"
+                }
+            ],
+            "features": [
+                "Wide single band over a square toe",
+                "Soft satin-feel finish",
+                "Sculpted low heel",
+                "Easy slip-on",
+                "Available colours: Black, Chocolate, Maroon",
+                "Sizes: EU 36-41"
+            ],
+            "short_description": "Less is more: a minimal square-toe slide with one wide band and a sculpted low heel.",
+            "description": "<p>Less is more: a minimal square-toe slide with one wide band and a sculpted low heel.</p>",
+            "description_bn": "<p>Less is more! সিম্পল ডিজাইনেই যারা এলিগ্যান্স খুঁজেন তাদের জন্য স্কয়ার-টো ওয়ান-ব্যান্ড স্লাইড, ছোট স্কাল্পটেড হিল।</p><p>রং: কালো، চকলেট، মেরুন। সাইজ: ৩৬-৪১।</p>",
+            "how_to_use": "Choose your usual EU size (36-41); check the size chart if you are between sizes. Wipe with a soft dry cloth after use and store in the box away from damp and direct sun.",
+            "how_to_use_bn": "আপনার নিয়মিত সাইজটি (৩৬-৪১) বেছে নিন; দুই সাইজের মাঝামাঝি হলে সাইজ চার্ট দেখে নিন। ব্যবহারের পর নরম শুকনো কাপড়ে মুছে বক্সে রাখুন, স্যাঁতসেঁতে জায়গা ও সরাসরি রোদ থেকে দূরে।",
+            "attributes": {
+                "gender": "Women"
+            },
+            "variations": [
+                {
+                    "type": "color",
+                    "name": "Color",
+                    "name_bn": "রং",
+                    "values": [
+                        [
+                            "Black",
+                            "কালো",
+                            "#111111"
+                        ],
+                        [
+                            "Chocolate",
+                            "চকলেট",
+                            "#4B2E20"
+                        ],
+                        [
+                            "Maroon",
+                            "মেরুন",
+                            "#7B1E2B"
+                        ]
+                    ]
+                },
+                {
+                    "type": "text",
+                    "name": "Size",
+                    "name_bn": "সাইজ",
+                    "values": [
+                        [
+                            "36",
+                            "৩৬"
+                        ],
+                        [
+                            "37",
+                            "৩৭"
+                        ],
+                        [
+                            "38",
+                            "৩৮"
+                        ],
+                        [
+                            "39",
+                            "৩৯"
+                        ],
+                        [
+                            "40",
+                            "৪০"
+                        ],
+                        [
+                            "41",
+                            "৪১"
+                        ]
+                    ]
+                }
+            ],
+            "variation": null,
+            "occasion": "Everyday",
+            "source_note": null
+        },
+        {
+            "slug": "rhinestone-bow-kitten-heel-mules",
+            "name": "Rhinestone Bow Kitten-Heel Mules",
+            "name_bn": "রাইনস্টোন বো কিটেন-হিল মিউল",
+            "brand": "shariks-vogue",
+            "category": "heels",
+            "price": 1450,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "Pair",
+            "origin": null,
+            "images": [
+                {
+                    "photo": 63,
+                    "file": "shoe-rhinestone-bow-kitten-heel-mules-1.jpg"
+                },
+                {
+                    "photo": 58,
+                    "color": "Rose Gold",
+                    "file": "shoe-rhinestone-bow-kitten-heel-mules-2.jpg"
+                },
+                {
+                    "photo": 60,
+                    "color": "Silver",
+                    "file": "shoe-rhinestone-bow-kitten-heel-mules-3.jpg"
+                },
+                {
+                    "photo": 62,
+                    "color": "Black",
+                    "file": "shoe-rhinestone-bow-kitten-heel-mules-4.jpg"
+                },
+                {
+                    "photo": 61,
+                    "file": "shoe-rhinestone-bow-kitten-heel-mules-5.jpg"
+                },
+                {
+                    "photo": 21,
+                    "file": "shoe-rhinestone-bow-kitten-heel-mules-6.jpg"
+                }
+            ],
+            "features": [
+                "Large sparkling rhinestone bow",
+                "Metallic pointed toe",
+                "Flared kitten heel",
+                "Slip-on mule",
+                "Available colours: Rose Gold, Silver, Black",
+                "Sizes: EU 36-41"
+            ],
+            "short_description": "A sparkling stone bow on a metallic pointed mule: every step looks elegant. Three colours, sizes 36-41.",
+            "description": "<p>A sparkling stone bow on a metallic pointed mule: every step looks elegant. Three colours, sizes 36-41.</p>",
+            "description_bn": "<p>ঝলমলে স্টোনের বো ডিজাইনে প্রতিটি পদক্ষেপে ফুটে উঠুক আভিজাত্য ও সৌন্দর্য। ৩টি আকর্ষণীয় রঙে পাওয়া যাচ্ছে।</p><p>রং: রোজ গোল্ড، সিলভার، কালো। সাইজ: ৩৬-৪১।</p>",
+            "how_to_use": "Choose your usual EU size (36-41); check the size chart if you are between sizes. Wipe with a soft dry cloth after use and store in the box away from damp and direct sun.",
+            "how_to_use_bn": "আপনার নিয়মিত সাইজটি (৩৬-৪১) বেছে নিন; দুই সাইজের মাঝামাঝি হলে সাইজ চার্ট দেখে নিন। ব্যবহারের পর নরম শুকনো কাপড়ে মুছে বক্সে রাখুন, স্যাঁতসেঁতে জায়গা ও সরাসরি রোদ থেকে দূরে।",
+            "attributes": {
+                "gender": "Women"
+            },
+            "variations": [
+                {
+                    "type": "color",
+                    "name": "Color",
+                    "name_bn": "রং",
+                    "values": [
+                        [
+                            "Rose Gold",
+                            "রোজ গোল্ড",
+                            "#D4A59A"
+                        ],
+                        [
+                            "Silver",
+                            "সিলভার",
+                            "#C0C0C0"
+                        ],
+                        [
+                            "Black",
+                            "কালো",
+                            "#111111"
+                        ]
+                    ]
+                },
+                {
+                    "type": "text",
+                    "name": "Size",
+                    "name_bn": "সাইজ",
+                    "values": [
+                        [
+                            "36",
+                            "৩৬"
+                        ],
+                        [
+                            "37",
+                            "৩৭"
+                        ],
+                        [
+                            "38",
+                            "৩৮"
+                        ],
+                        [
+                            "39",
+                            "৩৯"
+                        ],
+                        [
+                            "40",
+                            "৪০"
+                        ],
+                        [
+                            "41",
+                            "৪১"
+                        ]
+                    ]
+                }
+            ],
+            "variation": null,
+            "occasion": "Party",
+            "source_note": null
+        },
+        {
+            "slug": "crystal-bow-ankle-strap-heels",
+            "name": "Crystal Bow Ankle-Strap Heels",
+            "name_bn": "ক্রিস্টাল বো অ্যাঙ্কেল-স্ট্র্যাপ হিল",
+            "brand": "shariks-vogue",
+            "category": "heels",
+            "price": 1550,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "Pair",
+            "origin": null,
+            "images": [
+                {
+                    "photo": 52,
+                    "color": "Black",
+                    "file": "shoe-crystal-bow-ankle-strap-heels-1.jpg"
+                },
+                {
+                    "photo": 50,
+                    "color": "Pink",
+                    "file": "shoe-crystal-bow-ankle-strap-heels-2.jpg"
+                },
+                {
+                    "photo": 23,
+                    "color": "Black",
+                    "file": "shoe-crystal-bow-ankle-strap-heels-3.jpg"
+                },
+                {
+                    "photo": 51,
+                    "color": "Pink",
+                    "file": "shoe-crystal-bow-ankle-strap-heels-4.jpg"
+                }
+            ],
+            "features": [
+                "Textured pointed upper",
+                "Crystal gem bow on the toe",
+                "Ankle strap with buckle",
+                "Slim heel",
+                "Available colours: Black, Pink",
+                "Sizes: EU 36-41"
+            ],
+            "short_description": "One pair of heels for a classy, gorgeous look: a crystal bow on a textured pointed heel with an ankle strap.",
+            "description": "<p>One pair of heels for a classy, gorgeous look: a crystal bow on a textured pointed heel with an ankle strap.</p>",
+            "description_bn": "<p>এক জোড়া হিলেই লুক হবে আরও ক্লাসি, আরও গর্জিয়াস। Black নাকি Pink? আপনার পছন্দ কোনটি?</p><p>রং: কালো، গোলাপি। সাইজ: ৩৬-৪১।</p>",
+            "how_to_use": "Choose your usual EU size (36-41); check the size chart if you are between sizes. Wipe with a soft dry cloth after use and store in the box away from damp and direct sun.",
+            "how_to_use_bn": "আপনার নিয়মিত সাইজটি (৩৬-৪১) বেছে নিন; দুই সাইজের মাঝামাঝি হলে সাইজ চার্ট দেখে নিন। ব্যবহারের পর নরম শুকনো কাপড়ে মুছে বক্সে রাখুন, স্যাঁতসেঁতে জায়গা ও সরাসরি রোদ থেকে দূরে।",
+            "attributes": {
+                "gender": "Women"
+            },
+            "variations": [
+                {
+                    "type": "color",
+                    "name": "Color",
+                    "name_bn": "রং",
+                    "values": [
+                        [
+                            "Black",
+                            "কালো",
+                            "#111111"
+                        ],
+                        [
+                            "Pink",
+                            "গোলাপি",
+                            "#E8A0B4"
+                        ]
+                    ]
+                },
+                {
+                    "type": "text",
+                    "name": "Size",
+                    "name_bn": "সাইজ",
+                    "values": [
+                        [
+                            "36",
+                            "৩৬"
+                        ],
+                        [
+                            "37",
+                            "৩৭"
+                        ],
+                        [
+                            "38",
+                            "৩৮"
+                        ],
+                        [
+                            "39",
+                            "৩৯"
+                        ],
+                        [
+                            "40",
+                            "৪০"
+                        ],
+                        [
+                            "41",
+                            "৪১"
+                        ]
+                    ]
+                }
+            ],
+            "variation": null,
+            "occasion": "Party",
+            "source_note": null
+        },
+        {
+            "slug": "clear-diamante-bow-mules",
+            "name": "Clear Diamante Bow Mules",
+            "name_bn": "ক্লিয়ার ডায়ামান্টে বো মিউল",
+            "brand": "shariks-vogue",
+            "category": "heels",
+            "price": 1350,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "Pair",
+            "origin": null,
+            "images": [
+                {
+                    "photo": 55,
+                    "file": "shoe-clear-diamante-bow-mules-1.jpg"
+                },
+                {
+                    "photo": 24,
+                    "file": "shoe-clear-diamante-bow-mules-2.jpg"
+                },
+                {
+                    "photo": 56,
+                    "file": "shoe-clear-diamante-bow-mules-3.jpg"
+                }
+            ],
+            "features": [
+                "Transparent pointed upper",
+                "Sparkling rhinestone bow",
+                "Sculpted black kitten heel",
+                "Available colours: Clear",
+                "Sizes: EU 36-41"
+            ],
+            "short_description": "A stunning combination of a sparkling rhinestone bow and an elegant transparent design.",
+            "description": "<p>A stunning combination of a sparkling rhinestone bow and an elegant transparent design.</p>",
+            "description_bn": "<p>ঝলমলে রাইনস্টোন বো আর এলিগ্যান্ট ট্রান্সপারেন্ট ডিজাইনের অসাধারণ মেলবন্ধন।</p><p>রং: ট্রান্সপারেন্ট। সাইজ: ৩৬-৪১।</p>",
+            "how_to_use": "Choose your usual EU size (36-41); check the size chart if you are between sizes. Wipe with a soft dry cloth after use and store in the box away from damp and direct sun.",
+            "how_to_use_bn": "আপনার নিয়মিত সাইজটি (৩৬-৪১) বেছে নিন; দুই সাইজের মাঝামাঝি হলে সাইজ চার্ট দেখে নিন। ব্যবহারের পর নরম শুকনো কাপড়ে মুছে বক্সে রাখুন, স্যাঁতসেঁতে জায়গা ও সরাসরি রোদ থেকে দূরে।",
+            "attributes": {
+                "gender": "Women"
+            },
+            "variations": [
+                {
+                    "type": "text",
+                    "name": "Size",
+                    "name_bn": "সাইজ",
+                    "values": [
+                        [
+                            "36",
+                            "৩৬"
+                        ],
+                        [
+                            "37",
+                            "৩৭"
+                        ],
+                        [
+                            "38",
+                            "৩৮"
+                        ],
+                        [
+                            "39",
+                            "৩৯"
+                        ],
+                        [
+                            "40",
+                            "৪০"
+                        ],
+                        [
+                            "41",
+                            "৪১"
+                        ]
+                    ]
+                }
+            ],
+            "variation": null,
+            "occasion": "Party",
+            "source_note": null
+        },
+        {
+            "slug": "gold-buckle-slingback-flats",
+            "name": "Gold Buckle Slingback Flats",
+            "name_bn": "গোল্ড বাকল স্লিংব্যাক ফ্ল্যাট",
+            "brand": "shariks-vogue",
+            "category": "flats",
+            "price": 890,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "Pair",
+            "origin": null,
+            "images": [
+                {
+                    "photo": 39,
+                    "file": "shoe-gold-buckle-slingback-flats-1.jpg"
+                },
+                {
+                    "photo": 25,
+                    "color": "Nude",
+                    "file": "shoe-gold-buckle-slingback-flats-2.jpg"
+                },
+                {
+                    "photo": 26,
+                    "color": "Black",
+                    "file": "shoe-gold-buckle-slingback-flats-3.jpg"
+                },
+                {
+                    "photo": 38,
+                    "file": "shoe-gold-buckle-slingback-flats-4.jpg"
+                },
+                {
+                    "photo": 35,
+                    "file": "shoe-gold-buckle-slingback-flats-5.jpg"
+                }
+            ],
+            "features": [
+                "Gold metal buckle on a pointed toe",
+                "Elastic slingback strap",
+                "Low block heel",
+                "Cushioned insole",
+                "Available colours: Nude, Black",
+                "Sizes: EU 36-41"
+            ],
+            "short_description": "Simple design, royal look: a pointed slingback flat with a gold buckle, perfect for graceful, classy outfits.",
+            "description": "<p>Simple design, royal look: a pointed slingback flat with a gold buckle, perfect for graceful, classy outfits.</p>",
+            "description_bn": "<p>সিম্পল ডিজাইন, কিন্তু লুকটা একদম রয়্যাল! মার্জিত ও ক্লাসি ফুটওয়্যার যারা পছন্দ করেন তাদের জন্য পারফেক্ট।</p><p>রং: নুড، কালো। সাইজ: ৩৬-৪১।</p>",
+            "how_to_use": "Choose your usual EU size (36-41); check the size chart if you are between sizes. Wipe with a soft dry cloth after use and store in the box away from damp and direct sun.",
+            "how_to_use_bn": "আপনার নিয়মিত সাইজটি (৩৬-৪১) বেছে নিন; দুই সাইজের মাঝামাঝি হলে সাইজ চার্ট দেখে নিন। ব্যবহারের পর নরম শুকনো কাপড়ে মুছে বক্সে রাখুন, স্যাঁতসেঁতে জায়গা ও সরাসরি রোদ থেকে দূরে।",
+            "attributes": {
+                "gender": "Women"
+            },
+            "variations": [
+                {
+                    "type": "color",
+                    "name": "Color",
+                    "name_bn": "রং",
+                    "values": [
+                        [
+                            "Nude",
+                            "নুড",
+                            "#D9B99B"
+                        ],
+                        [
+                            "Black",
+                            "কালো",
+                            "#111111"
+                        ]
+                    ]
+                },
+                {
+                    "type": "text",
+                    "name": "Size",
+                    "name_bn": "সাইজ",
+                    "values": [
+                        [
+                            "36",
+                            "৩৬"
+                        ],
+                        [
+                            "37",
+                            "৩৭"
+                        ],
+                        [
+                            "38",
+                            "৩৮"
+                        ],
+                        [
+                            "39",
+                            "৩৯"
+                        ],
+                        [
+                            "40",
+                            "৪০"
+                        ],
+                        [
+                            "41",
+                            "৪১"
+                        ]
+                    ]
+                }
+            ],
+            "variation": null,
+            "occasion": "Everyday",
+            "source_note": null
+        },
+        {
+            "slug": "pearl-bow-satin-slingback-heels",
+            "name": "Pearl Bow Satin Slingback Heels",
+            "name_bn": "পার্ল বো স্যাটিন স্লিংব্যাক হিল",
+            "brand": "shariks-vogue",
+            "category": "heels",
+            "price": 1450,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "Pair",
+            "origin": null,
+            "images": [
+                {
+                    "photo": 126,
+                    "color": "Ivory",
+                    "file": "shoe-pearl-bow-satin-slingback-heels-1.jpg"
+                },
+                {
+                    "photo": 119,
+                    "color": "Black",
+                    "file": "shoe-pearl-bow-satin-slingback-heels-2.jpg"
+                },
+                {
+                    "photo": 127,
+                    "color": "Rose Gold",
+                    "file": "shoe-pearl-bow-satin-slingback-heels-3.jpg"
+                },
+                {
+                    "photo": 27,
+                    "file": "shoe-pearl-bow-satin-slingback-heels-4.jpg"
+                },
+                {
+                    "photo": 28,
+                    "file": "shoe-pearl-bow-satin-slingback-heels-5.jpg"
+                }
+            ],
+            "features": [
+                "Satin pointed upper",
+                "Pearl and crystal bow",
+                "Slingback strap",
+                "Sculpted kitten heel",
+                "Available colours: Ivory, Black, Rose Gold",
+                "Sizes: EU 36-41"
+            ],
+            "short_description": "Simple, elegant, classy: satin slingbacks with a pearl bow that match any outfit, from parties to weddings.",
+            "description": "<p>Simple, elegant, classy: satin slingbacks with a pearl bow that match any outfit, from parties to weddings.</p>",
+            "description_bn": "<p>Simple. Elegant. Classy. যে কোনো আউটফিটের সাথে মানানসই পার্ল বো স্যাটিন হিল।</p><p>রং: আইভরি، কালো، রোজ গোল্ড। সাইজ: ৩৬-৪১।</p>",
+            "how_to_use": "Choose your usual EU size (36-41); check the size chart if you are between sizes. Wipe with a soft dry cloth after use and store in the box away from damp and direct sun.",
+            "how_to_use_bn": "আপনার নিয়মিত সাইজটি (৩৬-৪১) বেছে নিন; দুই সাইজের মাঝামাঝি হলে সাইজ চার্ট দেখে নিন। ব্যবহারের পর নরম শুকনো কাপড়ে মুছে বক্সে রাখুন, স্যাঁতসেঁতে জায়গা ও সরাসরি রোদ থেকে দূরে।",
+            "attributes": {
+                "gender": "Women"
+            },
+            "variations": [
+                {
+                    "type": "color",
+                    "name": "Color",
+                    "name_bn": "রং",
+                    "values": [
+                        [
+                            "Ivory",
+                            "আইভরি",
+                            "#F3EBDD"
+                        ],
+                        [
+                            "Black",
+                            "কালো",
+                            "#111111"
+                        ],
+                        [
+                            "Rose Gold",
+                            "রোজ গোল্ড",
+                            "#D4A59A"
+                        ]
+                    ]
+                },
+                {
+                    "type": "text",
+                    "name": "Size",
+                    "name_bn": "সাইজ",
+                    "values": [
+                        [
+                            "36",
+                            "৩৬"
+                        ],
+                        [
+                            "37",
+                            "৩৭"
+                        ],
+                        [
+                            "38",
+                            "৩৮"
+                        ],
+                        [
+                            "39",
+                            "৩৯"
+                        ],
+                        [
+                            "40",
+                            "৪০"
+                        ],
+                        [
+                            "41",
+                            "৪১"
+                        ]
+                    ]
+                }
+            ],
+            "variation": null,
+            "occasion": "Bridal",
+            "source_note": null
+        },
+        {
+            "slug": "crystal-cross-strap-slides",
+            "name": "Crystal Cross-Strap Slides",
+            "name_bn": "ক্রিস্টাল ক্রস-স্ট্র্যাপ স্লাইড",
+            "brand": "shariks-vogue",
+            "category": "mules-slides",
+            "price": 990,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "Pair",
+            "origin": null,
+            "images": [
+                {
+                    "photo": 29,
+                    "file": "shoe-crystal-cross-strap-slides-1.jpg"
+                }
+            ],
+            "features": [
+                "Criss-cross straps lined with crystal stones",
+                "Square toe",
+                "Low heel",
+                "Easy slip-on",
+                "Available colours: Nude",
+                "Sizes: EU 36-41"
+            ],
+            "short_description": "Criss-cross slides with sparkling crystal straps and a low heel, easy to dress up or down.",
+            "description": "<p>Criss-cross slides with sparkling crystal straps and a low heel, easy to dress up or down.</p>",
+            "description_bn": "<p>ঝলমলে ক্রিস্টাল স্ট্র্যাপ সহ ক্রস-স্ট্র্যাপ স্লাইড, ছোট হিল।</p><p>রং: নুড। সাইজ: ৩৬-৪১।</p>",
+            "how_to_use": "Choose your usual EU size (36-41); check the size chart if you are between sizes. Wipe with a soft dry cloth after use and store in the box away from damp and direct sun.",
+            "how_to_use_bn": "আপনার নিয়মিত সাইজটি (৩৬-৪১) বেছে নিন; দুই সাইজের মাঝামাঝি হলে সাইজ চার্ট দেখে নিন। ব্যবহারের পর নরম শুকনো কাপড়ে মুছে বক্সে রাখুন, স্যাঁতসেঁতে জায়গা ও সরাসরি রোদ থেকে দূরে।",
+            "attributes": {
+                "gender": "Women"
+            },
+            "variations": [
+                {
+                    "type": "text",
+                    "name": "Size",
+                    "name_bn": "সাইজ",
+                    "values": [
+                        [
+                            "36",
+                            "৩৬"
+                        ],
+                        [
+                            "37",
+                            "৩৭"
+                        ],
+                        [
+                            "38",
+                            "৩৮"
+                        ],
+                        [
+                            "39",
+                            "৩৯"
+                        ],
+                        [
+                            "40",
+                            "৪০"
+                        ],
+                        [
+                            "41",
+                            "৪১"
+                        ]
+                    ]
+                }
+            ],
+            "variation": null,
+            "occasion": "Everyday",
+            "source_note": null
+        },
+        {
+            "slug": "glitter-crystal-bow-shoes",
+            "name": "Glitter Crystal Bow Ankle-Strap Shoes",
+            "name_bn": "গ্লিটার ক্রিস্টাল বো অ্যাঙ্কেল-স্ট্র্যাপ শু",
+            "brand": "shariks-vogue",
+            "category": "heels",
+            "price": 1250,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "Pair",
+            "origin": null,
+            "images": [
+                {
+                    "photo": 31,
+                    "color": "White",
+                    "file": "shoe-glitter-crystal-bow-shoes-1.jpg"
+                },
+                {
+                    "photo": 32,
+                    "color": "Pink",
+                    "file": "shoe-glitter-crystal-bow-shoes-2.jpg"
+                }
+            ],
+            "features": [
+                "Glitter pointed upper",
+                "Big crystal bow",
+                "Ankle strap with buckle",
+                "Available colours: White, Pink",
+                "Sizes: EU 36-41"
+            ],
+            "short_description": "Glitter pointed shoes with a big crystal bow and an ankle strap, made for celebrations.",
+            "description": "<p>Glitter pointed shoes with a big crystal bow and an ankle strap, made for celebrations.</p>",
+            "description_bn": "<p>উৎসবের জন্য গ্লিটার পয়েন্টেড শু, বড় ক্রিস্টাল বো আর অ্যাঙ্কেল স্ট্র্যাপ।</p><p>রং: সাদা، গোলাপি। সাইজ: ৩৬-৪১।</p>",
+            "how_to_use": "Choose your usual EU size (36-41); check the size chart if you are between sizes. Wipe with a soft dry cloth after use and store in the box away from damp and direct sun.",
+            "how_to_use_bn": "আপনার নিয়মিত সাইজটি (৩৬-৪১) বেছে নিন; দুই সাইজের মাঝামাঝি হলে সাইজ চার্ট দেখে নিন। ব্যবহারের পর নরম শুকনো কাপড়ে মুছে বক্সে রাখুন, স্যাঁতসেঁতে জায়গা ও সরাসরি রোদ থেকে দূরে।",
+            "attributes": {
+                "gender": "Women"
+            },
+            "variations": [
+                {
+                    "type": "color",
+                    "name": "Color",
+                    "name_bn": "রং",
+                    "values": [
+                        [
+                            "White",
+                            "সাদা",
+                            "#FAFAFA"
+                        ],
+                        [
+                            "Pink",
+                            "গোলাপি",
+                            "#E8A0B4"
+                        ]
+                    ]
+                },
+                {
+                    "type": "text",
+                    "name": "Size",
+                    "name_bn": "সাইজ",
+                    "values": [
+                        [
+                            "36",
+                            "৩৬"
+                        ],
+                        [
+                            "37",
+                            "৩৭"
+                        ],
+                        [
+                            "38",
+                            "৩৮"
+                        ],
+                        [
+                            "39",
+                            "৩৯"
+                        ],
+                        [
+                            "40",
+                            "৪০"
+                        ],
+                        [
+                            "41",
+                            "৪১"
+                        ]
+                    ]
+                }
+            ],
+            "variation": null,
+            "occasion": "Party",
+            "source_note": null
+        },
+        {
+            "slug": "block-heel-mary-jane-slingback",
+            "name": "Block Heel Mary-Jane Slingback",
+            "name_bn": "ব্লক হিল মেরি-জেন স্লিংব্যাক",
+            "brand": "shariks-vogue",
+            "category": "heels",
+            "price": 1250,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "Pair",
+            "origin": null,
+            "images": [
+                {
+                    "photo": 40,
+                    "color": "Nude",
+                    "file": "shoe-block-heel-mary-jane-slingback-1.jpg"
+                },
+                {
+                    "photo": 42,
+                    "color": "Maroon",
+                    "file": "shoe-block-heel-mary-jane-slingback-2.jpg"
+                },
+                {
+                    "photo": 44,
+                    "color": "Black",
+                    "file": "shoe-block-heel-mary-jane-slingback-3.jpg"
+                },
+                {
+                    "photo": 41,
+                    "file": "shoe-block-heel-mary-jane-slingback-4.jpg"
+                },
+                {
+                    "photo": 45,
+                    "file": "shoe-block-heel-mary-jane-slingback-5.jpg"
+                }
+            ],
+            "features": [
+                "Glossy patent pointed upper",
+                "Mary-Jane strap and slingback",
+                "Block heel with a gold rim",
+                "Cushioned insole",
+                "Available colours: Nude, Maroon, Black",
+                "Sizes: EU 36-41"
+            ],
+            "short_description": "One design, three gorgeous shades: Nude's elegance, Maroon's boldness and Black's timeless beauty.",
+            "description": "<p>One design, three gorgeous shades: Nude's elegance, Maroon's boldness and Black's timeless beauty.</p>",
+            "description_bn": "<p>একটি ডিজাইন, তিনটি অসাধারণ রং: Nude-এর এলিগ্যান্স, Maroon-এর বোল্ডনেস আর Black-এর টাইমলেস সৌন্দর্য।</p><p>রং: নুড، মেরুন، কালো। সাইজ: ৩৬-৪১।</p>",
+            "how_to_use": "Choose your usual EU size (36-41); check the size chart if you are between sizes. Wipe with a soft dry cloth after use and store in the box away from damp and direct sun.",
+            "how_to_use_bn": "আপনার নিয়মিত সাইজটি (৩৬-৪১) বেছে নিন; দুই সাইজের মাঝামাঝি হলে সাইজ চার্ট দেখে নিন। ব্যবহারের পর নরম শুকনো কাপড়ে মুছে বক্সে রাখুন, স্যাঁতসেঁতে জায়গা ও সরাসরি রোদ থেকে দূরে।",
+            "attributes": {
+                "gender": "Women"
+            },
+            "variations": [
+                {
+                    "type": "color",
+                    "name": "Color",
+                    "name_bn": "রং",
+                    "values": [
+                        [
+                            "Nude",
+                            "নুড",
+                            "#D9B99B"
+                        ],
+                        [
+                            "Maroon",
+                            "মেরুন",
+                            "#7B1E2B"
+                        ],
+                        [
+                            "Black",
+                            "কালো",
+                            "#111111"
+                        ]
+                    ]
+                },
+                {
+                    "type": "text",
+                    "name": "Size",
+                    "name_bn": "সাইজ",
+                    "values": [
+                        [
+                            "36",
+                            "৩৬"
+                        ],
+                        [
+                            "37",
+                            "৩৭"
+                        ],
+                        [
+                            "38",
+                            "৩৮"
+                        ],
+                        [
+                            "39",
+                            "৩৯"
+                        ],
+                        [
+                            "40",
+                            "৪০"
+                        ],
+                        [
+                            "41",
+                            "৪১"
+                        ]
+                    ]
+                }
+            ],
+            "variation": null,
+            "occasion": "Everyday",
+            "source_note": null
+        },
+        {
+            "slug": "patent-bow-slingback-kitten-heels",
+            "name": "Patent Bow Slingback Kitten Heels",
+            "name_bn": "পেটেন্ট বো স্লিংব্যাক কিটেন হিল",
+            "brand": "shariks-vogue",
+            "category": "heels",
+            "price": 1150,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "Pair",
+            "origin": null,
+            "images": [
+                {
+                    "photo": 64,
+                    "color": "Maroon",
+                    "file": "shoe-patent-bow-slingback-kitten-heels-1.jpg"
+                },
+                {
+                    "photo": 65,
+                    "color": "Black",
+                    "file": "shoe-patent-bow-slingback-kitten-heels-2.jpg"
+                },
+                {
+                    "photo": 66,
+                    "color": "Coffee",
+                    "file": "shoe-patent-bow-slingback-kitten-heels-3.jpg"
+                },
+                {
+                    "photo": 67,
+                    "color": "Nude",
+                    "file": "shoe-patent-bow-slingback-kitten-heels-4.jpg"
+                },
+                {
+                    "photo": 68,
+                    "color": "Tan",
+                    "file": "shoe-patent-bow-slingback-kitten-heels-5.jpg"
+                }
+            ],
+            "features": [
+                "Glossy patent pointed upper",
+                "Folded patent bow",
+                "Slingback strap",
+                "Sculpted kitten heel",
+                "Available colours: Maroon, Black, Coffee, Nude, Tan",
+                "Sizes: EU 36-41"
+            ],
+            "short_description": "Elegance in every step: a bow-detail pointed-toe slingback with a sculpted kitten heel, in five colours.",
+            "description": "<p>Elegance in every step: a bow-detail pointed-toe slingback with a sculpted kitten heel, in five colours.</p>",
+            "description_bn": "<p>Elegance in every step! ক্লাসি লুকের জন্য পারফেক্ট Bow Detail Pointed-Toe কালেকশন।</p><p>রং: মেরুন، কালো، কফি، নুড، ট্যান। সাইজ: ৩৬-৪১।</p>",
+            "how_to_use": "Choose your usual EU size (36-41); check the size chart if you are between sizes. Wipe with a soft dry cloth after use and store in the box away from damp and direct sun.",
+            "how_to_use_bn": "আপনার নিয়মিত সাইজটি (৩৬-৪১) বেছে নিন; দুই সাইজের মাঝামাঝি হলে সাইজ চার্ট দেখে নিন। ব্যবহারের পর নরম শুকনো কাপড়ে মুছে বক্সে রাখুন, স্যাঁতসেঁতে জায়গা ও সরাসরি রোদ থেকে দূরে।",
+            "attributes": {
+                "gender": "Women"
+            },
+            "variations": [
+                {
+                    "type": "color",
+                    "name": "Color",
+                    "name_bn": "রং",
+                    "values": [
+                        [
+                            "Maroon",
+                            "মেরুন",
+                            "#7B1E2B"
+                        ],
+                        [
+                            "Black",
+                            "কালো",
+                            "#111111"
+                        ],
+                        [
+                            "Coffee",
+                            "কফি",
+                            "#5A3A29"
+                        ],
+                        [
+                            "Nude",
+                            "নুড",
+                            "#D9B99B"
+                        ],
+                        [
+                            "Tan",
+                            "ট্যান",
+                            "#B5835A"
+                        ]
+                    ]
+                },
+                {
+                    "type": "text",
+                    "name": "Size",
+                    "name_bn": "সাইজ",
+                    "values": [
+                        [
+                            "36",
+                            "৩৬"
+                        ],
+                        [
+                            "37",
+                            "৩৭"
+                        ],
+                        [
+                            "38",
+                            "৩৮"
+                        ],
+                        [
+                            "39",
+                            "৩৯"
+                        ],
+                        [
+                            "40",
+                            "৪০"
+                        ],
+                        [
+                            "41",
+                            "৪১"
+                        ]
+                    ]
+                }
+            ],
+            "variation": null,
+            "occasion": "Everyday",
+            "source_note": null
+        },
+        {
+            "slug": "strappy-criss-cross-flat-sandals",
+            "name": "Strappy Criss-Cross Flat Sandals",
+            "name_bn": "স্ট্র্যাপি ক্রিস-ক্রস ফ্ল্যাট স্যান্ডেল",
+            "brand": "shariks-vogue",
+            "category": "womens-sandals",
+            "price": 650,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "Pair",
+            "origin": null,
+            "images": [
+                {
+                    "photo": 70,
+                    "color": "Blush Pink",
+                    "file": "shoe-strappy-criss-cross-flat-sandals-1.jpg"
+                },
+                {
+                    "photo": 72,
+                    "color": "Black",
+                    "file": "shoe-strappy-criss-cross-flat-sandals-2.jpg"
+                },
+                {
+                    "photo": 69,
+                    "file": "shoe-strappy-criss-cross-flat-sandals-3.jpg"
+                },
+                {
+                    "photo": 71,
+                    "file": "shoe-strappy-criss-cross-flat-sandals-4.jpg"
+                }
+            ],
+            "features": [
+                "Criss-cross straps",
+                "Back strap with buckle",
+                "Cushioned tan footbed",
+                "Flat, everyday comfort",
+                "Available colours: Blush Pink, Black",
+                "Sizes: EU 36-41"
+            ],
+            "short_description": "Light criss-cross flat sandals with a back strap, an easy everyday pair.",
+            "description": "<p>Light criss-cross flat sandals with a back strap, an easy everyday pair.</p>",
+            "description_bn": "<p>হালকা ক্রিস-ক্রস ফ্ল্যাট স্যান্ডেল, পেছনে স্ট্র্যাপ, প্রতিদিনের জন্য আরামদায়ক।</p><p>রং: ব্লাশ পিংক، কালো। সাইজ: ৩৬-৪১।</p>",
+            "how_to_use": "Choose your usual EU size (36-41); check the size chart if you are between sizes. Wipe with a soft dry cloth after use and store in the box away from damp and direct sun.",
+            "how_to_use_bn": "আপনার নিয়মিত সাইজটি (৩৬-৪১) বেছে নিন; দুই সাইজের মাঝামাঝি হলে সাইজ চার্ট দেখে নিন। ব্যবহারের পর নরম শুকনো কাপড়ে মুছে বক্সে রাখুন, স্যাঁতসেঁতে জায়গা ও সরাসরি রোদ থেকে দূরে।",
+            "attributes": {
+                "gender": "Women"
+            },
+            "variations": [
+                {
+                    "type": "color",
+                    "name": "Color",
+                    "name_bn": "রং",
+                    "values": [
+                        [
+                            "Blush Pink",
+                            "ব্লাশ পিংক",
+                            "#EFC7C2"
+                        ],
+                        [
+                            "Black",
+                            "কালো",
+                            "#111111"
+                        ]
+                    ]
+                },
+                {
+                    "type": "text",
+                    "name": "Size",
+                    "name_bn": "সাইজ",
+                    "values": [
+                        [
+                            "36",
+                            "৩৬"
+                        ],
+                        [
+                            "37",
+                            "৩৭"
+                        ],
+                        [
+                            "38",
+                            "৩৮"
+                        ],
+                        [
+                            "39",
+                            "৩৯"
+                        ],
+                        [
+                            "40",
+                            "৪০"
+                        ],
+                        [
+                            "41",
+                            "৪১"
+                        ]
+                    ]
+                }
+            ],
+            "variation": null,
+            "occasion": "Everyday",
+            "source_note": null
+        },
+        {
+            "slug": "black-velvet-muse-sandals",
+            "name": "Black Velvet Muse Block-Heel Sandals",
+            "name_bn": "ব্ল্যাক ভেলভেট মিউজ ব্লক-হিল স্যান্ডেল",
+            "brand": "shariks-vogue",
+            "category": "womens-sandals",
+            "price": 1150,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "Pair",
+            "origin": null,
+            "images": [
+                {
+                    "photo": 90,
+                    "file": "shoe-black-velvet-muse-sandals-1.jpg"
+                },
+                {
+                    "photo": 89,
+                    "file": "shoe-black-velvet-muse-sandals-2.jpg"
+                }
+            ],
+            "features": [
+                "Velvet-feel upper",
+                "Wide folded toe band",
+                "Adjustable ankle strap",
+                "Stable block heel",
+                "Available colours: Black",
+                "Sizes: EU 36-41"
+            ],
+            "short_description": "Black Velvet Muse: a velvet-finish open-toe sandal with an ankle strap and a stable block heel.",
+            "description": "<p>Black Velvet Muse: a velvet-finish open-toe sandal with an ankle strap and a stable block heel.</p>",
+            "description_bn": "<p>ব্ল্যাক ভেলভেট মিউজ: ভেলভেট ফিনিশ ওপেন-টো স্যান্ডেল, অ্যাঙ্কেল স্ট্র্যাপ আর স্থির ব্লক হিল।</p><p>রং: কালো। সাইজ: ৩৬-৪১।</p>",
+            "how_to_use": "Choose your usual EU size (36-41); check the size chart if you are between sizes. Wipe with a soft dry cloth after use and store in the box away from damp and direct sun.",
+            "how_to_use_bn": "আপনার নিয়মিত সাইজটি (৩৬-৪১) বেছে নিন; দুই সাইজের মাঝামাঝি হলে সাইজ চার্ট দেখে নিন। ব্যবহারের পর নরম শুকনো কাপড়ে মুছে বক্সে রাখুন, স্যাঁতসেঁতে জায়গা ও সরাসরি রোদ থেকে দূরে।",
+            "attributes": {
+                "gender": "Women"
+            },
+            "variations": [
+                {
+                    "type": "text",
+                    "name": "Size",
+                    "name_bn": "সাইজ",
+                    "values": [
+                        [
+                            "36",
+                            "৩৬"
+                        ],
+                        [
+                            "37",
+                            "৩৭"
+                        ],
+                        [
+                            "38",
+                            "৩৮"
+                        ],
+                        [
+                            "39",
+                            "৩৯"
+                        ],
+                        [
+                            "40",
+                            "৪০"
+                        ],
+                        [
+                            "41",
+                            "৪১"
+                        ]
+                    ]
+                }
+            ],
+            "variation": null,
+            "occasion": "Everyday",
+            "source_note": null
+        },
+        {
+            "slug": "folded-band-slingback-flats",
+            "name": "Folded Band Slingback Flats",
+            "name_bn": "ফোল্ডেড ব্যান্ড স্লিংব্যাক ফ্ল্যাট",
+            "brand": "shariks-vogue",
+            "category": "flats",
+            "price": 790,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "Pair",
+            "origin": null,
+            "images": [
+                {
+                    "photo": 98,
+                    "color": "Nude",
+                    "file": "shoe-folded-band-slingback-flats-1.jpg"
+                },
+                {
+                    "photo": 99,
+                    "color": "Red",
+                    "file": "shoe-folded-band-slingback-flats-2.jpg"
+                }
+            ],
+            "features": [
+                "Glossy pointed upper with a folded band",
+                "Slingback strap with a gold accent",
+                "Low heel",
+                "Comfortable everyday fit",
+                "Available colours: Nude, Red",
+                "Sizes: EU 36-41"
+            ],
+            "short_description": "Premium look, comfortable fit and perfect for every day: our much-loved flat shoe.",
+            "description": "<p>Premium look, comfortable fit and perfect for every day: our much-loved flat shoe.</p>",
+            "description_bn": "<p>প্রিমিয়াম লুক, আরামদায়ক ফিট আর প্রতিদিনের ব্যবহারের জন্য একদম পারফেক্ট ফ্ল্যাট শু।</p><p>রং: নুড، লাল। সাইজ: ৩৬-৪১।</p>",
+            "how_to_use": "Choose your usual EU size (36-41); check the size chart if you are between sizes. Wipe with a soft dry cloth after use and store in the box away from damp and direct sun.",
+            "how_to_use_bn": "আপনার নিয়মিত সাইজটি (৩৬-৪১) বেছে নিন; দুই সাইজের মাঝামাঝি হলে সাইজ চার্ট দেখে নিন। ব্যবহারের পর নরম শুকনো কাপড়ে মুছে বক্সে রাখুন, স্যাঁতসেঁতে জায়গা ও সরাসরি রোদ থেকে দূরে।",
+            "attributes": {
+                "gender": "Women"
+            },
+            "variations": [
+                {
+                    "type": "color",
+                    "name": "Color",
+                    "name_bn": "রং",
+                    "values": [
+                        [
+                            "Nude",
+                            "নুড",
+                            "#D9B99B"
+                        ],
+                        [
+                            "Red",
+                            "লাল",
+                            "#B3122E"
+                        ]
+                    ]
+                },
+                {
+                    "type": "text",
+                    "name": "Size",
+                    "name_bn": "সাইজ",
+                    "values": [
+                        [
+                            "36",
+                            "৩৬"
+                        ],
+                        [
+                            "37",
+                            "৩৭"
+                        ],
+                        [
+                            "38",
+                            "৩৮"
+                        ],
+                        [
+                            "39",
+                            "৩৯"
+                        ],
+                        [
+                            "40",
+                            "৪০"
+                        ],
+                        [
+                            "41",
+                            "৪১"
+                        ]
+                    ]
+                }
+            ],
+            "variation": null,
+            "occasion": "Everyday",
+            "source_note": null
+        },
+        {
+            "slug": "bare-pointed-flat-mules",
+            "name": "Bare Pointed Flat Mules",
+            "name_bn": "বেয়ার পয়েন্টেড ফ্ল্যাট মিউল",
+            "brand": "shariks-vogue",
+            "category": "flats",
+            "price": 750,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "Pair",
+            "origin": null,
+            "images": [
+                {
+                    "photo": 100,
+                    "color": "Nude",
+                    "file": "shoe-bare-pointed-flat-mules-1.jpg"
+                },
+                {
+                    "photo": 101,
+                    "color": "Black",
+                    "file": "shoe-bare-pointed-flat-mules-2.jpg"
+                }
+            ],
+            "features": [
+                "Clean V-cut pointed upper",
+                "Backless slip-on",
+                "Flat low heel",
+                "All-day comfort",
+                "Available colours: Nude, Black",
+                "Sizes: EU 36-41"
+            ],
+            "short_description": "Simple design, premium look and all-day comfort: a bare pointed flat mule for every step.",
+            "description": "<p>Simple design, premium look and all-day comfort: a bare pointed flat mule for every step.</p>",
+            "description_bn": "<p>সরল ডিজাইন, প্রিমিয়াম লুক আর সারাদিনের আরামের এক অসাধারণ সমন্বয়।</p><p>রং: নুড، কালো। সাইজ: ৩৬-৪১।</p>",
+            "how_to_use": "Choose your usual EU size (36-41); check the size chart if you are between sizes. Wipe with a soft dry cloth after use and store in the box away from damp and direct sun.",
+            "how_to_use_bn": "আপনার নিয়মিত সাইজটি (৩৬-৪১) বেছে নিন; দুই সাইজের মাঝামাঝি হলে সাইজ চার্ট দেখে নিন। ব্যবহারের পর নরম শুকনো কাপড়ে মুছে বক্সে রাখুন, স্যাঁতসেঁতে জায়গা ও সরাসরি রোদ থেকে দূরে।",
+            "attributes": {
+                "gender": "Women"
+            },
+            "variations": [
+                {
+                    "type": "color",
+                    "name": "Color",
+                    "name_bn": "রং",
+                    "values": [
+                        [
+                            "Nude",
+                            "নুড",
+                            "#D9B99B"
+                        ],
+                        [
+                            "Black",
+                            "কালো",
+                            "#111111"
+                        ]
+                    ]
+                },
+                {
+                    "type": "text",
+                    "name": "Size",
+                    "name_bn": "সাইজ",
+                    "values": [
+                        [
+                            "36",
+                            "৩৬"
+                        ],
+                        [
+                            "37",
+                            "৩৭"
+                        ],
+                        [
+                            "38",
+                            "৩৮"
+                        ],
+                        [
+                            "39",
+                            "৩৯"
+                        ],
+                        [
+                            "40",
+                            "৪০"
+                        ],
+                        [
+                            "41",
+                            "৪১"
+                        ]
+                    ]
+                }
+            ],
+            "variation": null,
+            "occasion": "Everyday",
+            "source_note": null
+        },
+        {
+            "slug": "ribbon-bow-pointed-heels",
+            "name": "Ribbon Bow Pointed Heels",
+            "name_bn": "রিবন বো পয়েন্টেড হিল",
+            "brand": "shariks-vogue",
+            "category": "heels",
+            "price": 1150,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "Pair",
+            "origin": null,
+            "images": [
+                {
+                    "photo": 102,
+                    "color": "Black",
+                    "file": "shoe-ribbon-bow-pointed-heels-1.jpg"
+                },
+                {
+                    "photo": 103,
+                    "color": "Maroon",
+                    "file": "shoe-ribbon-bow-pointed-heels-2.jpg"
+                },
+                {
+                    "photo": 104,
+                    "color": "Cream",
+                    "file": "shoe-ribbon-bow-pointed-heels-3.jpg"
+                },
+                {
+                    "photo": 105,
+                    "color": "Coffee",
+                    "file": "shoe-ribbon-bow-pointed-heels-4.jpg"
+                }
+            ],
+            "features": [
+                "Glossy patent pointed upper",
+                "Thin ribbon bow",
+                "Slingback strap",
+                "Slim kitten heel",
+                "Available colours: Black, Maroon, Cream, Coffee",
+                "Sizes: EU 36-41"
+            ],
+            "short_description": "Style, comfort and elegance combined: pointed slingback heels with a delicate ribbon bow.",
+            "description": "<p>Style, comfort and elegance combined: pointed slingback heels with a delicate ribbon bow.</p>",
+            "description_bn": "<p>স্টাইল, কমফোর্ট আর এলিগ্যান্সের পারফেক্ট কম্বিনেশন। আপনার প্রতিদিনের লুককে করে তুলুন আরও আকর্ষণীয়।</p><p>রং: কালো، মেরুন، ক্রিম، কফি। সাইজ: ৩৬-৪১।</p>",
+            "how_to_use": "Choose your usual EU size (36-41); check the size chart if you are between sizes. Wipe with a soft dry cloth after use and store in the box away from damp and direct sun.",
+            "how_to_use_bn": "আপনার নিয়মিত সাইজটি (৩৬-৪১) বেছে নিন; দুই সাইজের মাঝামাঝি হলে সাইজ চার্ট দেখে নিন। ব্যবহারের পর নরম শুকনো কাপড়ে মুছে বক্সে রাখুন, স্যাঁতসেঁতে জায়গা ও সরাসরি রোদ থেকে দূরে।",
+            "attributes": {
+                "gender": "Women"
+            },
+            "variations": [
+                {
+                    "type": "color",
+                    "name": "Color",
+                    "name_bn": "রং",
+                    "values": [
+                        [
+                            "Black",
+                            "কালো",
+                            "#111111"
+                        ],
+                        [
+                            "Maroon",
+                            "মেরুন",
+                            "#7B1E2B"
+                        ],
+                        [
+                            "Cream",
+                            "ক্রিম",
+                            "#EDE3CF"
+                        ],
+                        [
+                            "Coffee",
+                            "কফি",
+                            "#5A3A29"
+                        ]
+                    ]
+                },
+                {
+                    "type": "text",
+                    "name": "Size",
+                    "name_bn": "সাইজ",
+                    "values": [
+                        [
+                            "36",
+                            "৩৬"
+                        ],
+                        [
+                            "37",
+                            "৩৭"
+                        ],
+                        [
+                            "38",
+                            "৩৮"
+                        ],
+                        [
+                            "39",
+                            "৩৯"
+                        ],
+                        [
+                            "40",
+                            "৪০"
+                        ],
+                        [
+                            "41",
+                            "৪১"
+                        ]
+                    ]
+                }
+            ],
+            "variation": null,
+            "occasion": "Everyday",
+            "source_note": null
+        },
+        {
+            "slug": "ribbon-bow-pointed-flats",
+            "name": "Ribbon Bow Pointed Flats",
+            "name_bn": "রিবন বো পয়েন্টেড ফ্ল্যাট",
+            "brand": "shariks-vogue",
+            "category": "flats",
+            "price": 790,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "Pair",
+            "origin": null,
+            "images": [
+                {
+                    "photo": 106,
+                    "color": "Coffee",
+                    "file": "shoe-ribbon-bow-pointed-flats-1.jpg"
+                },
+                {
+                    "photo": 107,
+                    "color": "Maroon",
+                    "file": "shoe-ribbon-bow-pointed-flats-2.jpg"
+                },
+                {
+                    "photo": 108,
+                    "color": "Off-White",
+                    "file": "shoe-ribbon-bow-pointed-flats-3.jpg"
+                },
+                {
+                    "photo": 109,
+                    "color": "Black",
+                    "file": "shoe-ribbon-bow-pointed-flats-4.jpg"
+                }
+            ],
+            "features": [
+                "Glossy patent pointed upper",
+                "Thin ribbon bow",
+                "Slingback strap",
+                "Low block heel",
+                "Available colours: Coffee, Maroon, Off-White, Black",
+                "Sizes: EU 36-41"
+            ],
+            "short_description": "The flat version of our bow pointed shoe: style, comfort and elegance for every day.",
+            "description": "<p>The flat version of our bow pointed shoe: style, comfort and elegance for every day.</p>",
+            "description_bn": "<p>বো পয়েন্টেড শু-এর ফ্ল্যাট সংস্করণ: প্রতিদিনের জন্য স্টাইল, কমফোর্ট আর এলিগ্যান্স।</p><p>রং: কফি، মেরুন، অফ-হোয়াইট، কালো। সাইজ: ৩৬-৪১।</p>",
+            "how_to_use": "Choose your usual EU size (36-41); check the size chart if you are between sizes. Wipe with a soft dry cloth after use and store in the box away from damp and direct sun.",
+            "how_to_use_bn": "আপনার নিয়মিত সাইজটি (৩৬-৪১) বেছে নিন; দুই সাইজের মাঝামাঝি হলে সাইজ চার্ট দেখে নিন। ব্যবহারের পর নরম শুকনো কাপড়ে মুছে বক্সে রাখুন, স্যাঁতসেঁতে জায়গা ও সরাসরি রোদ থেকে দূরে।",
+            "attributes": {
+                "gender": "Women"
+            },
+            "variations": [
+                {
+                    "type": "color",
+                    "name": "Color",
+                    "name_bn": "রং",
+                    "values": [
+                        [
+                            "Coffee",
+                            "কফি",
+                            "#5A3A29"
+                        ],
+                        [
+                            "Maroon",
+                            "মেরুন",
+                            "#7B1E2B"
+                        ],
+                        [
+                            "Off-White",
+                            "অফ-হোয়াইট",
+                            "#F2EEE6"
+                        ],
+                        [
+                            "Black",
+                            "কালো",
+                            "#111111"
+                        ]
+                    ]
+                },
+                {
+                    "type": "text",
+                    "name": "Size",
+                    "name_bn": "সাইজ",
+                    "values": [
+                        [
+                            "36",
+                            "৩৬"
+                        ],
+                        [
+                            "37",
+                            "৩৭"
+                        ],
+                        [
+                            "38",
+                            "৩৮"
+                        ],
+                        [
+                            "39",
+                            "৩৯"
+                        ],
+                        [
+                            "40",
+                            "৪০"
+                        ],
+                        [
+                            "41",
+                            "৪১"
+                        ]
+                    ]
+                }
+            ],
+            "variation": null,
+            "occasion": "Everyday",
+            "source_note": null
+        },
+        {
+            "slug": "transparent-rhinestone-bow-slingback-heels",
+            "name": "Transparent Rhinestone Bow Slingback Heels",
+            "name_bn": "ট্রান্সপারেন্ট রাইনস্টোন বো স্লিংব্যাক হিল",
+            "brand": "shariks-vogue",
+            "category": "heels",
+            "price": 1450,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "Pair",
+            "origin": null,
+            "images": [
+                {
+                    "photo": 112,
+                    "file": "shoe-transparent-rhinestone-bow-slingback-heels-1.jpg"
+                }
+            ],
+            "features": [
+                "Clear pointed upper",
+                "Rhinestone mesh bow",
+                "Gold buckle ankle strap",
+                "Slim heel",
+                "Available colours: Clear",
+                "Sizes: EU 36-41"
+            ],
+            "short_description": "A clear pointed slingback with a rhinestone mesh bow and a gold buckle strap, part of our white collection.",
+            "description": "<p>A clear pointed slingback with a rhinestone mesh bow and a gold buckle strap, part of our white collection.</p>",
+            "description_bn": "<p>রাইনস্টোন বো আর গোল্ড বাকল স্ট্র্যাপ সহ ক্লিয়ার পয়েন্টেড স্লিংব্যাক হিল।</p><p>রং: ট্রান্সপারেন্ট। সাইজ: ৩৬-৪১।</p>",
+            "how_to_use": "Choose your usual EU size (36-41); check the size chart if you are between sizes. Wipe with a soft dry cloth after use and store in the box away from damp and direct sun.",
+            "how_to_use_bn": "আপনার নিয়মিত সাইজটি (৩৬-৪১) বেছে নিন; দুই সাইজের মাঝামাঝি হলে সাইজ চার্ট দেখে নিন। ব্যবহারের পর নরম শুকনো কাপড়ে মুছে বক্সে রাখুন, স্যাঁতসেঁতে জায়গা ও সরাসরি রোদ থেকে দূরে।",
+            "attributes": {
+                "gender": "Women"
+            },
+            "variations": [
+                {
+                    "type": "text",
+                    "name": "Size",
+                    "name_bn": "সাইজ",
+                    "values": [
+                        [
+                            "36",
+                            "৩৬"
+                        ],
+                        [
+                            "37",
+                            "৩৭"
+                        ],
+                        [
+                            "38",
+                            "৩৮"
+                        ],
+                        [
+                            "39",
+                            "৩৯"
+                        ],
+                        [
+                            "40",
+                            "৪০"
+                        ],
+                        [
+                            "41",
+                            "৪১"
+                        ]
+                    ]
+                }
+            ],
+            "variation": null,
+            "occasion": "Party",
+            "source_note": null
+        },
+        {
+            "slug": "organza-flower-pearl-mules",
+            "name": "Organza Flower Pearl Mules",
+            "name_bn": "অর্গাঞ্জা ফ্লাওয়ার পার্ল মিউল",
+            "brand": "shariks-vogue",
+            "category": "heels",
+            "price": 1350,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "Pair",
+            "origin": null,
+            "images": [
+                {
+                    "photo": 114,
+                    "file": "shoe-organza-flower-pearl-mules-1.jpg"
+                }
+            ],
+            "features": [
+                "Satin pointed toe with a clear side",
+                "Organza flower with a pearl brooch",
+                "Kitten heel",
+                "Slip-on",
+                "Available colours: Black",
+                "Sizes: EU 36-41"
+            ],
+            "short_description": "A black satin pointed mule with an organza flower and pearl brooch, from our all-black collection.",
+            "description": "<p>A black satin pointed mule with an organza flower and pearl brooch, from our all-black collection.</p>",
+            "description_bn": "<p>অর্গাঞ্জা ফুল ও পার্ল ব্রোচ সহ কালো স্যাটিন পয়েন্টেড মিউল।</p><p>রং: কালো। সাইজ: ৩৬-৪১।</p>",
+            "how_to_use": "Choose your usual EU size (36-41); check the size chart if you are between sizes. Wipe with a soft dry cloth after use and store in the box away from damp and direct sun.",
+            "how_to_use_bn": "আপনার নিয়মিত সাইজটি (৩৬-৪১) বেছে নিন; দুই সাইজের মাঝামাঝি হলে সাইজ চার্ট দেখে নিন। ব্যবহারের পর নরম শুকনো কাপড়ে মুছে বক্সে রাখুন, স্যাঁতসেঁতে জায়গা ও সরাসরি রোদ থেকে দূরে।",
+            "attributes": {
+                "gender": "Women"
+            },
+            "variations": [
+                {
+                    "type": "text",
+                    "name": "Size",
+                    "name_bn": "সাইজ",
+                    "values": [
+                        [
+                            "36",
+                            "৩৬"
+                        ],
+                        [
+                            "37",
+                            "৩৭"
+                        ],
+                        [
+                            "38",
+                            "৩৮"
+                        ],
+                        [
+                            "39",
+                            "৩৯"
+                        ],
+                        [
+                            "40",
+                            "৪০"
+                        ],
+                        [
+                            "41",
+                            "৪১"
+                        ]
+                    ]
+                }
+            ],
+            "variation": null,
+            "occasion": "Party",
+            "source_note": null
+        },
+        {
+            "slug": "side-zip-pointed-ankle-booties",
+            "name": "Side-Zip Pointed Ankle Booties",
+            "name_bn": "সাইড-জিপ পয়েন্টেড অ্যাঙ্কেল বুটি",
+            "brand": "shariks-vogue",
+            "category": "ankle-boots",
+            "price": 1650,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "Pair",
+            "origin": null,
+            "images": [
+                {
+                    "photo": 121,
+                    "color": "Black",
+                    "file": "shoe-side-zip-pointed-ankle-booties-1.jpg"
+                },
+                {
+                    "photo": 122,
+                    "color": "Nude",
+                    "file": "shoe-side-zip-pointed-ankle-booties-2.jpg"
+                },
+                {
+                    "photo": 115,
+                    "file": "shoe-side-zip-pointed-ankle-booties-3.jpg"
+                }
+            ],
+            "features": [
+                "Smooth pointed upper with a centre seam",
+                "Side zip for easy wear",
+                "Block heel",
+                "Cushioned insole",
+                "Available colours: Black, Nude",
+                "Sizes: EU 36-41"
+            ],
+            "short_description": "Simple, classy and made for every day: a pointed ankle bootie with a side zip and a block heel.",
+            "description": "<p>Simple, classy and made for every day: a pointed ankle bootie with a side zip and a block heel.</p>",
+            "description_bn": "<p>সিম্পল, ক্লাসি আর প্রতিদিনের জন্য: সাইড জিপ ও ব্লক হিল সহ পয়েন্টেড অ্যাঙ্কেল বুটি।</p><p>রং: কালো، নুড। সাইজ: ৩৬-৪১।</p>",
+            "how_to_use": "Choose your usual EU size (36-41); check the size chart if you are between sizes. Wipe with a soft dry cloth after use and store in the box away from damp and direct sun.",
+            "how_to_use_bn": "আপনার নিয়মিত সাইজটি (৩৬-৪১) বেছে নিন; দুই সাইজের মাঝামাঝি হলে সাইজ চার্ট দেখে নিন। ব্যবহারের পর নরম শুকনো কাপড়ে মুছে বক্সে রাখুন, স্যাঁতসেঁতে জায়গা ও সরাসরি রোদ থেকে দূরে।",
+            "attributes": {
+                "gender": "Women"
+            },
+            "variations": [
+                {
+                    "type": "color",
+                    "name": "Color",
+                    "name_bn": "রং",
+                    "values": [
+                        [
+                            "Black",
+                            "কালো",
+                            "#111111"
+                        ],
+                        [
+                            "Nude",
+                            "নুড",
+                            "#D9B99B"
+                        ]
+                    ]
+                },
+                {
+                    "type": "text",
+                    "name": "Size",
+                    "name_bn": "সাইজ",
+                    "values": [
+                        [
+                            "36",
+                            "৩৬"
+                        ],
+                        [
+                            "37",
+                            "৩৭"
+                        ],
+                        [
+                            "38",
+                            "৩৮"
+                        ],
+                        [
+                            "39",
+                            "৩৯"
+                        ],
+                        [
+                            "40",
+                            "৪০"
+                        ],
+                        [
+                            "41",
+                            "৪১"
+                        ]
+                    ]
+                }
+            ],
+            "variation": null,
+            "occasion": "Everyday",
+            "source_note": null
+        },
+        {
+            "slug": "ankle-strap-block-heel-sandals",
+            "name": "Ankle-Strap Block Heel Sandals",
+            "name_bn": "অ্যাঙ্কেল-স্ট্র্যাপ ব্লক হিল স্যান্ডেল",
+            "brand": "shariks-vogue",
+            "category": "womens-sandals",
+            "price": 1050,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "Pair",
+            "origin": null,
+            "images": [
+                {
+                    "photo": 117,
+                    "file": "shoe-ankle-strap-block-heel-sandals-1.jpg"
+                }
+            ],
+            "features": [
+                "Suede-feel toe band",
+                "Adjustable ankle strap",
+                "Stable block heel",
+                "Available colours: Black",
+                "Sizes: EU 36-41"
+            ],
+            "short_description": "A classic black open-toe sandal with an ankle strap and a stable block heel.",
+            "description": "<p>A classic black open-toe sandal with an ankle strap and a stable block heel.</p>",
+            "description_bn": "<p>অ্যাঙ্কেল স্ট্র্যাপ আর স্থির ব্লক হিল সহ ক্লাসিক কালো ওপেন-টো স্যান্ডেল।</p><p>রং: কালো। সাইজ: ৩৬-৪১।</p>",
+            "how_to_use": "Choose your usual EU size (36-41); check the size chart if you are between sizes. Wipe with a soft dry cloth after use and store in the box away from damp and direct sun.",
+            "how_to_use_bn": "আপনার নিয়মিত সাইজটি (৩৬-৪১) বেছে নিন; দুই সাইজের মাঝামাঝি হলে সাইজ চার্ট দেখে নিন। ব্যবহারের পর নরম শুকনো কাপড়ে মুছে বক্সে রাখুন, স্যাঁতসেঁতে জায়গা ও সরাসরি রোদ থেকে দূরে।",
+            "attributes": {
+                "gender": "Women"
+            },
+            "variations": [
+                {
+                    "type": "text",
+                    "name": "Size",
+                    "name_bn": "সাইজ",
+                    "values": [
+                        [
+                            "36",
+                            "৩৬"
+                        ],
+                        [
+                            "37",
+                            "৩৭"
+                        ],
+                        [
+                            "38",
+                            "৩৮"
+                        ],
+                        [
+                            "39",
+                            "৩৯"
+                        ],
+                        [
+                            "40",
+                            "৪০"
+                        ],
+                        [
+                            "41",
+                            "৪১"
+                        ]
+                    ]
+                }
+            ],
+            "variation": null,
+            "occasion": "Everyday",
+            "source_note": null
+        }
+    ],
+    "excluded_photos": {
+        "replica_logo_designs": [
+            74,
+            75,
+            76,
+            77,
+            78,
+            82,
+            83,
+            84,
+            94,
+            113
+        ],
+        "not_products": {
+            "10": "chat screenshot (mentions 680 BDT)",
+            "73": "meme with a real person",
+            "110": "football post",
+            "85-88,123,124": "brand logos and covers"
+        }
+    }
+}

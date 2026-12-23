@@ -4,6 +4,7 @@ Session log. **Read at the start, update at the end.** Newest entry first. Keep 
 
 ## Current state (2026-12-23)
 - **Real catalogue:** the demo catalogue is replaced by the shop's own products, captured from its Facebook page. `database/catalogue/catalogue.json` holds 47 products, 6 root categories with 16 subcategories, 22 brands, the 2 slider banners and 81 images in `database/catalogue/images/`. The raw captures and notes are outside the repo, in `../catalogue-import/`. Import it with `php artisan beauty-basket:catalogue --purge-demo`, which is idempotent; `--purge-demo` soft-deletes the 15 demo products and removes the demo brands, categories and flash sales. Only 9 prices are confirmed from the shop's posters (`price_confirmed: true`); the other 38 are **estimates the owner must confirm**. Stock is not tracked (`manage_stock` off).
+- **Footwear catalogue:** `database/catalogue/footwear.json` adds 24 shoe products from the owner's "Sharik's Vogue" Facebook page (131 photos captured; notes and raw captures in `../catalogue-import/shoes/`). Root category Footwear with Heels, Flats, Mules & Slides, Sandals (`womens-sandals`) and Ankle Boots; brand Sharik's Vogue with its logo; a Sharik's Vogue slide on the home slider. Each shoe has Color x Size (36-41) variants, and each colour variant shows its own photo. All shoe prices are **estimates** (the page says "inbox to order"). The import also builds the header menu from the categories when no menu is configured.
 - **Live:** https://bb.salmandev.io (Dokploy, auto-deploys on push to `main` via the Dokploy GitHub provider). Commits are pushed.
 
 ## Earlier state (2026-12-21, Linux box)
@@ -39,6 +40,10 @@ Session log. **Read at the start, update at the end.** Newest entry first. Keep 
 - Listing price-filter max still shows 3490 (stale value from the demo data).
 - Head & Shoulders 7-in-1 and Sunsilk appear on the Facebook page only in shared or third-party images; not imported.
 
+- Excluded from the shoe import: designs carrying a luxury brand's logo (YSL-style flats and croc slides, GG-style "LuxeMule": photos 74-78, 82-84, 94, 113), a meme with a real person (73), a chat screenshot (10) and non-product posts. Owner decides whether to list them.
+- Shoe post videos (4 posts) were not imported: Facebook videos cannot be saved from the page, and products have no video field.
+- The header menu's last item ("Footwear") has its dropdown arrow clipped at 1366px; the dropdown itself works.
+
 ## Open questions
 See the end of `docs/Functional_Requirements.md` (brand identity, categories, payments, courier, Bangla copy, hosting).
 
@@ -49,5 +54,6 @@ Target: fresh session ready (start, test, see progress, pick next step) in < 10 
 | Date | Who | What | Verified by |
 |------|-----|------|-------------|
 | 2026-12-21 | agent | Local run, exploration, harness pack, first commit | see Done; `bash scripts/verify.sh` result recorded in `evidence` of F00 |
+| 2026-12-23 | agent | Footwear catalogue from the Sharik's Vogue page (24 products, Color x Size variants, menu) | `bash scripts/verify.sh full` green, Pest 67 |
 | 2026-12-23 | agent | Deploy to bb.salmandev.io; real catalogue from the shop's Facebook page replaces demo data | `bash scripts/verify.sh full` green (checks repointed to real products), Pest 66 |
 | 2026-12-21 | agent | Autonomous run through the whole backlog F01-F25 | `bash scripts/verify.sh full` green, Pest 66 tests, per-feature Chromium scripts in `scripts/e2e/` |

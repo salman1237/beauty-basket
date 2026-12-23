@@ -16,6 +16,7 @@ return [
     'preview_options' => 'Preview Shades/Sizes',
     'shades_count' => ':count Shades',
     'sizes_count' => ':count Sizes',
+    'colours_count' => ':count Colours',
     'select_shade' => 'Shade',
     'select_size' => 'Option',
     'view_details' => 'View full details',

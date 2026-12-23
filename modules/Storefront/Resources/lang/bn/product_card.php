@@ -6,6 +6,7 @@ return [
     'preview_options' => 'শেড/সাইজ দেখুন',
     'shades_count' => ':count টি শেড',
     'sizes_count' => ':count টি সাইজ',
+    'colours_count' => ':count টি রং',
     'select_shade' => 'শেড',
     'select_size' => 'অপশন',
     'view_details' => 'পুরো বিবরণ দেখুন',
