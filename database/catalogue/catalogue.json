@@ -1,0 +1,2049 @@
+{
+    "source": "Facebook page \"Beauty Basket Bd\" (Sharik's Beauty Basket), photos tab, captured 2026-12-23",
+    "currency": "BDT",
+    "categories": [
+        {
+            "slug": "skincare",
+            "name": "Skin Care",
+            "name_bn": "স্কিন কেয়ার",
+            "children": [
+                {
+                    "slug": "face-wash-cleansers",
+                    "name": "Face Wash & Cleansers",
+                    "name_bn": "ফেস ওয়াশ ও ক্লিনজার"
+                },
+                {
+                    "slug": "sunscreen",
+                    "name": "Sunscreen",
+                    "name_bn": "সানস্ক্রিন"
+                },
+                {
+                    "slug": "face-creams",
+                    "name": "Face Creams & Moisturisers",
+                    "name_bn": "ফেস ক্রিম ও ময়েশ্চারাইজার"
+                }
+            ]
+        },
+        {
+            "slug": "hair-care",
+            "name": "Hair Care",
+            "name_bn": "হেয়ার কেয়ার",
+            "children": [
+                {
+                    "slug": "shampoo",
+                    "name": "Shampoo",
+                    "name_bn": "শ্যাম্পু"
+                },
+                {
+                    "slug": "conditioner-hair-mask",
+                    "name": "Conditioner & Hair Mask",
+                    "name_bn": "কন্ডিশনার ও হেয়ার মাস্ক"
+                },
+                {
+                    "slug": "hair-serum",
+                    "name": "Hair Serum",
+                    "name_bn": "হেয়ার সিরাম"
+                }
+            ]
+        },
+        {
+            "slug": "bath-body",
+            "name": "Bath & Body",
+            "name_bn": "বাথ ও বডি",
+            "children": [
+                {
+                    "slug": "soap-beauty-bar",
+                    "name": "Soap & Beauty Bar",
+                    "name_bn": "সাবান ও বিউটি বার"
+                },
+                {
+                    "slug": "shower-gel",
+                    "name": "Shower Gel",
+                    "name_bn": "শাওয়ার জেল"
+                },
+                {
+                    "slug": "intimate-hygiene",
+                    "name": "Intimate Hygiene",
+                    "name_bn": "ইন্টিমেট হাইজিন"
+                }
+            ]
+        },
+        {
+            "slug": "fragrance",
+            "name": "Fragrance",
+            "name_bn": "সুগন্ধি",
+            "children": [
+                {
+                    "slug": "mens-perfume",
+                    "name": "Men's Perfume",
+                    "name_bn": "পুরুষদের পারফিউম"
+                },
+                {
+                    "slug": "womens-perfume",
+                    "name": "Women's Perfume",
+                    "name_bn": "নারীদের পারফিউম"
+                },
+                {
+                    "slug": "deodorant-body-spray",
+                    "name": "Deodorant & Body Spray",
+                    "name_bn": "ডিওডোরেন্ট ও বডি স্প্রে"
+                },
+                {
+                    "slug": "perfume-gift-sets",
+                    "name": "Perfume Gift Sets",
+                    "name_bn": "পারফিউম গিফট সেট"
+                }
+            ]
+        },
+        {
+            "slug": "makeup",
+            "name": "Makeup",
+            "name_bn": "মেকআপ",
+            "children": [
+                {
+                    "slug": "nail-polish",
+                    "name": "Nail Polish",
+                    "name_bn": "নেইল পলিশ"
+                }
+            ]
+        },
+        {
+            "slug": "health-care",
+            "name": "Health Care",
+            "name_bn": "হেলথ কেয়ার",
+            "children": [
+                {
+                    "slug": "pain-cold-relief",
+                    "name": "Pain & Cold Relief",
+                    "name_bn": "ব্যথা ও সর্দি উপশম"
+                }
+            ]
+        }
+    ],
+    "brands": [
+        {
+            "slug": "garnier",
+            "name": "Garnier",
+            "name_bn": "গার্নিয়ার"
+        },
+        {
+            "slug": "livon",
+            "name": "Livon",
+            "name_bn": "লিভন"
+        },
+        {
+            "slug": "everyuth",
+            "name": "Everyuth",
+            "name_bn": "এভরিউথ"
+        },
+        {
+            "slug": "neutrogena",
+            "name": "Neutrogena",
+            "name_bn": "নিউট্রোজিনা"
+        },
+        {
+            "slug": "cetaphil",
+            "name": "Cetaphil",
+            "name_bn": "সেটাফিল"
+        },
+        {
+            "slug": "dove",
+            "name": "Dove",
+            "name_bn": "ডাভ"
+        },
+        {
+            "slug": "fiama",
+            "name": "Fiama",
+            "name_bn": "ফিয়ামা"
+        },
+        {
+            "slug": "matrix",
+            "name": "Matrix",
+            "name_bn": "ম্যাট্রিক্স"
+        },
+        {
+            "slug": "streax",
+            "name": "Streax",
+            "name_bn": "স্ট্রিক্স"
+        },
+        {
+            "slug": "tresemme",
+            "name": "TRESemmé",
+            "name_bn": "ট্রেসেমে"
+        },
+        {
+            "slug": "head-shoulders",
+            "name": "Head & Shoulders",
+            "name_bn": "হেড অ্যান্ড শোল্ডারস"
+        },
+        {
+            "slug": "vwash",
+            "name": "VWash",
+            "name_bn": "ভিওয়াশ"
+        },
+        {
+            "slug": "fogg",
+            "name": "Fogg",
+            "name_bn": "ফগ"
+        },
+        {
+            "slug": "engage",
+            "name": "Engage",
+            "name_bn": "এনগেজ"
+        },
+        {
+            "slug": "axe",
+            "name": "Axe",
+            "name_bn": "অ্যাক্স"
+        },
+        {
+            "slug": "secret-temptation",
+            "name": "Secret Temptation",
+            "name_bn": "সিক্রেট টেম্পটেশন"
+        },
+        {
+            "slug": "wild-stone",
+            "name": "Wild Stone",
+            "name_bn": "ওয়াইল্ড স্টোন"
+        },
+        {
+            "slug": "ajmal",
+            "name": "Ajmal",
+            "name_bn": "আজমল"
+        },
+        {
+            "slug": "yardley",
+            "name": "Yardley London",
+            "name_bn": "ইয়ার্ডলি লন্ডন"
+        },
+        {
+            "slug": "bellavita",
+            "name": "Bellavita",
+            "name_bn": "বেলাভিটা"
+        },
+        {
+            "slug": "ponds",
+            "name": "Pond's",
+            "name_bn": "পন্ডস"
+        },
+        {
+            "slug": "elle-18",
+            "name": "Elle 18",
+            "name_bn": "এল ১৮"
+        }
+    ],
+    "seo": [
+        {
+            "table": "categories",
+            "slug": "hair-care",
+            "text": "Shop original hair care in Bangladesh: shampoos, conditioners, hair masks and serums from Matrix, TRESemmé, Dove, Head & Shoulders, Streax and Livon. Every product is sourced directly from India, and cash on delivery is available across Bangladesh.",
+            "faq": "Q: Are these hair care products original?\nA: Yes. We source every product directly from India and only sell authentic items.\n\nQ: Which product helps with frizzy hair?\nA: Try the Matrix Mega Smooth range or a hair serum such as Livon Anti-Frizz or Streax.",
+            "text_bn": "বাংলাদেশে আসল হেয়ার কেয়ার পণ্য কিনুন: ম্যাট্রিক্স, ট্রেসেমে, ডাভ, হেড অ্যান্ড শোল্ডারস, স্ট্রিক্স ও লিভনের শ্যাম্পু, কন্ডিশনার, হেয়ার মাস্ক ও সিরাম। প্রতিটি পণ্য সরাসরি ভারত থেকে সংগৃহীত এবং সারা দেশে ক্যাশ অন ডেলিভারি সুবিধা আছে।",
+            "faq_bn": "Q: এই পণ্যগুলো কি আসল?\nA: হ্যাঁ। আমরা প্রতিটি পণ্য সরাসরি ভারত থেকে সংগ্রহ করি।\n\nQ: ফ্রিজি চুলের জন্য কোনটি ভালো?\nA: ম্যাট্রিক্স মেগা স্মুথ রেঞ্জ অথবা লিভন বা স্ট্রিক্স হেয়ার সিরাম ব্যবহার করে দেখুন।"
+        },
+        {
+            "table": "brands",
+            "slug": "matrix",
+            "text": "Matrix Mega Smooth is a professional range for unmanageable, frizzy hair: shampoo, conditioner, serum and hair mask with shea butter, paraben free and sulfate free, with up to 96 hours of frizz control.",
+            "faq": "Q: Which Matrix Mega Smooth products do you sell?\nA: Shampoo (350 ml), conditioner (200 ml), serum (100 ml) and hair mask (500 ml).\n\nQ: Is the range sulfate free?\nA: Yes, the range is paraben free and sulfate free.",
+            "text_bn": "ম্যাট্রিক্স মেগা স্মুথ ফ্রিজি ও অবাধ্য চুলের জন্য একটি প্রফেশনাল রেঞ্জ: শিয়া বাটারসহ শ্যাম্পু, কন্ডিশনার, সিরাম ও হেয়ার মাস্ক, প্যারাবেন ও সালফেট মুক্ত।",
+            "faq_bn": "Q: ম্যাট্রিক্স মেগা স্মুথের কোন পণ্যগুলো পাওয়া যায়?\nA: শ্যাম্পু (৩৫০ মি.লি.), কন্ডিশনার (২০০ মি.লি.), সিরাম (১০০ মি.লি.) ও হেয়ার মাস্ক (৫০০ মি.লি.)।"
+        }
+    ],
+    "slider": [
+        {
+            "photo": 104,
+            "image": "slide-signature-products.jpg"
+        },
+        {
+            "photo": 106,
+            "image": "slide-care-you-deserve.jpg"
+        }
+    ],
+    "products": [
+        {
+            "slug": "garnier-micellar-cleansing-water-125ml",
+            "name": "Garnier Skin Naturals Micellar Cleansing Water All-in-1 (125 ml)",
+            "name_bn": "গার্নিয়ার স্কিন ন্যাচারালস মাইসেলার ক্লিনজিং ওয়াটার অল-ইন-ওয়ান (১২৫ মি.লি.)",
+            "brand": "garnier",
+            "category": "face-wash-cleansers",
+            "price": 650,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "125 ml",
+            "images": [
+                {
+                    "photo": 1,
+                    "file": "garnier-micellar-cleansing-water-125ml-1.jpg"
+                }
+            ],
+            "features": [
+                "All-in-1 micellar water: cleanses, soothes and removes make-up",
+                "Even for sensitive skin",
+                "For face, eyes and lips, no rinse off",
+                "No perfume, hypoallergenic, no residue",
+                "125 ml, about 60 uses"
+            ],
+            "short_description": "All-in-1 micellar water: cleanses, soothes and removes make-up",
+            "how_to_use": "Apply a small amount to a wet face, massage gently, then rinse with water.",
+            "how_to_use_bn": "প্রতিদিন মুখ পরিষ্কার রাখতে উপযোগী। ভেজা মুখে অল্প পরিমাণ নিয়ে আলতো ম্যাসাজ করে পানি দিয়ে ধুয়ে ফেলুন।",
+            "attributes": {
+                "gender": "Women",
+                "origin": "India",
+                "skin-type": "Sensitive"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "everyuth-brightening-lemon-cherry-face-wash",
+            "name": "Everyuth Naturals Brightening Lemon & Cherry Face Wash",
+            "name_bn": "এভরিউথ ন্যাচারালস ব্রাইটেনিং লেমন অ্যান্ড চেরি ফেস ওয়াশ",
+            "brand": "everyuth",
+            "category": "face-wash-cleansers",
+            "price": 380,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": null,
+            "images": [
+                {
+                    "photo": 3,
+                    "file": "everyuth-brightening-lemon-cherry-face-wash-1.jpg"
+                }
+            ],
+            "features": [
+                "Brightening face wash with lemon and cherry",
+                "Paraben free",
+                "Refreshing everyday cleanse"
+            ],
+            "short_description": "Brightening face wash with lemon and cherry",
+            "how_to_use": "Apply a small amount to a wet face, massage gently, then rinse with water.",
+            "how_to_use_bn": "প্রতিদিন মুখ পরিষ্কার রাখতে উপযোগী। ভেজা মুখে অল্প পরিমাণ নিয়ে আলতো ম্যাসাজ করে পানি দিয়ে ধুয়ে ফেলুন।",
+            "attributes": {
+                "gender": "Unisex",
+                "origin": "India",
+                "skin-concern": "Dullness"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "cetaphil-oily-skin-cleanser-125ml",
+            "name": "Cetaphil Oily Skin Cleanser (125 ml)",
+            "name_bn": "সেটাফিল অয়েলি স্কিন ক্লিনজার (১২৫ মি.লি.)",
+            "brand": "cetaphil",
+            "category": "face-wash-cleansers",
+            "price": 1350,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "125 ml",
+            "images": [
+                {
+                    "photo": 5,
+                    "file": "cetaphil-oily-skin-cleanser-125ml-1.jpg"
+                }
+            ],
+            "features": [
+                "For combination to oily, sensitive skin",
+                "Deeply cleanses and helps minimise pores without stripping natural moisture",
+                "With essential Vitamin B3 and Pro-Vitamin B5",
+                "Dermatologist recommended for sensitive skin"
+            ],
+            "short_description": "For combination to oily, sensitive skin",
+            "how_to_use": "Apply a small amount to a wet face, massage gently, then rinse with water.",
+            "how_to_use_bn": "প্রতিদিন মুখ পরিষ্কার রাখতে উপযোগী। ভেজা মুখে অল্প পরিমাণ নিয়ে আলতো ম্যাসাজ করে পানি দিয়ে ধুয়ে ফেলুন।",
+            "attributes": {
+                "gender": "Unisex",
+                "origin": "India",
+                "skin-type": "Oily",
+                "skin-concern": "Pores"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "cetaphil-gentle-skin-cleanser-125ml",
+            "name": "Cetaphil Gentle Skin Cleanser (125 ml)",
+            "name_bn": "সেটাফিল জেন্টল স্কিন ক্লিনজার (১২৫ মি.লি.)",
+            "brand": "cetaphil",
+            "category": "face-wash-cleansers",
+            "price": 1250,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "125 ml",
+            "images": [
+                {
+                    "photo": 6,
+                    "file": "cetaphil-gentle-skin-cleanser-125ml-1.jpg"
+                }
+            ],
+            "features": [
+                "For dry to normal, sensitive skin",
+                "Hydrates as it cleanses, to soothe and help replenish skin's moisture",
+                "With hydrating glycerin, Vitamin B3 and Pro-Vitamin B5",
+                "Dermatologist recommended for sensitive skin"
+            ],
+            "short_description": "For dry to normal, sensitive skin",
+            "how_to_use": "Apply a small amount to a wet face, massage gently, then rinse with water.",
+            "how_to_use_bn": "প্রতিদিন মুখ পরিষ্কার রাখতে উপযোগী। ভেজা মুখে অল্প পরিমাণ নিয়ে আলতো ম্যাসাজ করে পানি দিয়ে ধুয়ে ফেলুন।",
+            "attributes": {
+                "gender": "Unisex",
+                "origin": "India",
+                "skin-type": "Sensitive",
+                "skin-concern": "Dryness"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "ponds-bright-beauty-niacinamide-facewash",
+            "name": "Pond's Bright Beauty Anti-Dullness Facewash with Niacinamide",
+            "name_bn": "পন্ডস ব্রাইট বিউটি অ্যান্টি-ডালনেস ফেসওয়াশ (নিয়াসিনামাইড)",
+            "brand": "ponds",
+            "category": "face-wash-cleansers",
+            "price": 420,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": null,
+            "images": [
+                {
+                    "photo": 62,
+                    "crop": [
+                        400,
+                        335,
+                        190,
+                        355
+                    ],
+                    "file": "ponds-bright-beauty-niacinamide-facewash-1.jpg"
+                },
+                {
+                    "photo": 62,
+                    "file": "ponds-bright-beauty-niacinamide-facewash-2.jpg"
+                }
+            ],
+            "features": [
+                "With Niacinamide (Vitamin B3)",
+                "Anti-dullness facewash",
+                "Clinically proven brightness"
+            ],
+            "short_description": "With Niacinamide (Vitamin B3)",
+            "how_to_use": "Apply a small amount to a wet face, massage gently, then rinse with water.",
+            "how_to_use_bn": "প্রতিদিন মুখ পরিষ্কার রাখতে উপযোগী। ভেজা মুখে অল্প পরিমাণ নিয়ে আলতো ম্যাসাজ করে পানি দিয়ে ধুয়ে ফেলুন।",
+            "attributes": {
+                "gender": "Unisex",
+                "origin": "India",
+                "skin-concern": "Dullness"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "ponds-bright-miracle-charcoal-detox-facewash",
+            "name": "Pond's Bright Miracle Detox Facewash with Activated Charcoal",
+            "name_bn": "পন্ডস ব্রাইট মিরাকল ডিটক্স ফেসওয়াশ (অ্যাক্টিভেটেড চারকোল)",
+            "brand": "ponds",
+            "category": "face-wash-cleansers",
+            "price": 420,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": null,
+            "images": [
+                {
+                    "photo": 62,
+                    "crop": [
+                        520,
+                        230,
+                        170,
+                        305
+                    ],
+                    "file": "ponds-bright-miracle-charcoal-detox-facewash-1.jpg"
+                },
+                {
+                    "photo": 62,
+                    "file": "ponds-bright-miracle-charcoal-detox-facewash-2.jpg"
+                }
+            ],
+            "features": [
+                "With activated charcoal",
+                "Detox facewash",
+                "Clinically proven brightness"
+            ],
+            "short_description": "With activated charcoal",
+            "how_to_use": "Apply a small amount to a wet face, massage gently, then rinse with water.",
+            "how_to_use_bn": "প্রতিদিন মুখ পরিষ্কার রাখতে উপযোগী। ভেজা মুখে অল্প পরিমাণ নিয়ে আলতো ম্যাসাজ করে পানি দিয়ে ধুয়ে ফেলুন।",
+            "attributes": {
+                "gender": "Unisex",
+                "origin": "India",
+                "skin-type": "Oily"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "neutrogena-ultra-sheer-sunblock-spf50-80g",
+            "name": "Neutrogena Ultra Sheer Dry-Touch Sunblock SPF 50+ PA++++ (80 g)",
+            "name_bn": "নিউট্রোজিনা আল্ট্রা শিয়ার ড্রাই-টাচ সানব্লক SPF ৫০+ (৮০ গ্রাম)",
+            "brand": "neutrogena",
+            "category": "sunscreen",
+            "price": 1150,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "80 g",
+            "images": [
+                {
+                    "photo": 4,
+                    "file": "neutrogena-ultra-sheer-sunblock-spf50-80g-1.jpg"
+                }
+            ],
+            "features": [
+                "SPF 50+ PA++++ broad spectrum UVA/UVB protection with Helioplex XP",
+                "Dry-touch, ultra sheer finish",
+                "Water and sweat resistant",
+                "No white cast"
+            ],
+            "short_description": "SPF 50+ PA++++ broad spectrum UVA/UVB protection with Helioplex XP",
+            "how_to_use": "Apply generously to face and exposed skin 15 minutes before going out; reapply as needed.",
+            "how_to_use_bn": "রোদে বের হওয়ার ১৫ মিনিট আগে মুখ ও শরীরের খোলা অংশে পর্যাপ্ত পরিমাণে লাগান এবং প্রয়োজন হলে আবার লাগান।",
+            "attributes": {
+                "gender": "Unisex",
+                "origin": "India",
+                "skin-type": "All Skin Types",
+                "skin-concern": "Sun Protection"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "ponds-bright-beauty-spot-repair-cream",
+            "name": "Pond's Bright Beauty Spot Repair Cream",
+            "name_bn": "পন্ডস ব্রাইট বিউটি স্পট রিপেয়ার ক্রিম",
+            "brand": "ponds",
+            "category": "face-creams",
+            "price": 750,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": null,
+            "images": [
+                {
+                    "photo": 61,
+                    "file": "ponds-bright-beauty-spot-repair-cream-1.jpg"
+                }
+            ],
+            "features": [
+                "Spot repair formula",
+                "New light texture",
+                "For brighter-looking skin"
+            ],
+            "short_description": "Spot repair formula",
+            "how_to_use": "Take a small amount and apply evenly on clean skin with gentle strokes.",
+            "how_to_use_bn": "পরিষ্কার মুখে অল্প পরিমাণ নিয়ে সমানভাবে লাগিয়ে আলতো ম্যাসাজ করুন।",
+            "attributes": {
+                "gender": "Women",
+                "origin": "India",
+                "skin-concern": "Dark Spots"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "matrix-mega-smooth-shampoo-350ml",
+            "name": "Matrix Mega Smooth Professional Shampoo (350 ml)",
+            "name_bn": "ম্যাট্রিক্স মেগা স্মুথ প্রফেশনাল শ্যাম্পু (৩৫০ মি.লি.)",
+            "brand": "matrix",
+            "category": "shampoo",
+            "price": 1300,
+            "special_price": 1200,
+            "price_confirmed": true,
+            "unit": "350 ml",
+            "images": [
+                {
+                    "photo": 19,
+                    "crop": [
+                        330,
+                        235,
+                        150,
+                        510
+                    ],
+                    "file": "matrix-mega-smooth-shampoo-350ml-1.jpg"
+                },
+                {
+                    "photo": 11,
+                    "file": "matrix-mega-smooth-shampoo-350ml-2.jpg"
+                },
+                {
+                    "photo": 102,
+                    "file": "matrix-mega-smooth-shampoo-350ml-3.jpg"
+                }
+            ],
+            "features": [
+                "Professional shampoo for unmanageable, frizzy hair",
+                "With amino acid and shea butter",
+                "Up to 96 hours frizz control",
+                "Paraben free, sulfate free, cruelty free"
+            ],
+            "short_description": "Professional shampoo for unmanageable, frizzy hair",
+            "how_to_use": "Apply to wet hair, lather and massage into the scalp, then rinse well.",
+            "how_to_use_bn": "ভেজা চুলে লাগিয়ে ফেনা তৈরি করে ম্যাসাজ করুন, তারপর ভালোভাবে ধুয়ে ফেলুন।",
+            "attributes": {
+                "gender": "Unisex",
+                "origin": "India"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "matrix-mega-smooth-conditioner-200ml",
+            "name": "Matrix Mega Smooth Professional Conditioner (200 ml)",
+            "name_bn": "ম্যাট্রিক্স মেগা স্মুথ প্রফেশনাল কন্ডিশনার (২০০ মি.লি.)",
+            "brand": "matrix",
+            "category": "conditioner-hair-mask",
+            "price": 1200,
+            "special_price": 1100,
+            "price_confirmed": true,
+            "unit": "200 ml",
+            "images": [
+                {
+                    "photo": 19,
+                    "crop": [
+                        110,
+                        300,
+                        195,
+                        375
+                    ],
+                    "file": "matrix-mega-smooth-conditioner-200ml-1.jpg"
+                },
+                {
+                    "photo": 102,
+                    "file": "matrix-mega-smooth-conditioner-200ml-2.jpg"
+                }
+            ],
+            "features": [
+                "Professional conditioner for unmanageable, frizzy hair",
+                "With ceramide and shea butter",
+                "Reduces frizz and flyaways for smooth, manageable hair"
+            ],
+            "short_description": "Professional conditioner for unmanageable, frizzy hair",
+            "how_to_use": "After shampooing, apply through the lengths and ends, leave for a few minutes, then rinse.",
+            "how_to_use_bn": "শ্যাম্পু করার পর চুলের দৈর্ঘ্য ও আগায় লাগিয়ে কয়েক মিনিট রেখে ধুয়ে ফেলুন।",
+            "attributes": {
+                "gender": "Unisex",
+                "origin": "India"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "matrix-mega-smooth-hair-mask-500ml",
+            "name": "Matrix Mega Smooth Professional Hair Mask (500 ml)",
+            "name_bn": "ম্যাট্রিক্স মেগা স্মুথ প্রফেশনাল হেয়ার মাস্ক (৫০০ মি.লি.)",
+            "brand": "matrix",
+            "category": "conditioner-hair-mask",
+            "price": 1700,
+            "special_price": 1600,
+            "price_confirmed": true,
+            "unit": "500 ml",
+            "images": [
+                {
+                    "photo": 19,
+                    "crop": [
+                        450,
+                        335,
+                        255,
+                        255
+                    ],
+                    "file": "matrix-mega-smooth-hair-mask-500ml-1.jpg"
+                },
+                {
+                    "photo": 102,
+                    "file": "matrix-mega-smooth-hair-mask-500ml-2.jpg"
+                }
+            ],
+            "features": [
+                "Deep nourishment infused with shea butter",
+                "For unmanageable, frizzy hair",
+                "Long-lasting smoothness"
+            ],
+            "short_description": "Deep nourishment infused with shea butter",
+            "how_to_use": "After shampooing, apply through the lengths and ends, leave for a few minutes, then rinse.",
+            "how_to_use_bn": "শ্যাম্পু করার পর চুলের দৈর্ঘ্য ও আগায় লাগিয়ে কয়েক মিনিট রেখে ধুয়ে ফেলুন।",
+            "attributes": {
+                "gender": "Unisex",
+                "origin": "India"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "matrix-mega-smooth-serum-100ml",
+            "name": "Matrix Mega Smooth Professional Serum (100 ml)",
+            "name_bn": "ম্যাট্রিক্স মেগা স্মুথ প্রফেশনাল সিরাম (১০০ মি.লি.)",
+            "brand": "matrix",
+            "category": "hair-serum",
+            "price": 1200,
+            "special_price": 1100,
+            "price_confirmed": true,
+            "unit": "100 ml",
+            "images": [
+                {
+                    "photo": 19,
+                    "crop": [
+                        245,
+                        295,
+                        115,
+                        355
+                    ],
+                    "file": "matrix-mega-smooth-serum-100ml-1.jpg"
+                },
+                {
+                    "photo": 102,
+                    "file": "matrix-mega-smooth-serum-100ml-2.jpg"
+                }
+            ],
+            "features": [
+                "Professional serum for unmanageable, frizzy hair",
+                "Helps protect hair from heat styling damage",
+                "Smooth, soft and shiny hair all day"
+            ],
+            "short_description": "Professional serum for unmanageable, frizzy hair",
+            "how_to_use": "Take a few drops and apply to towel-dried or dry hair, focusing on lengths and ends. Do not rinse.",
+            "how_to_use_bn": "তোয়ালে দিয়ে মোছা বা শুকনো চুলে কয়েক ফোঁটা নিয়ে চুলের দৈর্ঘ্য ও আগায় লাগান। ধুয়ে ফেলার প্রয়োজন নেই।",
+            "attributes": {
+                "gender": "Unisex",
+                "origin": "India"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "livon-anti-frizz-serum-45ml",
+            "name": "Livon Anti-Frizz Serum for All Hair Types (45 ml)",
+            "name_bn": "লিভন অ্যান্টি-ফ্রিজ সিরাম, সব ধরনের চুলের জন্য (৪৫ মি.লি.)",
+            "brand": "livon",
+            "category": "hair-serum",
+            "price": 340,
+            "special_price": null,
+            "price_confirmed": true,
+            "unit": "45 ml",
+            "images": [
+                {
+                    "photo": 2,
+                    "file": "livon-anti-frizz-serum-45ml-1.jpg"
+                }
+            ],
+            "features": [
+                "Reduces frizz and roughness",
+                "Makes hair smooth, soft and silky",
+                "Enriched with Vitamin E and argan oil",
+                "Helps protect from heat styling and pollution",
+                "Salon smooth, ultra glossy hair"
+            ],
+            "short_description": "Reduces frizz and roughness",
+            "how_to_use": "Take a few drops and apply to towel-dried or dry hair, focusing on lengths and ends. Do not rinse.",
+            "how_to_use_bn": "তোয়ালে দিয়ে মোছা বা শুকনো চুলে কয়েক ফোঁটা নিয়ে চুলের দৈর্ঘ্য ও আগায় লাগান। ধুয়ে ফেলার প্রয়োজন নেই।",
+            "attributes": {
+                "gender": "Unisex",
+                "origin": "India"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "streax-shine-hair-serum-walnut-115ml",
+            "name": "Streax Shine Hair Serum with Walnut Oil (115 ml)",
+            "name_bn": "স্ট্রিক্স শাইন হেয়ার সিরাম, ওয়ালনাট অয়েল (১১৫ মি.লি.)",
+            "brand": "streax",
+            "category": "hair-serum",
+            "price": 430,
+            "special_price": null,
+            "price_confirmed": true,
+            "unit": "115 ml",
+            "images": [
+                {
+                    "photo": 12,
+                    "crop": [
+                        135,
+                        265,
+                        140,
+                        405
+                    ],
+                    "file": "streax-shine-hair-serum-walnut-115ml-1.jpg"
+                },
+                {
+                    "photo": 100,
+                    "file": "streax-shine-hair-serum-walnut-115ml-2.jpg"
+                }
+            ],
+            "features": [
+                "With walnut oil",
+                "Tangle free, frizz free, shiny hair for 24 hours",
+                "25% more"
+            ],
+            "short_description": "With walnut oil",
+            "how_to_use": "Take a few drops and apply to towel-dried or dry hair, focusing on lengths and ends. Do not rinse.",
+            "how_to_use_bn": "তোয়ালে দিয়ে মোছা বা শুকনো চুলে কয়েক ফোঁটা নিয়ে চুলের দৈর্ঘ্য ও আগায় লাগান। ধুয়ে ফেলার প্রয়োজন নেই।",
+            "attributes": {
+                "gender": "Unisex",
+                "origin": "India"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "streax-professional-vitariche-gloss-hair-serum-115ml",
+            "name": "Streax Professional Vitariche Gloss Hair Serum (115 ml)",
+            "name_bn": "স্ট্রিক্স প্রফেশনাল ভিটারিচ গ্লস হেয়ার সিরাম (১১৫ মি.লি.)",
+            "brand": "streax",
+            "category": "hair-serum",
+            "price": 490,
+            "special_price": null,
+            "price_confirmed": true,
+            "unit": "115 ml",
+            "images": [
+                {
+                    "photo": 12,
+                    "crop": [
+                        278,
+                        275,
+                        122,
+                        395
+                    ],
+                    "file": "streax-professional-vitariche-gloss-hair-serum-115ml-1.jpg"
+                },
+                {
+                    "photo": 100,
+                    "file": "streax-professional-vitariche-gloss-hair-serum-115ml-2.jpg"
+                }
+            ],
+            "features": [
+                "Gives hair exceptional gloss and shine",
+                "Reduces frizz and roughness for silky, smooth hair",
+                "Helps protect hair from heat and pollution"
+            ],
+            "short_description": "Gives hair exceptional gloss and shine",
+            "how_to_use": "Take a few drops and apply to towel-dried or dry hair, focusing on lengths and ends. Do not rinse.",
+            "how_to_use_bn": "তোয়ালে দিয়ে মোছা বা শুকনো চুলে কয়েক ফোঁটা নিয়ে চুলের দৈর্ঘ্য ও আগায় লাগান। ধুয়ে ফেলার প্রয়োজন নেই।",
+            "attributes": {
+                "gender": "Unisex",
+                "origin": "India"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "streax-serum-shine-shampoo",
+            "name": "Streax Serum Shine Shampoo",
+            "name_bn": "স্ট্রিক্স সিরাম শাইন শ্যাম্পু",
+            "brand": "streax",
+            "category": "shampoo",
+            "price": 650,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": null,
+            "images": [
+                {
+                    "photo": 13,
+                    "file": "streax-serum-shine-shampoo-1.jpg"
+                }
+            ],
+            "features": [
+                "Gives glossy shine",
+                "With silicone boosters and Vitamin B5",
+                "Paraben free"
+            ],
+            "short_description": "Gives glossy shine",
+            "how_to_use": "Apply to wet hair, lather and massage into the scalp, then rinse well.",
+            "how_to_use_bn": "ভেজা চুলে লাগিয়ে ফেনা তৈরি করে ম্যাসাজ করুন, তারপর ভালোভাবে ধুয়ে ফেলুন।",
+            "attributes": {
+                "gender": "Unisex",
+                "origin": "India"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "tresemme-keratin-smooth-shampoo-580ml",
+            "name": "TRESemmé Keratin Smooth+ Professional Shampoo (580 ml)",
+            "name_bn": "ট্রেসেমে কেরাটিন স্মুথ+ প্রফেশনাল শ্যাম্পু (৫৮০ মি.লি.)",
+            "brand": "tresemme",
+            "category": "shampoo",
+            "price": 1350,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "580 ml",
+            "images": [
+                {
+                    "photo": 14,
+                    "file": "tresemme-keratin-smooth-shampoo-580ml-1.jpg"
+                }
+            ],
+            "features": [
+                "With keratin and argan oil",
+                "Up to 72 hours frizz control",
+                "Used by professionals"
+            ],
+            "short_description": "With keratin and argan oil",
+            "how_to_use": "Apply to wet hair, lather and massage into the scalp, then rinse well.",
+            "how_to_use_bn": "ভেজা চুলে লাগিয়ে ফেনা তৈরি করে ম্যাসাজ করুন, তারপর ভালোভাবে ধুয়ে ফেলুন।",
+            "attributes": {
+                "gender": "Unisex",
+                "origin": "India"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "tresemme-smooth-shine-shampoo-580ml",
+            "name": "TRESemmé Smooth & Shine+ Professional Shampoo (580 ml)",
+            "name_bn": "ট্রেসেমে স্মুথ অ্যান্ড শাইন+ প্রফেশনাল শ্যাম্পু (৫৮০ মি.লি.)",
+            "brand": "tresemme",
+            "category": "shampoo",
+            "price": 1350,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "580 ml",
+            "images": [
+                {
+                    "photo": 15,
+                    "file": "tresemme-smooth-shine-shampoo-580ml-1.jpg"
+                }
+            ],
+            "features": [
+                "With silk protein",
+                "100% smoother hair with shine in 1 wash",
+                "Used by professionals"
+            ],
+            "short_description": "With silk protein",
+            "how_to_use": "Apply to wet hair, lather and massage into the scalp, then rinse well.",
+            "how_to_use_bn": "ভেজা চুলে লাগিয়ে ফেনা তৈরি করে ম্যাসাজ করুন, তারপর ভালোভাবে ধুয়ে ফেলুন।",
+            "attributes": {
+                "gender": "Unisex",
+                "origin": "India"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "head-shoulders-cool-menthol-shampoo",
+            "name": "Head & Shoulders Anti-Dandruff Shampoo Cool Menthol",
+            "name_bn": "হেড অ্যান্ড শোল্ডারস অ্যান্টি-ড্যানড্রাফ শ্যাম্পু কুল মেন্থল",
+            "brand": "head-shoulders",
+            "category": "shampoo",
+            "price": 1150,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": null,
+            "images": [
+                {
+                    "photo": 16,
+                    "file": "head-shoulders-cool-menthol-shampoo-1.jpg"
+                }
+            ],
+            "features": [
+                "Refreshes and cleanses the scalp",
+                "Up to 100% dandruff protection, clinically proven",
+                "Dermatologically tested, for every wash"
+            ],
+            "short_description": "Refreshes and cleanses the scalp",
+            "how_to_use": "Apply to wet hair, lather and massage into the scalp, then rinse well.",
+            "how_to_use_bn": "ভেজা চুলে লাগিয়ে ফেনা তৈরি করে ম্যাসাজ করুন, তারপর ভালোভাবে ধুয়ে ফেলুন।",
+            "attributes": {
+                "gender": "Unisex",
+                "origin": "India"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "head-shoulders-smooth-silky-shampoo",
+            "name": "Head & Shoulders Anti-Dandruff Shampoo Smooth & Silky",
+            "name_bn": "হেড অ্যান্ড শোল্ডারস অ্যান্টি-ড্যানড্রাফ শ্যাম্পু স্মুথ অ্যান্ড সিল্কি",
+            "brand": "head-shoulders",
+            "category": "shampoo",
+            "price": 750,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": null,
+            "images": [
+                {
+                    "photo": 60,
+                    "file": "head-shoulders-smooth-silky-shampoo-1.jpg"
+                }
+            ],
+            "features": [
+                "Nourishes dry hair and scalp",
+                "Up to 100% dandruff protection, clinically proven"
+            ],
+            "short_description": "Nourishes dry hair and scalp",
+            "how_to_use": "Apply to wet hair, lather and massage into the scalp, then rinse well.",
+            "how_to_use_bn": "ভেজা চুলে লাগিয়ে ফেনা তৈরি করে ম্যাসাজ করুন, তারপর ভালোভাবে ধুয়ে ফেলুন।",
+            "attributes": {
+                "gender": "Unisex",
+                "origin": "India"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "dove-intense-repair-shampoo-650ml",
+            "name": "Dove Damage Therapy Intense Repair Shampoo (650 ml)",
+            "name_bn": "ডাভ ড্যামেজ থেরাপি ইনটেন্স রিপেয়ার শ্যাম্পু (৬৫০ মি.লি.)",
+            "brand": "dove",
+            "category": "shampoo",
+            "price": 1200,
+            "special_price": null,
+            "price_confirmed": true,
+            "unit": "650 ml",
+            "images": [
+                {
+                    "photo": 17,
+                    "file": "dove-intense-repair-shampoo-650ml-1.jpg"
+                },
+                {
+                    "photo": 53,
+                    "file": "dove-intense-repair-shampoo-650ml-2.jpg"
+                }
+            ],
+            "features": [
+                "Bio-Protein Care with ceramide",
+                "Deeply nourishes and repairs damaged hair",
+                "Makes hair soft, smooth and healthy",
+                "Suitable for daily use on all hair types"
+            ],
+            "short_description": "Bio-Protein Care with ceramide",
+            "how_to_use": "Apply to wet hair, lather and massage into the scalp, then rinse well.",
+            "how_to_use_bn": "ভেজা চুলে লাগিয়ে ফেনা তৈরি করে ম্যাসাজ করুন, তারপর ভালোভাবে ধুয়ে ফেলুন।",
+            "attributes": {
+                "gender": "Unisex",
+                "origin": "India"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "dove-serum-bar-deep-nourish",
+            "name": "Dove Serum Bar Deep Nourish",
+            "name_bn": "ডাভ সিরাম বার ডিপ নারিশ",
+            "brand": "dove",
+            "category": "soap-beauty-bar",
+            "price": 250,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": null,
+            "images": [
+                {
+                    "photo": 7,
+                    "file": "dove-serum-bar-deep-nourish-1.jpg"
+                }
+            ],
+            "features": [
+                "Beauty bar with nutrient serum",
+                "Deep nourish",
+                "Dermatologically tested"
+            ],
+            "short_description": "Beauty bar with nutrient serum",
+            "how_to_use": "Work into a lather on wet skin and rinse off.",
+            "how_to_use_bn": "ভেজা শরীরে ফেনা তৈরি করে লাগান এবং পানি দিয়ে ধুয়ে ফেলুন।",
+            "attributes": {
+                "gender": "Unisex",
+                "origin": "India"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "fiama-gel-bar",
+            "name": "Fiama Gel Bar",
+            "name_bn": "ফিয়ামা জেল বার",
+            "brand": "fiama",
+            "category": "soap-beauty-bar",
+            "price": 150,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": null,
+            "images": [
+                {
+                    "photo": 8,
+                    "file": "fiama-gel-bar-1.jpg"
+                }
+            ],
+            "features": [
+                "The original gel bar",
+                "Five refreshing fragrances to choose from"
+            ],
+            "short_description": "The original gel bar",
+            "how_to_use": "Work into a lather on wet skin and rinse off.",
+            "how_to_use_bn": "ভেজা শরীরে ফেনা তৈরি করে লাগান এবং পানি দিয়ে ধুয়ে ফেলুন।",
+            "attributes": {
+                "gender": "Unisex",
+                "origin": "India"
+            },
+            "variation": {
+                "name": "Fragrance",
+                "name_bn": "সুগন্ধ",
+                "type": "text",
+                "values": [
+                    [
+                        "Blackcurrant & Bearberry",
+                        "ব্ল্যাককারেন্ট ও বিয়ারবেরি"
+                    ],
+                    [
+                        "Lemongrass & Jojoba",
+                        "লেমনগ্রাস ও জোজোবা"
+                    ],
+                    [
+                        "Frangipani & Almond Cream",
+                        "ফ্র্যাঞ্জিপানি ও আমন্ড ক্রিম"
+                    ],
+                    [
+                        "Patchouli & Macadamia",
+                        "প্যাচৌলি ও ম্যাকাডেমিয়া"
+                    ],
+                    [
+                        "Peach & Avocado",
+                        "পিচ ও অ্যাভোকাডো"
+                    ]
+                ]
+            },
+            "source_note": null
+        },
+        {
+            "slug": "fiama-shower-gel-250ml",
+            "name": "Fiama Shower Gel (250 ml)",
+            "name_bn": "ফিয়ামা শাওয়ার জেল (২৫০ মি.লি.)",
+            "brand": "fiama",
+            "category": "shower-gel",
+            "price": 450,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "250 ml",
+            "images": [
+                {
+                    "photo": 9,
+                    "file": "fiama-shower-gel-250ml-1.jpg"
+                }
+            ],
+            "features": [
+                "With skin conditioners",
+                "Skin friendly pH"
+            ],
+            "short_description": "With skin conditioners",
+            "how_to_use": "Squeeze onto wet skin or a loofah, lather and rinse off.",
+            "how_to_use_bn": "ভেজা শরীরে বা লুফায় অল্প পরিমাণ নিয়ে ফেনা তৈরি করে লাগান, তারপর ধুয়ে ফেলুন।",
+            "attributes": {
+                "gender": "Unisex",
+                "origin": "India"
+            },
+            "variation": {
+                "name": "Fragrance",
+                "name_bn": "সুগন্ধ",
+                "type": "text",
+                "values": [
+                    [
+                        "Blackcurrant & Bearberry",
+                        "ব্ল্যাককারেন্ট ও বিয়ারবেরি"
+                    ],
+                    [
+                        "Peach & Avocado",
+                        "পিচ ও অ্যাভোকাডো"
+                    ]
+                ]
+            },
+            "source_note": null
+        },
+        {
+            "slug": "fiama-shower-gel-pump",
+            "name": "Fiama Shower Gel Pump Bottle",
+            "name_bn": "ফিয়ামা শাওয়ার জেল পাম্প বোতল",
+            "brand": "fiama",
+            "category": "shower-gel",
+            "price": 1100,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": null,
+            "images": [
+                {
+                    "photo": 10,
+                    "file": "fiama-shower-gel-pump-1.jpg"
+                }
+            ],
+            "features": [
+                "Large pump bottle",
+                "With skin conditioners",
+                "Skin friendly pH"
+            ],
+            "short_description": "Large pump bottle",
+            "how_to_use": "Squeeze onto wet skin or a loofah, lather and rinse off.",
+            "how_to_use_bn": "ভেজা শরীরে বা লুফায় অল্প পরিমাণ নিয়ে ফেনা তৈরি করে লাগান, তারপর ধুয়ে ফেলুন।",
+            "attributes": {
+                "gender": "Unisex",
+                "origin": "India"
+            },
+            "variation": {
+                "name": "Fragrance",
+                "name_bn": "সুগন্ধ",
+                "type": "text",
+                "values": [
+                    [
+                        "Lemongrass & Jojoba",
+                        "লেমনগ্রাস ও জোজোবা"
+                    ],
+                    [
+                        "Peach & Avocado",
+                        "পিচ ও অ্যাভোকাডো"
+                    ],
+                    [
+                        "Blackcurrant & Bearberry",
+                        "ব্ল্যাককারেন্ট ও বিয়ারবেরি"
+                    ]
+                ]
+            },
+            "source_note": null
+        },
+        {
+            "slug": "vwash-expert-intimate-hygiene-100ml",
+            "name": "VWash Expert Intimate Hygiene Wash (100 ml)",
+            "name_bn": "ভিওয়াশ এক্সপার্ট ইন্টিমেট হাইজিন ওয়াশ (১০০ মি.লি.)",
+            "brand": "vwash",
+            "category": "intimate-hygiene",
+            "price": 450,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "100 ml",
+            "images": [
+                {
+                    "photo": 18,
+                    "file": "vwash-expert-intimate-hygiene-100ml-1.jpg"
+                }
+            ],
+            "features": [
+                "Unique pH balance formula of lactic acid (pH 3.5)",
+                "Enriched with sea buckthorn oil and tea tree oil",
+                "Free from parabens and SLES, 100% soap free",
+                "Clinically tested"
+            ],
+            "short_description": "Unique pH balance formula of lactic acid (pH 3.5)",
+            "how_to_use": "For external use only. Lather a small amount with water and rinse off.",
+            "how_to_use_bn": "বাহ্যিক ব্যবহারের জন্য। অল্প পরিমাণ পানির সাথে মিশিয়ে ব্যবহার করে ধুয়ে ফেলুন।",
+            "attributes": {
+                "gender": "Women",
+                "origin": "India"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "fogg-scent-eau-de-parfum-100ml",
+            "name": "Fogg Scent Eau de Parfum (100 ml)",
+            "name_bn": "ফগ সেন্ট ইউ ডি পারফিউম (১০০ মি.লি.)",
+            "brand": "fogg",
+            "category": "mens-perfume",
+            "price": 950,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "100 ml",
+            "images": [
+                {
+                    "photo": 21,
+                    "file": "fogg-scent-eau-de-parfum-100ml-1.jpg"
+                },
+                {
+                    "photo": 20,
+                    "file": "fogg-scent-eau-de-parfum-100ml-2.jpg"
+                },
+                {
+                    "photo": 32,
+                    "file": "fogg-scent-eau-de-parfum-100ml-3.jpg"
+                }
+            ],
+            "features": [
+                "Long-lasting eau de parfum",
+                "Choose from seven Fogg Scent fragrances"
+            ],
+            "short_description": "Long-lasting eau de parfum",
+            "how_to_use": "Spray from a few inches away onto pulse points: wrists, neck and chest.",
+            "how_to_use_bn": "ত্বক থেকে কয়েক ইঞ্চি দূরে রেখে কবজি, ঘাড় ও বুকে স্প্রে করুন।",
+            "attributes": {
+                "gender": "Men",
+                "origin": "India"
+            },
+            "variation": {
+                "name": "Fragrance",
+                "name_bn": "সুগন্ধ",
+                "type": "text",
+                "values": [
+                    [
+                        "Xtremo",
+                        "এক্সট্রিমো"
+                    ],
+                    [
+                        "Xpressio",
+                        "এক্সপ্রেসিও"
+                    ],
+                    [
+                        "Emperor",
+                        "এম্পেরর"
+                    ],
+                    [
+                        "Dive",
+                        "ডাইভ"
+                    ],
+                    [
+                        "Elegance",
+                        "এলিগ্যান্স"
+                    ],
+                    [
+                        "Marvel",
+                        "মার্ভেল"
+                    ],
+                    [
+                        "New King",
+                        "নিউ কিং"
+                    ]
+                ]
+            },
+            "source_note": null
+        },
+        {
+            "slug": "wild-stone-forest-spice-edp-100ml",
+            "name": "Wild Stone Forest Spice Eau de Parfum (100 ml)",
+            "name_bn": "ওয়াইল্ড স্টোন ফরেস্ট স্পাইস ইউ ডি পারফিউম (১০০ মি.লি.)",
+            "brand": "wild-stone",
+            "category": "mens-perfume",
+            "price": 1100,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "100 ml",
+            "images": [
+                {
+                    "photo": 28,
+                    "file": "wild-stone-forest-spice-edp-100ml-1.jpg"
+                },
+                {
+                    "photo": 67,
+                    "file": "wild-stone-forest-spice-edp-100ml-2.jpg"
+                },
+                {
+                    "photo": 30,
+                    "file": "wild-stone-forest-spice-edp-100ml-3.jpg"
+                }
+            ],
+            "features": [
+                "Eau de parfum",
+                "Forest Spice fragrance",
+                "100 ml / 3.4 fl. oz."
+            ],
+            "short_description": "Eau de parfum",
+            "how_to_use": "Spray from a few inches away onto pulse points: wrists, neck and chest.",
+            "how_to_use_bn": "ত্বক থেকে কয়েক ইঞ্চি দূরে রেখে কবজি, ঘাড় ও বুকে স্প্রে করুন।",
+            "attributes": {
+                "gender": "Men",
+                "origin": "India"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "wild-stone-edge-edp-100ml",
+            "name": "Wild Stone Edge Eau de Parfum (100 ml)",
+            "name_bn": "ওয়াইল্ড স্টোন এজ ইউ ডি পারফিউম (১০০ মি.লি.)",
+            "brand": "wild-stone",
+            "category": "mens-perfume",
+            "price": 1100,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "100 ml",
+            "images": [
+                {
+                    "photo": 29,
+                    "file": "wild-stone-edge-edp-100ml-1.jpg"
+                },
+                {
+                    "photo": 31,
+                    "file": "wild-stone-edge-edp-100ml-2.jpg"
+                }
+            ],
+            "features": [
+                "Eau de parfum",
+                "Edge fragrance",
+                "100 ml / 3.4 fl. oz."
+            ],
+            "short_description": "Eau de parfum",
+            "how_to_use": "Spray from a few inches away onto pulse points: wrists, neck and chest.",
+            "how_to_use_bn": "ত্বক থেকে কয়েক ইঞ্চি দূরে রেখে কবজি, ঘাড় ও বুকে স্প্রে করুন।",
+            "attributes": {
+                "gender": "Men",
+                "origin": "India"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "secret-temptation-romance-edp-100ml",
+            "name": "Secret Temptation Romance Eau de Parfum (100 ml)",
+            "name_bn": "সিক্রেট টেম্পটেশন রোমান্স ইউ ডি পারফিউম (১০০ মি.লি.)",
+            "brand": "secret-temptation",
+            "category": "womens-perfume",
+            "price": 900,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "100 ml",
+            "images": [
+                {
+                    "photo": 26,
+                    "file": "secret-temptation-romance-edp-100ml-1.jpg"
+                },
+                {
+                    "photo": 74,
+                    "file": "secret-temptation-romance-edp-100ml-2.jpg"
+                },
+                {
+                    "photo": 73,
+                    "file": "secret-temptation-romance-edp-100ml-3.jpg"
+                }
+            ],
+            "features": [
+                "Eau de parfum",
+                "Romance fragrance"
+            ],
+            "short_description": "Eau de parfum",
+            "how_to_use": "Spray from a few inches away onto wrists and neck.",
+            "how_to_use_bn": "ত্বক থেকে কয়েক ইঞ্চি দূরে রেখে কবজি ও ঘাড়ে স্প্রে করুন।",
+            "attributes": {
+                "gender": "Women",
+                "origin": "India"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "secret-temptation-dream-edp-50ml",
+            "name": "Secret Temptation Dream Eau de Parfum (50 ml)",
+            "name_bn": "সিক্রেট টেম্পটেশন ড্রিম ইউ ডি পারফিউম (৫০ মি.লি.)",
+            "brand": "secret-temptation",
+            "category": "womens-perfume",
+            "price": 600,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "50 ml",
+            "images": [
+                {
+                    "photo": 27,
+                    "file": "secret-temptation-dream-edp-50ml-1.jpg"
+                },
+                {
+                    "photo": 72,
+                    "file": "secret-temptation-dream-edp-50ml-2.jpg"
+                }
+            ],
+            "features": [
+                "Eau de parfum",
+                "Dream fragrance",
+                "All new pack"
+            ],
+            "short_description": "Eau de parfum",
+            "how_to_use": "Spray from a few inches away onto wrists and neck.",
+            "how_to_use_bn": "ত্বক থেকে কয়েক ইঞ্চি দূরে রেখে কবজি ও ঘাড়ে স্প্রে করুন।",
+            "attributes": {
+                "gender": "Women",
+                "origin": "India"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "bellavita-date-woman-edp-100ml",
+            "name": "Bellavita Date Woman Eau de Parfum (100 ml)",
+            "name_bn": "বেলাভিটা ডেট উওম্যান ইউ ডি পারফিউম (১০০ মি.লি.)",
+            "brand": "bellavita",
+            "category": "womens-perfume",
+            "price": 1250,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "100 ml",
+            "images": [
+                {
+                    "photo": 48,
+                    "file": "bellavita-date-woman-edp-100ml-1.jpg"
+                },
+                {
+                    "photo": 75,
+                    "file": "bellavita-date-woman-edp-100ml-2.jpg"
+                }
+            ],
+            "features": [
+                "Eau de parfum for women",
+                "100 ml / 3.38 fl. oz."
+            ],
+            "short_description": "Eau de parfum for women",
+            "how_to_use": "Spray from a few inches away onto wrists and neck.",
+            "how_to_use_bn": "ত্বক থেকে কয়েক ইঞ্চি দূরে রেখে কবজি ও ঘাড়ে স্প্রে করুন।",
+            "attributes": {
+                "gender": "Women",
+                "origin": "India"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "engage-on-woman-pocket-perfume",
+            "name": "Engage On Woman Pocket Perfume",
+            "name_bn": "এনগেজ অন উওম্যান পকেট পারফিউম",
+            "brand": "engage",
+            "category": "womens-perfume",
+            "price": 220,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": null,
+            "images": [
+                {
+                    "photo": 22,
+                    "file": "engage-on-woman-pocket-perfume-1.jpg"
+                }
+            ],
+            "features": [
+                "Handy pocket perfume",
+                "Three fresh fragrances"
+            ],
+            "short_description": "Handy pocket perfume",
+            "how_to_use": "Spray from a few inches away onto wrists and neck.",
+            "how_to_use_bn": "ত্বক থেকে কয়েক ইঞ্চি দূরে রেখে কবজি ও ঘাড়ে স্প্রে করুন।",
+            "attributes": {
+                "gender": "Women",
+                "origin": "India"
+            },
+            "variation": {
+                "name": "Fragrance",
+                "name_bn": "সুগন্ধ",
+                "type": "text",
+                "values": [
+                    [
+                        "Sweet Blossom",
+                        "সুইট ব্লসম"
+                    ],
+                    [
+                        "Floral Fresh",
+                        "ফ্লোরাল ফ্রেশ"
+                    ],
+                    [
+                        "Cool Aqua",
+                        "কুল অ্যাকোয়া"
+                    ]
+                ]
+            },
+            "source_note": null
+        },
+        {
+            "slug": "axe-midnight-body-spray",
+            "name": "Axe Midnight Bodyspray Deodorant",
+            "name_bn": "অ্যাক্স মিডনাইট বডিস্প্রে ডিওডোরেন্ট",
+            "brand": "axe",
+            "category": "deodorant-body-spray",
+            "price": 550,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": null,
+            "images": [
+                {
+                    "photo": 23,
+                    "file": "axe-midnight-body-spray-1.jpg"
+                }
+            ],
+            "features": [
+                "Sparkling fruity fragrance",
+                "72H dual action technology"
+            ],
+            "short_description": "Sparkling fruity fragrance",
+            "how_to_use": "Shake well and spray from about 15 cm away from the body.",
+            "how_to_use_bn": "ভালোভাবে ঝাঁকিয়ে শরীর থেকে ১৫ সেমি দূরে রেখে স্প্রে করুন।",
+            "attributes": {
+                "gender": "Men",
+                "origin": "India"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "axe-signature-champion-body-deodorant",
+            "name": "Axe Signature Champion Body Deodorant (Mega Pack)",
+            "name_bn": "অ্যাক্স সিগনেচার চ্যাম্পিয়ন বডি ডিওডোরেন্ট (মেগা প্যাক)",
+            "brand": "axe",
+            "category": "deodorant-body-spray",
+            "price": 650,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": null,
+            "images": [
+                {
+                    "photo": 24,
+                    "file": "axe-signature-champion-body-deodorant-1.jpg"
+                }
+            ],
+            "features": [
+                "Fresh aqua fragrance",
+                "72H dual action technology",
+                "0% gas"
+            ],
+            "short_description": "Fresh aqua fragrance",
+            "how_to_use": "Shake well and spray from about 15 cm away from the body.",
+            "how_to_use_bn": "ভালোভাবে ঝাঁকিয়ে শরীর থেকে ১৫ সেমি দূরে রেখে স্প্রে করুন।",
+            "attributes": {
+                "gender": "Men",
+                "origin": "India"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "axe-signature-dark-temptation-body-deodorant",
+            "name": "Axe Signature Dark Temptation Body Deodorant (Mega Pack)",
+            "name_bn": "অ্যাক্স সিগনেচার ডার্ক টেম্পটেশন বডি ডিওডোরেন্ট (মেগা প্যাক)",
+            "brand": "axe",
+            "category": "deodorant-body-spray",
+            "price": 650,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": null,
+            "images": [
+                {
+                    "photo": 25,
+                    "file": "axe-signature-dark-temptation-body-deodorant-1.jpg"
+                }
+            ],
+            "features": [
+                "Smooth chocolate fragrance",
+                "72H dual action technology",
+                "0% gas"
+            ],
+            "short_description": "Smooth chocolate fragrance",
+            "how_to_use": "Shake well and spray from about 15 cm away from the body.",
+            "how_to_use_bn": "ভালোভাবে ঝাঁকিয়ে শরীর থেকে ১৫ সেমি দূরে রেখে স্প্রে করুন।",
+            "attributes": {
+                "gender": "Men",
+                "origin": "India"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "fogg-scent-gift-set-dive-marvel",
+            "name": "Fogg Scent Gift Set: Dive & Marvel",
+            "name_bn": "ফগ সেন্ট গিফট সেট: ডাইভ ও মার্ভেল",
+            "brand": "fogg",
+            "category": "perfume-gift-sets",
+            "price": 1500,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": null,
+            "images": [
+                {
+                    "photo": 33,
+                    "file": "fogg-scent-gift-set-dive-marvel-1.jpg"
+                }
+            ],
+            "features": [
+                "Two eau de parfum bottles: Dive and Marvel",
+                "Gift box"
+            ],
+            "short_description": "Two eau de parfum bottles: Dive and Marvel",
+            "how_to_use": "A ready-to-gift set. Spray from a few inches away onto pulse points.",
+            "how_to_use_bn": "উপহার দেওয়ার জন্য চমৎকার সেট। ত্বক থেকে কয়েক ইঞ্চি দূরে রেখে স্প্রে করুন।",
+            "attributes": {
+                "gender": "Men",
+                "origin": "India"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "fogg-scent-gift-set-emperor-new-king",
+            "name": "Fogg Scent Gift Set: Emperor & New King",
+            "name_bn": "ফগ সেন্ট গিফট সেট: এম্পেরর ও নিউ কিং",
+            "brand": "fogg",
+            "category": "perfume-gift-sets",
+            "price": 1500,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": null,
+            "images": [
+                {
+                    "photo": 34,
+                    "file": "fogg-scent-gift-set-emperor-new-king-1.jpg"
+                }
+            ],
+            "features": [
+                "Two eau de parfum bottles: Emperor and New King",
+                "Gift box"
+            ],
+            "short_description": "Two eau de parfum bottles: Emperor and New King",
+            "how_to_use": "A ready-to-gift set. Spray from a few inches away onto pulse points.",
+            "how_to_use_bn": "উপহার দেওয়ার জন্য চমৎকার সেট। ত্বক থেকে কয়েক ইঞ্চি দূরে রেখে স্প্রে করুন।",
+            "attributes": {
+                "gender": "Men",
+                "origin": "India"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "fogg-scent-gift-set-elegance-new-king-emperor",
+            "name": "Fogg Scent Gift Set: Elegance, New King & Emperor",
+            "name_bn": "ফগ সেন্ট গিফট সেট: এলিগ্যান্স, নিউ কিং ও এম্পেরর",
+            "brand": "fogg",
+            "category": "perfume-gift-sets",
+            "price": 2200,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": null,
+            "images": [
+                {
+                    "photo": 35,
+                    "file": "fogg-scent-gift-set-elegance-new-king-emperor-1.jpg"
+                }
+            ],
+            "features": [
+                "Three eau de parfum bottles: Elegance, New King and Emperor",
+                "Gift box"
+            ],
+            "short_description": "Three eau de parfum bottles: Elegance, New King and Emperor",
+            "how_to_use": "A ready-to-gift set. Spray from a few inches away onto pulse points.",
+            "how_to_use_bn": "উপহার দেওয়ার জন্য চমৎকার সেট। ত্বক থেকে কয়েক ইঞ্চি দূরে রেখে স্প্রে করুন।",
+            "attributes": {
+                "gender": "Men",
+                "origin": "India"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "engage-vibes-perfume-set",
+            "name": "Engage Vibes Perfume Set (Man & Woman)",
+            "name_bn": "এনগেজ ভাইবস পারফিউম সেট (ম্যান ও উওম্যান)",
+            "brand": "engage",
+            "category": "perfume-gift-sets",
+            "price": 1200,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": null,
+            "images": [
+                {
+                    "photo": 36,
+                    "file": "engage-vibes-perfume-set-1.jpg"
+                },
+                {
+                    "photo": 37,
+                    "file": "engage-vibes-perfume-set-2.jpg"
+                }
+            ],
+            "features": [
+                "Four perfume sprays: Bliss, Dreamy, Classic and Adventure",
+                "For him and her"
+            ],
+            "short_description": "Four perfume sprays: Bliss, Dreamy, Classic and Adventure",
+            "how_to_use": "A ready-to-gift set. Spray from a few inches away onto pulse points.",
+            "how_to_use_bn": "উপহার দেওয়ার জন্য চমৎকার সেট। ত্বক থেকে কয়েক ইঞ্চি দূরে রেখে স্প্রে করুন।",
+            "attributes": {
+                "gender": "Unisex",
+                "origin": "India"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "ajmal-oud-of-dubai-luxury-fragrance-set",
+            "name": "Ajmal Oud of Dubai Luxury Fragrance Set (20 ml x 4)",
+            "name_bn": "আজমল উদ অফ দুবাই লাক্সারি ফ্র্যাগ্রান্স সেট (২০ মি.লি. x ৪)",
+            "brand": "ajmal",
+            "category": "perfume-gift-sets",
+            "price": 1900,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "20 ml x 4",
+            "images": [
+                {
+                    "photo": 39,
+                    "file": "ajmal-oud-of-dubai-luxury-fragrance-set-1.jpg"
+                },
+                {
+                    "photo": 38,
+                    "file": "ajmal-oud-of-dubai-luxury-fragrance-set-2.jpg"
+                },
+                {
+                    "photo": 89,
+                    "file": "ajmal-oud-of-dubai-luxury-fragrance-set-3.jpg"
+                }
+            ],
+            "features": [
+                "Four eau de parfum minis: Scent of the Ocean, Kyros, Nereus and Oud of Dubai",
+                "20 ml x 4"
+            ],
+            "short_description": "Four eau de parfum minis: Scent of the Ocean, Kyros, Nereus and Oud of Dubai",
+            "how_to_use": "A ready-to-gift set. Spray from a few inches away onto pulse points.",
+            "how_to_use_bn": "উপহার দেওয়ার জন্য চমৎকার সেট। ত্বক থেকে কয়েক ইঞ্চি দূরে রেখে স্প্রে করুন।",
+            "attributes": {
+                "gender": "Unisex",
+                "origin": "India"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "secret-temptation-luxury-perfume-gift-set",
+            "name": "Secret Temptation Luxury Perfume Gift Set",
+            "name_bn": "সিক্রেট টেম্পটেশন লাক্সারি পারফিউম গিফট সেট",
+            "brand": "secret-temptation",
+            "category": "perfume-gift-sets",
+            "price": 1100,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": null,
+            "images": [
+                {
+                    "photo": 41,
+                    "file": "secret-temptation-luxury-perfume-gift-set-1.jpg"
+                },
+                {
+                    "photo": 40,
+                    "file": "secret-temptation-luxury-perfume-gift-set-2.jpg"
+                },
+                {
+                    "photo": 84,
+                    "file": "secret-temptation-luxury-perfume-gift-set-3.jpg"
+                }
+            ],
+            "features": [
+                "Four eau de parfum minis: Adore, Romance, Bliss and Dream"
+            ],
+            "short_description": "Four eau de parfum minis: Adore, Romance, Bliss and Dream",
+            "how_to_use": "A ready-to-gift set. Spray from a few inches away onto pulse points.",
+            "how_to_use_bn": "উপহার দেওয়ার জন্য চমৎকার সেট। ত্বক থেকে কয়েক ইঞ্চি দূরে রেখে স্প্রে করুন।",
+            "attributes": {
+                "gender": "Women",
+                "origin": "India"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "yardley-luxury-perfume-gift-set",
+            "name": "Yardley London Luxury Perfume Gift Set for Her & Him",
+            "name_bn": "ইয়ার্ডলি লন্ডন লাক্সারি পারফিউম গিফট সেট (তার ও তাঁর জন্য)",
+            "brand": "yardley",
+            "category": "perfume-gift-sets",
+            "price": 1300,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": null,
+            "images": [
+                {
+                    "photo": 43,
+                    "file": "yardley-luxury-perfume-gift-set-1.jpg"
+                },
+                {
+                    "photo": 42,
+                    "file": "yardley-luxury-perfume-gift-set-2.jpg"
+                },
+                {
+                    "photo": 91,
+                    "file": "yardley-luxury-perfume-gift-set-3.jpg"
+                }
+            ],
+            "features": [
+                "Four perfumes: Morning Dew (18 ml), Gentleman Classic (20 ml), Gentleman Royale (20 ml), Country Breeze (18 ml)",
+                "For her and him"
+            ],
+            "short_description": "Four perfumes: Morning Dew (18 ml), Gentleman Classic (20 ml), Gentleman Royale (20 ml), Country Breeze (18 ml)",
+            "how_to_use": "A ready-to-gift set. Spray from a few inches away onto pulse points.",
+            "how_to_use_bn": "উপহার দেওয়ার জন্য চমৎকার সেট। ত্বক থেকে কয়েক ইঞ্চি দূরে রেখে স্প্রে করুন।",
+            "attributes": {
+                "gender": "Unisex",
+                "origin": "India"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "bellavita-luxury-oud-gift-set",
+            "name": "Bellavita Luxury Oud Experience Gift Set (20 ml x 4)",
+            "name_bn": "বেলাভিটা লাক্সারি উদ এক্সপেরিয়েন্স গিফট সেট (২০ মি.লি. x ৪)",
+            "brand": "bellavita",
+            "category": "perfume-gift-sets",
+            "price": 1800,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "20 ml x 4",
+            "images": [
+                {
+                    "photo": 44,
+                    "file": "bellavita-luxury-oud-gift-set-1.jpg"
+                },
+                {
+                    "photo": 45,
+                    "file": "bellavita-luxury-oud-gift-set-2.jpg"
+                },
+                {
+                    "photo": 80,
+                    "file": "bellavita-luxury-oud-gift-set-3.jpg"
+                },
+                {
+                    "photo": 82,
+                    "file": "bellavita-luxury-oud-gift-set-4.jpg"
+                }
+            ],
+            "features": [
+                "Four perfumes: Oud, Oud Gold, Oud Dark and White Oud",
+                "20 ml x 4"
+            ],
+            "short_description": "Four perfumes: Oud, Oud Gold, Oud Dark and White Oud",
+            "how_to_use": "A ready-to-gift set. Spray from a few inches away onto pulse points.",
+            "how_to_use_bn": "উপহার দেওয়ার জন্য চমৎকার সেট। ত্বক থেকে কয়েক ইঞ্চি দূরে রেখে স্প্রে করুন।",
+            "attributes": {
+                "gender": "Unisex",
+                "origin": "India"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "bellavita-luxury-perfume-gift-set-women",
+            "name": "Bellavita Luxury Perfume Gift Set for Women (20 ml x 4)",
+            "name_bn": "বেলাভিটা লাক্সারি পারফিউম গিফট সেট, নারীদের জন্য (২০ মি.লি. x ৪)",
+            "brand": "bellavita",
+            "category": "perfume-gift-sets",
+            "price": 1600,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": "20 ml x 4",
+            "images": [
+                {
+                    "photo": 46,
+                    "file": "bellavita-luxury-perfume-gift-set-women-1.jpg"
+                },
+                {
+                    "photo": 47,
+                    "file": "bellavita-luxury-perfume-gift-set-women-2.jpg"
+                },
+                {
+                    "photo": 76,
+                    "file": "bellavita-luxury-perfume-gift-set-women-3.jpg"
+                },
+                {
+                    "photo": 77,
+                    "file": "bellavita-luxury-perfume-gift-set-women-4.jpg"
+                }
+            ],
+            "features": [
+                "Four eau de parfum minis: Senorita, Date, Rose and Glam",
+                "80 ml in total (4 x 20 ml)"
+            ],
+            "short_description": "Four eau de parfum minis: Senorita, Date, Rose and Glam",
+            "how_to_use": "A ready-to-gift set. Spray from a few inches away onto pulse points.",
+            "how_to_use_bn": "উপহার দেওয়ার জন্য চমৎকার সেট। ত্বক থেকে কয়েক ইঞ্চি দূরে রেখে স্প্রে করুন।",
+            "attributes": {
+                "gender": "Women",
+                "origin": "India"
+            },
+            "variation": null,
+            "source_note": null
+        },
+        {
+            "slug": "elle-18-nail-pops-nail-polish",
+            "name": "Elle 18 Nail Pops Nail Polish",
+            "name_bn": "এল ১৮ নেইল পপস নেইল পলিশ",
+            "brand": "elle-18",
+            "category": "nail-polish",
+            "price": 120,
+            "special_price": null,
+            "price_confirmed": true,
+            "unit": null,
+            "images": [
+                {
+                    "photo": 59,
+                    "file": "elle-18-nail-pops-nail-polish-1.jpg"
+                }
+            ],
+            "features": [
+                "Quick drying",
+                "Bright, long-lasting colour",
+                "Easy, smooth application",
+                "Six trendy shades"
+            ],
+            "short_description": "Quick drying",
+            "how_to_use": "Apply one or two coats on clean, dry nails and let dry.",
+            "how_to_use_bn": "পরিষ্কার ও শুকনো নখে এক বা দুই কোট লাগিয়ে শুকাতে দিন।",
+            "attributes": {
+                "gender": "Women",
+                "origin": "India"
+            },
+            "variation": {
+                "name": "Shade",
+                "name_bn": "শেড",
+                "type": "color",
+                "values": [
+                    [
+                        "Crimson Pop",
+                        "ক্রিমসন পপ",
+                        "#c8102e"
+                    ],
+                    [
+                        "Coral Crush",
+                        "কোরাল ক্রাশ",
+                        "#ff5a5f"
+                    ],
+                    [
+                        "Fuchsia Fun",
+                        "ফুশিয়া ফান",
+                        "#ff2d95"
+                    ],
+                    [
+                        "Plum Punch",
+                        "প্লাম পাঞ্চ",
+                        "#5b1a3a"
+                    ],
+                    [
+                        "Lime Splash",
+                        "লাইম স্প্ল্যাশ",
+                        "#a8d13a"
+                    ],
+                    [
+                        "Berry Blast",
+                        "বেরি ব্লাস্ট",
+                        "#8b1a2b"
+                    ]
+                ]
+            },
+            "source_note": null
+        },
+        {
+            "slug": "zandu-vicks-moov-triple-power-combo",
+            "name": "Triple Power Combo: Zandu Balm, Vicks VapoRub & Moov Spray",
+            "name_bn": "ট্রিপল পাওয়ার কম্বো: জান্ডু বাম, ভিক্স ভেপোরাব ও মুভ স্প্রে",
+            "brand": null,
+            "category": "pain-cold-relief",
+            "price": 650,
+            "special_price": null,
+            "price_confirmed": false,
+            "unit": null,
+            "images": [
+                {
+                    "photo": 52,
+                    "file": "zandu-vicks-moov-triple-power-combo-1.jpg"
+                }
+            ],
+            "features": [
+                "Zandu Ultra Power Balm 25 ml: for strong headache, bodyache and cold",
+                "Vicks VapoRub 25 g: relieves cough and cold symptoms",
+                "Moov Pain Relief Spray 15 ml: quick relief from muscle and joint pain",
+                "Keep at home, stay prepared"
+            ],
+            "short_description": "Zandu Ultra Power Balm 25 ml: for strong headache, bodyache and cold",
+            "how_to_use": "Use as directed on each pack. For external use only.",
+            "how_to_use_bn": "প্যাকেটে দেওয়া নির্দেশনা অনুযায়ী ব্যবহার করুন। শুধুমাত্র বাহ্যিক ব্যবহারের জন্য।",
+            "attributes": {
+                "gender": "Unisex",
+                "origin": "India"
+            },
+            "variation": null,
+            "source_note": null
+        }
+    ]
+}

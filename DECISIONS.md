@@ -53,3 +53,6 @@ Added `@fontsource/noto-sans-bengali` (OFL licence, self-hosted, no network call
 
 ## D-010 Shopping assistant (F21)
 No new package: the Claude Messages API is called with Laravel's HTTP client, only when `ASSISTANT_ENABLED=true` and a key is set. Without a key the assistant is catalogue search only. Prompt context is limited to store facts, matched products and FAQs; the key lives in the environment, never in the repo.
+
+## D-011 Real catalogue import
+The catalogue lives as data (`database/catalogue/catalogue.json` + images) and is loaded by an idempotent artisan command (`beauty-basket:catalogue`) instead of a migration or the admin UI, so the same content can be loaded locally and in production and re-run safely. Products are matched by slug; admin edits to price, text and images on existing rows are overwritten on re-run except category logos, SEO text and the slider, which are only filled when empty. Demo content is soft-deleted, never hard-deleted. Prices that were not on the shop's own posters are marked `price_confirmed: false` as estimates.

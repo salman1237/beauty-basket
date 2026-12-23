@@ -7,7 +7,7 @@ use Modules\Review\Entities\Review;
 uses(Tests\TestCase::class, DatabaseTransactions::class);
 
 it('builds a 5-to-1 histogram with zeros included', function () {
-    $product = Product::query()->where('slug', 'vitamin-c-serum')->firstOrFail();
+    $product = Product::query()->orderBy('id')->firstOrFail();
     $h = Review::histogram($product);
 
     expect(array_keys($h))->toBe([5, 4, 3, 2, 1]);

@@ -7,9 +7,8 @@ use Modules\Report\Http\Controllers\Admin\InventoryReportController as Reports;
 uses(Tests\TestCase::class, DatabaseTransactions::class);
 
 it('lists low-stock products sold-out first and ignores healthy ones', function () {
-    $low = Product::where('slug', 'argan-shampoo')->firstOrFail();
+    [$low, $ok] = Product::query()->orderBy('id')->take(2)->get()->all();
     $low->forceFill(['manage_stock' => 1, 'qty' => 3])->saveQuietly();
-    $ok = Product::where('slug', 'daily-sunscreen-spf50')->firstOrFail();
     $ok->forceFill(['manage_stock' => 1, 'qty' => 80])->saveQuietly();
 
     $rows = Reports::lowStockRows(10);
@@ -20,11 +19,9 @@ it('lists low-stock products sold-out first and ignores healthy ones', function 
 });
 
 it('lists near-expiry and expired products within the window', function () {
-    $soon = Product::where('slug', 'vitamin-c-serum')->firstOrFail();
+    [$soon, $later, $gone] = Product::query()->orderBy('id')->take(3)->get()->all();
     $soon->forceFill(['expires_at' => now()->addDays(10)->toDateString()])->saveQuietly();
-    $later = Product::where('slug', 'niacinamide-serum')->firstOrFail();
     $later->forceFill(['expires_at' => now()->addDays(300)->toDateString()])->saveQuietly();
-    $gone = Product::where('slug', 'matte-lip-crayon')->firstOrFail();
     $gone->forceFill(['expires_at' => now()->subDays(5)->toDateString()])->saveQuietly();
 
     $rows = Reports::nearExpiryRows(60)->keyBy('id');

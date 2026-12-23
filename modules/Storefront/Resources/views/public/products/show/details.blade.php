@@ -90,7 +90,7 @@
             </div>
         @endif
 
-        @if (\Modules\User\Loyalty::earnPer100() > 0)
+        @if (\Modules\User\Loyalty::earnPer100() > 0 && $item->selling_price)
             <p class="loyalty-earn">{{ trans('storefront::loyalty.earn_up_to', ['points' => \Modules\User\Loyalty::pointsFor($item->selling_price->amount())]) }}</p>
         @endif
 

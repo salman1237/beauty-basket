@@ -2,12 +2,15 @@
 
 Session log. **Read at the start, update at the end.** Newest entry first. Keep it short: state, not story.
 
-## Current state (2026-12-21, Linux box)
+## Current state (2026-12-23)
+- **Real catalogue:** the demo catalogue is replaced by the shop's own products, captured from its Facebook page. `database/catalogue/catalogue.json` holds 47 products, 6 root categories with 16 subcategories, 22 brands, the 2 slider banners and 81 images in `database/catalogue/images/`. The raw captures and notes are outside the repo, in `../catalogue-import/`. Import it with `php artisan beauty-basket:catalogue --purge-demo`, which is idempotent; `--purge-demo` soft-deletes the 15 demo products and removes the demo brands, categories and flash sales. Only 9 prices are confirmed from the shop's posters (`price_confirmed: true`); the other 38 are **estimates the owner must confirm**. Stock is not tracked (`manage_stock` off).
+- **Live:** https://bb.salmandev.io (Dokploy, auto-deploys on push to `main` via the Dokploy GitHub provider). Commits are pushed.
+
+## Earlier state (2026-12-21, Linux box)
 - **Backlog complete:** every item in `feature_list.json` is `passing` (F00, H2, H7, F01-F25). `bash scripts/verify.sh full` is green with 0 warnings; Pest runs 66 tests.
 - **Environment:** PHP 8.3 + MariaDB installed with apt; local DB `beauty_basket` (user in `scripts/env.local.sh`), `.env` copied from `.env.example` with APP_INSTALLED=true. Start the app with `bash scripts/serve.sh`; seed with `php artisan beauty-basket:brand && php artisan beauty-basket:demo` (idempotent). `public/storage` must be a symlink (`php artisan storage:link`). After translation or migration changes run `php artisan optimize:clear`.
 - **Browser checks:** `scripts/e2e/*.mjs` (Playwright, not a project dependency; run from a folder that has `playwright` installed). Each feature has one (needs `ADMIN_PASSWORD` for admin ones).
 - **Local admin:** `admin@beautybasket.test`, created by `App\Install` classes during setup; the password is NOT stored in the repo. New admin permissions are granted to the first (Admin) role by a User-module migration.
-- **Git:** local commits on `main` only. **Nothing has been pushed.**
 
 ## Done
 - 2026-12-21: F14 order tracking, F15 product Q&A, F16 loyalty points, F17 review histogram/verified/photos, F18 appointments, F19 Bangla (translations + self-hosted font), F20 dark mode, F21 optional assistant, F22 shoe sizes, F23 BD phone/free-shipping bar/COD defaults, F24 inventory reports (see `evidence` in `feature_list.json`).
@@ -18,7 +21,7 @@ Session log. **Read at the start, update at the end.** Newest entry first. Keep 
 1. Owner decision on **Risks R-1 (nulled core / licence)** (D-004). This is the one thing code cannot fix.
 2. Review and push the local commits (`git log --oneline`), then deploy using `docs/Local_Setup.md` ("Deploy helpers"). Configure SMTP (appointment confirmation and order mail need it), SMS, real payment gateways (bKash is wired; Nagad/SSLCommerz need merchant details).
 3. Optionally set `ASSISTANT_ENABLED=true` + `ANTHROPIC_API_KEY` for the shopping assistant (off by default).
-4. Replace demo data (fictional brands/products/"Demo Shopper" reviews) with real catalogue, and replace the generated SVG logo/images.
+4. Owner confirms the 38 estimated prices (`price_confirmed: false` in `catalogue.json`) and edits them in the admin; replace the generated SVG logo.
 
 ## Parked (seen, not doing now)
 - Currency shows "BDT 450.00" text, not the ৳ symbol (storefront `formatCurrency`).
@@ -30,6 +33,12 @@ Session log. **Read at the start, update at the end.** Newest entry first. Keep 
 - `.env` copy is local only; the previous client's production values must never be reused (R-2).
 - Vite warns "css-syntax-error: Expected identifier but found *" during build (pre-existing CSS in a vendor/legacy file).
 
+- Shop's brand name on Facebook is "Sharik's Beauty Basket"; the site says "Beauty Basket". Owner to decide.
+- Shoe features (F22 size chart) are dormant: the real catalogue has no shoes yet. Pest still covers them with a temporary product.
+- Hero side banners (`storefront_slider_banner_1/2`) are empty placeholders; the best-offer home section is hidden until a flash campaign exists.
+- Listing price-filter max still shows 3490 (stale value from the demo data).
+- Head & Shoulders 7-in-1 and Sunsilk appear on the Facebook page only in shared or third-party images; not imported.
+
 ## Open questions
 See the end of `docs/Functional_Requirements.md` (brand identity, categories, payments, courier, Bangla copy, hosting).
 
@@ -40,4 +49,5 @@ Target: fresh session ready (start, test, see progress, pick next step) in < 10 
 | Date | Who | What | Verified by |
 |------|-----|------|-------------|
 | 2026-12-21 | agent | Local run, exploration, harness pack, first commit | see Done; `bash scripts/verify.sh` result recorded in `evidence` of F00 |
+| 2026-12-23 | agent | Deploy to bb.salmandev.io; real catalogue from the shop's Facebook page replaces demo data | `bash scripts/verify.sh full` green (checks repointed to real products), Pest 66 |
 | 2026-12-21 | agent | Autonomous run through the whole backlog F01-F25 | `bash scripts/verify.sh full` green, Pest 66 tests, per-feature Chromium scripts in `scripts/e2e/` |
