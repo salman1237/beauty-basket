@@ -83,7 +83,6 @@
         data-theme-color="{{ $themeColor->toHexString() }}"
     >
         <div x-data="App" class="wrapper">
-            @include('storefront::public.layouts.top_nav')
             @include('storefront::public.layouts.header')
             @include('storefront::public.layouts.navigation')
             @include('storefront::public.layouts.breadcrumb')

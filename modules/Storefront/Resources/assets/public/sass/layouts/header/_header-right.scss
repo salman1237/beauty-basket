@@ -30,6 +30,24 @@
         display: none;
     }
 
+    .header-language {
+        font-weight: 500;
+        color: var(--color-black);
+
+        &:hover {
+            color: var(--color-primary);
+        }
+    }
+
+    .header-theme {
+        padding: 0;
+
+        .filled {
+            fill: var(--color-black);
+            stroke: none;
+        }
+    }
+
     .icon-wrap {
         position: relative;
         margin-right: 6px;
@@ -94,6 +112,9 @@
             display: none;
         }
 
+        .header-language,
+        .header-account,
+        .header-theme,
         .header-cart,
         .header-compare {
             display: none;

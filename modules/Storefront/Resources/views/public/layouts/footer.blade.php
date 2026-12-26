@@ -5,7 +5,7 @@
                 <div class="row">
                     <div class="col-lg-5 col-md-8">
                         <div class="contact-us">
-                            <h4 class="title">{{ trans('storefront::layouts.contact_us') }}</h4>
+                            <h4 class="title"><a href="{{ route('contact.create') }}" style="color: inherit">{{ trans('storefront::layouts.contact_us') }}</a></h4>
 
                             <ul class="list-inline contact-info">
                                 @if (setting('store_phone') && ! setting('store_phone_hide'))

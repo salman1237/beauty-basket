@@ -55,12 +55,40 @@ class BrandCommand extends Command
             'default_currency' => 'BDT',
         ]);
 
+        $this->sideBanners();
+
         \Modules\Currency\Entities\CurrencyRate::updateOrCreate(['currency' => 'BDT'], ['rate' => 1]);
 
         Cache::flush();
         $this->info(self::STORE_NAME . ' branding applied.');
 
         return self::SUCCESS;
+    }
+
+    /** Fills the two banners beside the home slider (English and Bangla image). A banner set in the admin is kept. */
+    private function sideBanners(): void
+    {
+        foreach (['footwear', 'fragrance'] as $index => $category) {
+            $name = 'storefront_slider_banner_' . ($index + 1);
+
+            if (File::find(setting("{$name}_file_id"))) {
+                continue;
+            }
+
+            $setting = Setting::firstOrNew(['key' => "{$name}_file_id"]);
+            $setting->is_translatable = true;
+
+            foreach (['en', 'bn'] as $locale) {
+                $setting->translateOrNew($locale)->value = $this->makeFile("banner-{$category}-{$locale}.jpg")->id;
+            }
+
+            $setting->save();
+
+            Setting::setMany([
+                "{$name}_call_to_action_url" => "/categories/{$category}/products",
+                "{$name}_open_in_new_window" => false,
+            ]);
+        }
     }
 
     /** Publishes an image from resources/branding to the public disk. */
@@ -76,8 +104,8 @@ class BrandCommand extends Command
             [
                 'user_id' => 1,
                 'filename' => $name,
-                'extension' => 'png',
-                'mime' => 'image/png',
+                'extension' => pathinfo($name, PATHINFO_EXTENSION),
+                'mime' => str_ends_with($name, '.png') ? 'image/png' : 'image/jpeg',
                 'size' => strlen($contents),
             ]
         );

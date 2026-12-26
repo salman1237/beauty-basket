@@ -30,7 +30,7 @@
 
                 <div class="header-column-right d-flex">
                     <div class="header-column-right-item header-localization">
-                        <div class="icon-wrap" @click="$store.layout.openLocalizationMenu()">
+                        <div class="icon-wrap" title="{{ trans('storefront::layouts.language') }}" @click="$store.layout.openLocalizationMenu()">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                                 <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="#292D32" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
                                 <path d="M7.99998 3H8.99998C7.04998 8.84 7.04998 15.16 8.99998 21H7.99998" stroke="#292D32" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -40,6 +40,43 @@
                             </svg>
                         </div>
                     </div>
+
+                    @foreach (array_keys(supported_locales()) as $locale)
+                        @if ($locale !== locale())
+                            <a href="{{ localized_url($locale) }}" hreflang="{{ $locale }}" class="header-column-right-item header-language" title="{{ trans('storefront::layouts.language') }}">
+                                {{ locale_get_display_language($locale, $locale) }}
+                            </a>
+                        @endif
+                    @endforeach
+
+                    <button
+                        type="button"
+                        class="header-column-right-item header-theme theme-toggle"
+                        aria-label="{{ trans('storefront::beauty.toggle_dark_mode') }}"
+                        title="{{ trans('storefront::beauty.toggle_dark_mode') }}"
+                        onclick="(function(){var d=document.documentElement,n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem('bb-theme',n)}catch(e){}})()"
+                    >
+                        <span class="icon-wrap">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="#292D32" stroke-width="1.5"/>
+                                <path class="filled" d="M12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22V2Z"/>
+                            </svg>
+                        </span>
+                    </button>
+
+                    <a
+                        href="{{ auth()->check() ? route('account.dashboard.index') : route('login') }}"
+                        class="header-column-right-item header-account"
+                        aria-label="{{ trans(auth()->check() ? 'storefront::layouts.account' : 'storefront::layouts.login_register') }}"
+                        title="{{ trans(auth()->check() ? 'storefront::layouts.account' : 'storefront::layouts.login_register') }}"
+                    >
+                        <div class="icon-wrap">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M20.5901 22C20.5901 18.13 16.7402 15 12.0002 15C7.26015 15 3.41016 18.13 3.41016 22" stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </a>
 
                     <a href="{{ route('compare.index') }}" class="header-column-right-item header-compare">
                         <div class="icon-wrap">
