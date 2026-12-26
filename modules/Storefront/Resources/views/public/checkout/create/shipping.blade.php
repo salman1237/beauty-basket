@@ -7,14 +7,6 @@
                 <div
                     class="checkout-option-row shipping-option-row"
                     :class="{ 'is-selected': form.shipping_method === shippingMethod.name }"
-                    x-show="
-                        (form.payment_method === 'bkash' && shippingMethod.name === 'free_shipping') || 
-                        (form.payment_method === 'cod' && (
-                            shippingMethod.name === 'inside_dhaka' || 
-                            shippingMethod.name === 'outside_dhaka' || 
-                            shippingMethod.name === 'shop_pickup'
-                        ))
-                    "
                 >
                     <label :for="shippingMethod.name" class="checkout-option-label shipping-label">
                         <input
@@ -24,7 +16,6 @@
                             :id="shippingMethod.name"
                             @change="updateShippingMethod(shippingMethod.name)"
                             x-model="form.shipping_method"
-                            :disabled="form.payment_method === 'bkash' && shippingMethod.name === 'free_shipping'"
                         >
                         <span class="custom-radio-circle"></span>
                         <span class="checkout-option-name" x-text="shippingMethod.label"></span>
@@ -37,11 +28,8 @@
                 </div>
             </template>
 
-            <template x-if="form.payment_method === 'bkash'">
-                <p class="checkout-help-note text-success">Free shipping is applied automatically for Bkash payments.</p>
-            </template>
-            <template x-if="form.payment_method === 'cod'">
-                <p class="checkout-help-note text-muted">Delivery charge is calculated based on your district.</p>
+            <template x-if="cart.availableShippingMethods['inside_dhaka'] || cart.availableShippingMethods['outside_dhaka']">
+                <p class="checkout-help-note text-muted">{{ trans('storefront::checkout.delivery_charge_by_district') }}</p>
             </template>
         </div>
     </div>

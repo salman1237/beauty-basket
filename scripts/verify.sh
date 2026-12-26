@@ -171,7 +171,7 @@ layer_full() {
   http_check "/" 200 "<title>"
   http_check "/products" 200
   http_check "/admin/login" 200 "login"
-  http_check "/bd-districts" 200 "Dhaka"
+  http_check "/bd-districts" 200 "Cumilla"
   http_check "/cart" 200
   http_check "/cpanel-setup" 404
   # F25/F04: demo catalogue and attribute filters (needs: php artisan beauty-basket:demo)
@@ -211,8 +211,12 @@ layer_full() {
   # F24: admin inventory reports sit behind auth (302), never 500
   redirect_check "/admin/reports/low-stock" 302
   redirect_check "/admin/reports/near-expiry" 302
-  # F23: free-shipping progress bar markup on cart
-  http_check "/cart" 200 "free-shipping-bar"
+  # The owner does not offer free delivery: no promise of it in the page body (the JS translation keys in <script> do not count)
+  if curl -sL --max-time 120 "$BASE_URL/cart" | grep -q 'class="free-shipping-bar"'; then
+    fail "cart shows the free-delivery bar" "free_shipping_enabled is on" "switch Free Shipping off in admin > Settings, or drop this check if the owner now offers it"
+  else
+    pass "cart does not promise free delivery"
+  fi
   # F22: shoe size chart + size filter
   http_check "/products/patent-bow-slingback-kitten-heels" 200 "Size Chart"
   http_check "/products/patent-bow-slingback-kitten-heels" 200 "size-chart-modal"

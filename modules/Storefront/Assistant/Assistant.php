@@ -101,9 +101,7 @@ class Assistant
     /** Static store facts the assistant may quote (delivery and returns). */
     public static function storeFacts(): string
     {
-        return trans('storefront::assistant.facts', [
-            'free_over' => number_format((float) setting('free_shipping_min_amount', 2000)),
-        ]);
+        return trans('storefront::assistant.facts');
     }
 
 

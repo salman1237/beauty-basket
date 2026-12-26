@@ -26,5 +26,6 @@ return [
     'i_agree_to_the' => 'I agree to the',
     'terms_&_conditions' => 'Terms & Conditions',
     'place_order' => 'Place Order',
-    'payment_for_order' => 'Payment for order #:id'
+    'payment_for_order' => 'Payment for order #:id',
+    'delivery_charge_by_district' => 'Delivery charge is calculated based on your district.',
 ];

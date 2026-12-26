@@ -31,7 +31,7 @@ class BrandCommand extends Command
         Setting::setMany([
             'translatable' => [
                 'store_name' => self::STORE_NAME,
-                'storefront_welcome_text' => 'Free delivery on orders over ৳2,000 · Cash on delivery available',
+                'storefront_welcome_text' => 'Cash on delivery available all over Bangladesh',
                 'storefront_copyright_text' => '© {{ year }} <a href="{{ store_url }}">{{ store_name }}</a>. All rights reserved.',
                 'storefront_address' => 'Dhaka, Bangladesh',
                 'cod_label' => setting('cod_label') ?: 'Cash on Delivery',
@@ -50,8 +50,8 @@ class BrandCommand extends Command
             'default_timezone' => 'Asia/Dhaka',
             'supported_locales' => ['en', 'bn'],
             ...collect(\Modules\Storefront\BeautyHome::SECTIONS)->mapWithKeys(fn ($section) => ["bb_home_{$section}_enabled" => setting("bb_home_{$section}_enabled", true)])->all(),
-            // Matches the "Free delivery on orders over ৳2,000" promise in the utility bar; owner edits are kept.
-            'free_shipping_enabled' => setting('free_shipping_enabled', true),
+            // The owner does not offer free delivery; it can be switched on in the admin, and that choice is kept.
+            'free_shipping_enabled' => setting('free_shipping_enabled', false),
             'free_shipping_min_amount' => setting('free_shipping_min_amount', 2000),
             'flat_rate_enabled' => setting('flat_rate_enabled', true),
             'flat_rate_cost' => (float) setting('flat_rate_cost') ?: 80,

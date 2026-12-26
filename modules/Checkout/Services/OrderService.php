@@ -112,8 +112,15 @@ class OrderService
 
     private function addShippingMethodToCart($request)
     {
-        if (!Cart::allItemsAreVirtual() && !Cart::hasShippingMethod()) {
-            Cart::addShippingMethod(ShippingMethod::get($request->shipping_method));
+        if (Cart::allItemsAreVirtual()) {
+            return;
+        }
+
+        // The cart may still hold a method the store has switched off since, such as free delivery.
+        $available = ShippingMethod::available();
+
+        if (!Cart::hasShippingMethod() || !$available->has(Cart::shippingMethod()->name())) {
+            Cart::addShippingMethod($available->get($request->shipping_method) ?? $available->first());
         }
     }
 

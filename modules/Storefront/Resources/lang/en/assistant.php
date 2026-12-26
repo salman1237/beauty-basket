@@ -9,5 +9,5 @@ return [
     'found_products' => "These products may match what you are looking for:",
     'no_match' => "I could not find a match for that.",
     'handoff' => "You can reach our team on :phone.",
-    'facts' => "Delivery across Bangladesh; free shipping over BDT :free_over; cash on delivery is available. Returns are accepted for unopened items within 7 days.",
+    'facts' => "Delivery across Bangladesh; the delivery charge is shown at checkout; cash on delivery is available. Returns are accepted for unopened items within 7 days.",
 ];

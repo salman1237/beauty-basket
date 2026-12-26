@@ -27,4 +27,5 @@ return [
     'terms_&_conditions' => 'শর্তাবলিতে',
     'place_order' => 'অর্ডার করুন',
     'payment_for_order' => 'অর্ডার #:id এর পেমেন্ট',
+    'delivery_charge_by_district' => 'আপনার জেলা অনুযায়ী ডেলিভারি চার্জ হিসাব করা হয়।',
 ];

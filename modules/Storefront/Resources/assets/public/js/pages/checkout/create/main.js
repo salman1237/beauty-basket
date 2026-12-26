@@ -116,7 +116,7 @@ Alpine.data(
         },
 
         get hasFreeShipping() {
-            return this.form.payment_method === 'bkash' || (this.cart.coupon?.free_shipping ?? false);
+            return this.cart.coupon?.free_shipping ?? false;
         },
 
         get firstShippingMethod() {
@@ -129,14 +129,8 @@ Alpine.data(
                     this.$nextTick(this.renderPayPalButton());
                 }
                 
-                // Smart Shipping Logic for Bangladesh
-                if (newPaymentMethod === 'bkash') {
-                    // Bkash gets free shipping
-                    this.updateShippingMethod('free_shipping');
-                } else if (newPaymentMethod === 'cod') {
-                    // COD logic based on district
-                    this.autoSelectShippingMethod();
-                }
+                // The delivery charge depends on the district, never on the payment method
+                this.autoSelectShippingMethod();
             });
 
             this.$watch("form.terms_and_conditions", () => {
@@ -149,7 +143,8 @@ Alpine.data(
             this.$nextTick(() => {
                 this.changePaymentMethod('cod');
 
-                if (this.cart.shippingMethodName) {
+                // A cart from earlier may hold a method that is no longer offered
+                if (this.cart.availableShippingMethods[this.cart.shippingMethodName]) {
                     this.changeShippingMethod(this.cart.shippingMethodName);
                 } else {
                     this.updateShippingMethod(this.firstShippingMethod);
@@ -202,11 +197,6 @@ Alpine.data(
         },
         
         autoSelectShippingMethod() {
-            if (this.form.payment_method === 'bkash') {
-                this.updateShippingMethod('free_shipping');
-                return;
-            }
-            
             if (!this.selectedDistrictId) return;
             
             const district = this.bdDistricts.find(d => d.id == this.selectedDistrictId);

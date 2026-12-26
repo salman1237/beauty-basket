@@ -2,7 +2,6 @@
 
 return [
     'toggle_dark_mode' => 'ডার্ক মোড চালু/বন্ধ করুন',
-    'utility_bar' => '৳:amount এর উপরে অর্ডারে ফ্রি ডেলিভারি · ক্যাশ অন ডেলিভারি সুবিধা',
     'trust_authentic' => '১০০% অরিজিনাল',
     'trust_authentic_text' => 'বিশ্বস্ত ব্র্যান্ডের আসল পণ্য',
     'trust_delivery' => 'দ্রুত ডেলিভারি',

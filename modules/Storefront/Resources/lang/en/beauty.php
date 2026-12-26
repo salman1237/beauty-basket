@@ -2,7 +2,6 @@
 
 return [
     'toggle_dark_mode' => 'Toggle dark mode',
-    'utility_bar' => 'Free delivery on orders over ৳:amount · Cash on delivery available',
     'trust_authentic' => '100% Authentic',
     'trust_authentic_text' => 'Genuine products from trusted brands',
     'trust_delivery' => 'Fast Delivery',

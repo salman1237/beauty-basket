@@ -9,13 +9,9 @@ const add = async (slug) => {
   await p.locator('form button[type=submit].btn-add-to-cart').first().click();
   await p.waitForTimeout(1200);
 };
-await add('argan-shampoo');
-await p.goto(base + '/en/cart', { waitUntil: 'networkidle' });
-console.log('bar text (under threshold):', (await p.locator('.free-shipping-text').first().textContent()).trim());
-await add('niacinamide-serum');
-await add('daily-sunscreen-spf50');
-await p.goto(base + '/en/cart', { waitUntil: 'networkidle' });
-console.log('bar text (after more items):', (await p.locator('.free-shipping-text').first().textContent()).trim());
+// Over ৳2,000 together: delivery is still charged.
+await add('matrix-mega-smooth-hair-mask-500ml');
+await add('cetaphil-oily-skin-cleanser-125ml');
 await p.goto(base + '/en/checkout', { waitUntil: 'networkidle' });
 console.log('checkout url', p.url());
 p.on('dialog', async d => { console.log('ALERT:', d.message().replace(/\n/g, ' ').slice(0, 160)); await d.dismiss(); });
