@@ -5,9 +5,9 @@ use Modules\Storefront\BeautyHome;
 
 uses(Tests\TestCase::class);
 
-it('lists the nine home sections in the Perfecto-style order', function () {
+it('lists the nine home sections in display order', function () {
     expect(BeautyHome::SECTIONS)->toBe([
-        'hero', 'brand_tiles', 'new_arrivals', 'best_sellers', 'category_circles',
+        'hero', 'category_circles', 'brand_tiles', 'new_arrivals', 'best_sellers',
         'best_offer', 'popular_brands', 'dermatologist', 'promo_tiles',
     ]);
 });

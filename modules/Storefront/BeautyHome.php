@@ -15,7 +15,7 @@ class BeautyHome
 {
     /** Render order. Each key has an admin toggle `bb_home_{key}_enabled` (on unless switched off). */
     public const SECTIONS = [
-        'hero', 'brand_tiles', 'new_arrivals', 'best_sellers', 'category_circles',
+        'hero', 'category_circles', 'brand_tiles', 'new_arrivals', 'best_sellers',
         'best_offer', 'popular_brands', 'dermatologist', 'promo_tiles',
     ];
 
