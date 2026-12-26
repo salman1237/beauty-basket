@@ -455,9 +455,18 @@
     }
 }
 
+// The name sits under its own logo; the row gap comes from the name, so the last row keeps clear of the next section.
+.all-brands-wrap .all-brands .all-brands-inner {
+    margin-bottom: 20px;
+
+    .brand-image {
+        margin-bottom: 0;
+    }
+}
+
 .all-brands .brand-name {
     display: block;
-    margin-top: 6px;
+    margin: 8px 0 28px;
     text-align: center;
     color: inherit;
 

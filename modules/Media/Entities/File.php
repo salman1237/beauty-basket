@@ -60,7 +60,10 @@ class File extends Model
     public function getPathAttribute($path)
     {
         if (!is_null($path)) {
-            return Storage::disk($this->disk)->url($path);
+            $url = Storage::disk($this->disk)->url($path);
+
+            // Uploads are cached by browsers for a year, so a file replaced under the same name needs a new URL.
+            return $this->updated_at?->gt($this->created_at) ? "{$url}?v={$this->updated_at->timestamp}" : $url;
         }
     }
 
