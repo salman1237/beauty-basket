@@ -1175,3 +1175,11 @@ html[data-theme="dark"] {
         }
     }
 }
+
+// Category and brand photo above the product list: a slim strip, so the products stay in view.
+.product-search-wrap .categories-banner img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 14px;
+}

@@ -5,6 +5,7 @@ namespace FleetCart\Console\Commands;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
+use Modules\Category\Entities\Category;
 use Modules\Media\Entities\File;
 use Modules\Setting\Entities\Setting;
 
@@ -56,6 +57,7 @@ class BrandCommand extends Command
         ]);
 
         $this->sideBanners();
+        $this->categoryBanners();
 
         \Modules\Currency\Entities\CurrencyRate::updateOrCreate(['currency' => 'BDT'], ['rate' => 1]);
 
@@ -88,6 +90,18 @@ class BrandCommand extends Command
                 "{$name}_call_to_action_url" => "/categories/{$category}/products",
                 "{$name}_open_in_new_window" => false,
             ]);
+        }
+    }
+
+    /** Photo for the home category tiles and the category pages. A banner set in the admin is kept. */
+    private function categoryBanners(): void
+    {
+        foreach (['skincare', 'hair-care', 'bath-body', 'fragrance', 'footwear'] as $slug) {
+            $category = Category::with('files')->where('slug', $slug)->first();
+
+            if ($category && ! $category->banner->exists) {
+                $category->syncFiles(['banner' => $this->makeFile("category-{$slug}.jpg")->id]);
+            }
         }
     }
 
