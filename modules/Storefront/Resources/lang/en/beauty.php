@@ -25,7 +25,7 @@ return [
     'derm_title' => "Talk to a dermatologist",
     'derm_text' => "Book a short consultation and get a routine that suits your skin.",
     'derm_cta' => "Book an appointment",
-    'admin_home_tab' => "Beauty Basket Home",
+    'admin_home_tab' => "Sharik's Vogue Home",
     'admin_home_help' => "Choose which sections appear on the home page, in this order.",
     'admin_show_section' => "Show this section",
     'section_hero' => "Hero",

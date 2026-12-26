@@ -2,7 +2,9 @@
 
 Session log. **Read at the start, update at the end.** Newest entry first. Keep it short: state, not story.
 
-## Current state (2026-12-23)
+## Current state (2026-12-26)
+- **Site name is "Sharik's Vogue"** (owner's decision, whole site, D-013). `beauty-basket:brand` applies name, header/admin logo and favicon from `resources/branding/` on every container start, so change them there, not in the admin. Internal names (repo, `beauty-basket:*` commands, DB) stay.
+- **Shoe photos:** the old "Sharik's Style House" watermark is gone from the 14 photos that had it, and the join between the two capture halves is now aligned in all of them. Tools: `../catalogue-import/shoes/{build_images,retouch,build_logo}.php`, `../catalogue-import/rename_slides.php`. To update photos in production copy the JPGs into `storage/app/public/catalogue/`; do not re-run the import (it overwrites admin edits).
 - **Real catalogue:** the demo catalogue is replaced by the shop's own products, captured from its Facebook page. `database/catalogue/catalogue.json` holds 47 products, 6 root categories with 16 subcategories, 22 brands, the 2 slider banners and 81 images in `database/catalogue/images/`. The raw captures and notes are outside the repo, in `../catalogue-import/`. Import it with `php artisan beauty-basket:catalogue --purge-demo`, which is idempotent; `--purge-demo` soft-deletes the 15 demo products and removes the demo brands, categories and flash sales. Only 9 prices are confirmed from the shop's posters (`price_confirmed: true`); the other 38 are **estimates the owner must confirm**. Stock is not tracked (`manage_stock` off).
 - **Footwear catalogue:** `database/catalogue/footwear.json` adds 24 shoe products from the owner's "Sharik's Vogue" Facebook page (131 photos captured; notes and raw captures in `../catalogue-import/shoes/`). Root category Footwear with Heels, Flats, Mules & Slides, Sandals (`womens-sandals`) and Ankle Boots; brand Sharik's Vogue with its logo; a Sharik's Vogue slide on the home slider. Each shoe has Color x Size (36-41) variants, and each colour variant shows its own photo. All shoe prices are **estimates** (the page says "inbox to order"). The import also builds the header menu from the categories when no menu is configured.
 - **Live:** https://bb.salmandev.io (Dokploy, auto-deploys on push to `main` via the Dokploy GitHub provider). Commits are pushed.
@@ -22,7 +24,7 @@ Session log. **Read at the start, update at the end.** Newest entry first. Keep 
 1. Owner decision on **Risks R-1 (nulled core / licence)** (D-004). This is the one thing code cannot fix.
 2. Review and push the local commits (`git log --oneline`), then deploy using `docs/Local_Setup.md` ("Deploy helpers"). Configure SMTP (appointment confirmation and order mail need it), SMS, real payment gateways (bKash is wired; Nagad/SSLCommerz need merchant details).
 3. Optionally set `ASSISTANT_ENABLED=true` + `ANTHROPIC_API_KEY` for the shopping assistant (off by default).
-4. Owner confirms the 38 estimated prices (`price_confirmed: false` in `catalogue.json`) and edits them in the admin; replace the generated SVG logo.
+4. Owner confirms the 38 estimated prices (`price_confirmed: false` in `catalogue.json`) and edits them in the admin.
 
 ## Parked (seen, not doing now)
 - Currency shows "BDT 450.00" text, not the ৳ symbol (storefront `formatCurrency`).
@@ -34,7 +36,9 @@ Session log. **Read at the start, update at the end.** Newest entry first. Keep 
 - `.env` copy is local only; the previous client's production values must never be reused (R-2).
 - Vite warns "css-syntax-error: Expected identifier but found *" during build (pre-existing CSS in a vendor/legacy file).
 
-- Shop's brand name on Facebook is "Sharik's Beauty Basket"; the site says "Beauty Basket". Owner to decide.
+- PWA icons (`/pwa/icons/*.png`, also used as the iPhone home-screen icon) do not exist in the repo and return 404.
+- Dark mode: a white fade shows at the right end of the header menu.
+- `beauty.admin_home_tab` has no Bangla key (admin only).
 - Shoe features (F22 size chart) are dormant: the real catalogue has no shoes yet. Pest still covers them with a temporary product.
 - Hero side banners (`storefront_slider_banner_1/2`) are empty placeholders; the best-offer home section is hidden until a flash campaign exists.
 - Listing price-filter max still shows 3490 (stale value from the demo data).

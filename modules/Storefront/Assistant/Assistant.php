@@ -136,7 +136,7 @@ class Assistant
             . "\n\nFAQS:\n"
             . collect($faqs)->map(fn ($f) => "Q: {$f['q']}\nA: {$f['a']}")->implode("\n");
 
-        $system = "You are the shopping assistant of Beauty Basket, a Bangladesh store for cosmetics, skincare and shoes. "
+        $system = "You are the shopping assistant of " . setting('store_name') . ", a Bangladesh store for cosmetics, skincare and shoes. "
             . "Answer in the language of the question (English or Bangla), in at most 3 short sentences, using ONLY the context below. "
             . "If the context does not contain the answer, say you are not sure and suggest contacting the store. "
             . "Never invent prices, ingredients or medical claims.\n\n" . $context;

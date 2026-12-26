@@ -12,18 +12,21 @@ class BrandCommand extends Command
 {
     protected $signature = 'beauty-basket:brand';
 
-    protected $description = 'Apply Beauty Basket branding (name, colours, logo, favicon, footer text). Safe to re-run.';
+    protected $description = 'Apply the Sharik\'s Vogue branding (name, colours, logo, favicon, footer text). Safe to re-run.';
+
+    public const STORE_NAME = "Sharik's Vogue";
 
     private const PRIMARY = '#d6336c';
 
     public function handle(): int
     {
-        $logo = $this->makeFile('branding/logo.svg', $this->logoSvg());
-        $favicon = $this->makeFile('branding/favicon.svg', $this->faviconSvg());
+        // Built from the shop's own logo artwork; a new file name per design avoids stale browser caches.
+        $logo = $this->makeFile('shariks-vogue-logo.png');
+        $favicon = $this->makeFile('shariks-vogue-favicon.png');
 
         Setting::setMany([
             'translatable' => [
-                'store_name' => 'Beauty Basket',
+                'store_name' => self::STORE_NAME,
                 'storefront_welcome_text' => 'Free delivery on orders over ৳2,000 · Cash on delivery available',
                 'storefront_copyright_text' => '© {{ year }} <a href="{{ store_url }}">{{ store_name }}</a>. All rights reserved.',
                 'storefront_address' => 'Dhaka, Bangladesh',
@@ -32,6 +35,8 @@ class BrandCommand extends Command
                 'flat_rate_label' => setting('flat_rate_label') ?: 'Standard Delivery',
                 'free_shipping_label' => setting('free_shipping_label') ?: 'Free Delivery',
                 'storefront_header_logo' => $logo->id,
+                'admin_logo' => $logo->id,
+                'admin_small_logo' => $favicon->id,
             ],
             'storefront_theme_color' => 'custom_color',
             'storefront_custom_theme_color' => self::PRIMARY,
@@ -53,42 +58,28 @@ class BrandCommand extends Command
         \Modules\Currency\Entities\CurrencyRate::updateOrCreate(['currency' => 'BDT'], ['rate' => 1]);
 
         Cache::flush();
-        $this->info('Beauty Basket branding applied.');
+        $this->info(self::STORE_NAME . ' branding applied.');
 
         return self::SUCCESS;
     }
 
-    private function makeFile(string $path, string $svg): File
+    /** Publishes an image from resources/branding to the public disk. */
+    private function makeFile(string $name): File
     {
-        Storage::disk('public')->put($path, $svg);
+        $path = "branding/{$name}";
+        $contents = file_get_contents(resource_path($path));
+
+        Storage::disk('public')->put($path, $contents);
 
         return File::updateOrCreate(
             ['disk' => 'public', 'path' => $path],
             [
                 'user_id' => 1,
-                'filename' => basename($path),
-                'extension' => 'svg',
-                'mime' => 'image/svg+xml',
-                'size' => strlen($svg),
+                'filename' => $name,
+                'extension' => 'png',
+                'mime' => 'image/png',
+                'size' => strlen($contents),
             ]
         );
-    }
-
-    private function logoSvg(): string
-    {
-        $c = self::PRIMARY;
-
-        return <<<SVG
-<svg xmlns="http://www.w3.org/2000/svg" width="220" height="48" viewBox="0 0 220 48"><g fill="none" stroke="$c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 18h28l-3 22H11z"/><path d="M15 18v-4a7 7 0 0 1 14 0v4"/></g><text x="46" y="32" font-family="Poppins, Arial, sans-serif" font-size="24" font-weight="700" fill="$c">Beauty<tspan fill="#2b2b2b"> Basket</tspan></text></svg>
-SVG;
-    }
-
-    private function faviconSvg(): string
-    {
-        $c = self::PRIMARY;
-
-        return <<<SVG
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="$c"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 26h32l-3 24H19z"/><path d="M24 26v-5a8 8 0 0 1 16 0v5"/></g></svg>
-SVG;
     }
 }

@@ -48,7 +48,7 @@
             window.FleetCart = {
                 baseUrl: '{{ config('app.url') }}',
                 rtl: {{ is_rtl() ? 'true' : 'false' }},
-                storeName: '{{ setting('store_name') }}',
+                storeName: {{ \Illuminate\Support\Js::from(setting('store_name')) }},
                 storeLogo: '{{ $logo }}',
                 currency: '{{ currency() }}',
                 locale: '{{ locale() }}',

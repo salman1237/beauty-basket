@@ -12,7 +12,7 @@ use Modules\User\Entities\User;
 
 /**
  * Non-interactive install for container deploys: migrates, creates the first admin and base settings once,
- * then applies Beauty Basket branding (and optionally the demo catalogue). Safe to run on every start.
+ * then applies the Sharik's Vogue branding (and optionally the demo catalogue). Safe to run on every start.
  * Admin credentials come from the environment (BB_ADMIN_EMAIL / BB_ADMIN_PASSWORD) and are never stored in the repo.
  */
 class ProvisionCommand extends Command
@@ -39,14 +39,14 @@ class ProvisionCommand extends Command
             DB::transaction(function () use ($admin, $store, $app, $email, $password) {
                 $admin->setup([
                     'admin_first_name' => env('BB_ADMIN_FIRST_NAME', 'Admin'),
-                    'admin_last_name' => env('BB_ADMIN_LAST_NAME', 'Beauty Basket'),
+                    'admin_last_name' => env('BB_ADMIN_LAST_NAME', BrandCommand::STORE_NAME),
                     'admin_email' => $email,
                     'admin_phone' => env('BB_ADMIN_PHONE', '01700000000'),
                     'admin_password' => $password,
                 ]);
 
                 $store->setup([
-                    'store_name' => 'Beauty Basket',
+                    'store_name' => BrandCommand::STORE_NAME,
                     'store_email' => $email,
                     'store_phone' => env('BB_ADMIN_PHONE', '01700000000'),
                     'store_search_engine' => 'mysql',

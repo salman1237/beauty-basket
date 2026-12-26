@@ -1036,11 +1036,6 @@ html[data-theme="dark"] {
     }
 }
 
-// The generated SVG wordmark has dark text; flip lightness but keep the pink hue.
-html[data-theme="dark"] .header-logo img {
-    filter: invert(1) hue-rotate(180deg);
-}
-
 // Shopping assistant widget
 .bb-assistant {
     position: fixed;

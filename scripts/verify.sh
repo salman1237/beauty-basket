@@ -234,11 +234,11 @@ layer_full() {
   http_check "/account/loyalty" 200 "Login"
   http_check "/products/elle-18-nail-pops-nail-polish" 200 "product-qa-form\|qa-question\|Q&amp;A"
   http_check "/track-order" 200 "Track your order"
-  http_check "/" 200 "Beauty Basket"
-  if curl -sL --max-time 120 "$BASE_URL/" | grep -qE "RAAHAAN|BanglaDragon"; then
-    fail "home page still shows the previous brand" "RAAHAAN/BanglaDragon text found" "run: php artisan beauty-basket:brand, then grep the view for hard-coded names"
+  http_check "/" 200 "Sharik&#039;s Vogue"
+  if curl -sL --max-time 120 "$BASE_URL/" | grep -qE "RAAHAAN|BanglaDragon|Beauty Basket"; then
+    fail "home page still shows the previous brand" "RAAHAAN/BanglaDragon/Beauty Basket text found" "run: php artisan beauty-basket:brand, then grep the view for hard-coded names"
   else
-    pass "home page has no RAAHAAN/BanglaDragon text"
+    pass "home page has no RAAHAAN/BanglaDragon/Beauty Basket text"
   fi
   # Soft-404 (known defect H7): unknown URLs currently return 200 with a "Page Not Found" body.
   # Warning until feature H7 is `passing` in feature_list.json, then a hard failure (the check turns itself on).

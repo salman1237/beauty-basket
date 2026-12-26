@@ -21,7 +21,7 @@
                         @if (is_null($logo))
                             <h3>{{ setting('store_name') }}</h3>
                         @else
-                            <img src="{{ $logo }}" alt="Logo">
+                            <img src="{{ $logo }}" alt="{{ setting('store_name') }}">
                         @endif
                     </a>
                 </div>

@@ -4,7 +4,7 @@
 Reliable, verified work over speed. Fix the harness before blaming the model.
 
 ## Project Overview
-**Beauty Basket**: a Bangladesh e-commerce store selling **cosmetics/skincare and shoes**, built on top of
+**Sharik's Vogue** (repo name: Beauty Basket): a Bangladesh e-commerce store selling **cosmetics/skincare and shoes**, built on top of
 the existing FleetCart (Laravel 10, PHP 8.1+, MySQL/MariaDB, Blade + Alpine.js storefront, Vue 2 admin,
 Vite) codebase in this repo, which was previously a footwear store ("RAAHAAN").
 Design/feature reference for the new client: https://perfectobd.com (screenshots in `docs/design-reference/`).
