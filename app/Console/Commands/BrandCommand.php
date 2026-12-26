@@ -5,6 +5,7 @@ namespace FleetCart\Console\Commands;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
+use Modules\Brand\Entities\Brand;
 use Modules\Category\Entities\Category;
 use Modules\Media\Entities\File;
 use Modules\Setting\Entities\Setting;
@@ -58,6 +59,7 @@ class BrandCommand extends Command
 
         $this->sideBanners();
         $this->categoryBanners();
+        $this->brandLogos();
 
         \Modules\Currency\Entities\CurrencyRate::updateOrCreate(['currency' => 'BDT'], ['rate' => 1]);
 
@@ -105,6 +107,18 @@ class BrandCommand extends Command
         }
     }
 
+    /** Gives every catalogue brand its logo from resources/branding/brands/{slug}. A logo set in the admin is kept. */
+    private function brandLogos(): void
+    {
+        foreach (glob(resource_path('branding/brands/*')) as $path) {
+            $brand = Brand::with('files')->where('slug', pathinfo($path, PATHINFO_FILENAME))->first();
+
+            if ($brand && ! $brand->logo->exists) {
+                $brand->syncFiles(['logo' => $this->makeFile('brands/' . basename($path))->id]);
+            }
+        }
+    }
+
     /** Publishes an image from resources/branding to the public disk. */
     private function makeFile(string $name): File
     {
@@ -117,7 +131,7 @@ class BrandCommand extends Command
             ['disk' => 'public', 'path' => $path],
             [
                 'user_id' => 1,
-                'filename' => $name,
+                'filename' => basename($name),
                 'extension' => pathinfo($name, PATHINFO_EXTENSION),
                 'mime' => str_ends_with($name, '.png') ? 'image/png' : 'image/jpeg',
                 'size' => strlen($contents),
