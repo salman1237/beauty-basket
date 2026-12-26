@@ -616,6 +616,14 @@
     }
 }
 
+// Two cards per row on the narrowest phones leave little room for the longest button label.
+@media (max-width: 400px) {
+    .product-card .product-card-bottom .btn.btn-add-to-cart {
+        padding-inline: 4px;
+        font-size: 12px;
+    }
+}
+
 // Beauty Basket home sections
 .bb-section {
     padding-block: 24px;
@@ -642,6 +650,19 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
     gap: 16px;
+
+    // The grid gap spaces the cards, so their edges line up with the section heading.
+    .product-card {
+        min-width: 0;
+        margin: 0;
+        background: var(--color-white);
+    }
+
+    // Two products per row on phones, like the shop page.
+    @media (max-width: 575px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
 }
 
 .bb-hero {
@@ -690,6 +711,15 @@
         max-height: 100%;
         object-fit: contain;
     }
+
+    @media (max-width: 575px) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        li a {
+            width: 100%;
+        }
+    }
 }
 
 .bb-best-sellers {
@@ -733,6 +763,27 @@
             object-fit: cover;
         }
     }
+
+    // Four per row on phones, with a short last row centred.
+    @media (max-width: 575px) {
+        justify-content: center;
+        gap: 16px 8px;
+
+        li {
+            width: calc((100% - 24px) / 4);
+        }
+
+        a {
+            width: 100%;
+            font-size: 12px;
+        }
+
+        .bb-circle {
+            width: 72px;
+            height: 72px;
+            border: 1px solid var(--color-primary-alpha-15); // keeps photos on white looking round
+        }
+    }
 }
 
 .bb-offer-cards {
@@ -743,6 +794,10 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: 12px;
+
+    @media (max-width: 575px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 
     .bb-brand-card {
         display: flex;
