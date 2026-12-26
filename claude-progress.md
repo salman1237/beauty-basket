@@ -46,6 +46,7 @@ Session log. **Read at the start, update at the end.** Newest entry first. Keep 
 - Vite warns "css-syntax-error: Expected identifier but found *" during build (pre-existing CSS in a vendor/legacy file).
 
 - `Cart::restoreStock()` (failed online payment) adds the quantity back to the product, not to the chosen variant (inherited bug; matters once variant stock is tracked).
+- `app/Install/App.php` sets `customer_role` to role ID 2, which is wrong when the role IDs do not start at 1 (production: Admin 69, Customer 70). Corrected in the production settings on 2026-12-26; a new install needs the same check, because saving Settings with a missing role selects Admin.
 - PWA icons (`/pwa/icons/*.png`, also used as the iPhone home-screen icon) do not exist in the repo and return 404.
 - Dark mode: a white fade shows at the right end of the header menu.
 - `beauty.admin_home_tab` has no Bangla key (admin only).
