@@ -29,6 +29,9 @@ class OrderTable extends AdminTable
             ->addColumn('customer_name', function ($order) {
                 return $order->customer_full_name;
             })
+            ->editColumn('source', function ($order) {
+                return $order->sourceName();
+            })
             ->editColumn('total', function ($order) {
                 return $order->total->format();
             })

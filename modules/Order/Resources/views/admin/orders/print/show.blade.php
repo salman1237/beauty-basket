@@ -96,6 +96,7 @@
                         </div>
                     </div>
 
+                    @if ($order->hasAddress())
                     <div class="row">
                         <div class="col-md-6 col-sm-6">
                             <div class="invoice-address">
@@ -122,6 +123,7 @@
                             </div>
                         </div>
                     </div>
+                    @endif
                 </div>
 
                 <div class="row">
@@ -220,6 +222,13 @@
                                             {{ trans('order::orders.coupon') }} <span
                                                 class="coupon-code">({{ $order->coupon->code }})</span>
                                         </td>
+                                        <td>
+                                            &#8211;{{ $order->discount->convert($order->currency, $order->currency_rate)->format($order->currency) }}
+                                        </td>
+                                    </tr>
+                                @elseif (! $order->discount->isZero())
+                                    <tr>
+                                        <td>{{ trans('order::pos.discount') }}</td>
                                         <td>
                                             &#8211;{{ $order->discount->convert($order->currency, $order->currency_rate)->format($order->currency) }}
                                         </td>

@@ -62,3 +62,6 @@ Shoes live in their own file (`database/catalogue/footwear.json`); the import me
 
 ## D-013 Site name: Sharik's Vogue
 The owner chose "Sharik's Vogue" for the whole store, cosmetics included. The logo is the owner's own SV emblem (from the shop's logo post) next to a rose-gold wordmark that is readable on both the light and dark header, so the dark-mode colour inversion was removed. The favicon is a plain "SV" because the emblem is unreadable at 16px. Emails keep the name as white text: their header is a solid pink bar. The pink theme colour is unchanged. The repo, artisan command and database names stay `beauty-basket` because customers never see them.
+
+## D-014 POS orders use their own service
+Orders entered by staff do not go through the website checkout: that one is built on the visitor's session cart, so an admin's own cart would get mixed in. `PosOrderService` reads prices from the catalogue, locks the rows and refuses to sell more than the tracked stock. The orders share the `orders` table, so status changes, invoices, reports and stock returns on cancellation work unchanged.

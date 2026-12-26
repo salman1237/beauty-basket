@@ -37,6 +37,8 @@ class BrandCommand extends Command
                 'cod_label' => setting('cod_label') ?: 'Cash on Delivery',
                 'cod_description' => setting('cod_description') ?: 'Pay in cash when your order arrives.',
                 'flat_rate_label' => setting('flat_rate_label') ?: 'Standard Delivery',
+                'inside_dhaka_label' => setting('inside_dhaka_label') ?: 'Inside Dhaka',
+                'outside_dhaka_label' => setting('outside_dhaka_label') ?: 'Outside Dhaka',
                 'free_shipping_label' => setting('free_shipping_label') ?: 'Free Delivery',
                 'storefront_header_logo' => $logo->id,
                 'admin_logo' => $logo->id,
@@ -49,13 +51,18 @@ class BrandCommand extends Command
             'store_phone' => in_array(setting('store_phone'), [null, '', '01700000000'], true) ? self::PHONE : setting('store_phone'),
             'default_timezone' => 'Asia/Dhaka',
             'supported_locales' => ['en', 'bn'],
-            ...collect(\Modules\Storefront\BeautyHome::SECTIONS)->mapWithKeys(fn ($section) => ["bb_home_{$section}_enabled" => setting("bb_home_{$section}_enabled", true)])->all(),
+            ...collect(\Modules\Storefront\BeautyHome::SECTIONS)->mapWithKeys(fn ($section) => ["bb_home_{$section}_enabled" => $this->keep("bb_home_{$section}_enabled", true)])->all(),
             // The owner does not offer free delivery; it can be switched on in the admin, and that choice is kept.
-            'free_shipping_enabled' => setting('free_shipping_enabled', false),
+            'free_shipping_enabled' => $this->keep('free_shipping_enabled', false),
             'free_shipping_min_amount' => setting('free_shipping_min_amount', 2000),
-            'flat_rate_enabled' => setting('flat_rate_enabled', true),
+            // Delivery is charged by district; change the amounts in admin > Settings > Inside / Outside Dhaka.
+            'inside_dhaka_enabled' => $this->keep('inside_dhaka_enabled', true),
+            'inside_dhaka_cost' => $this->keep('inside_dhaka_cost', 80),
+            'outside_dhaka_enabled' => $this->keep('outside_dhaka_enabled', true),
+            'outside_dhaka_cost' => $this->keep('outside_dhaka_cost', 130),
+            'flat_rate_enabled' => $this->keep('flat_rate_enabled', false),
             'flat_rate_cost' => (float) setting('flat_rate_cost') ?: 80,
-            'cod_enabled' => setting('cod_enabled', true),
+            'cod_enabled' => $this->keep('cod_enabled', true),
             'default_locale' => 'en',
             'supported_currencies' => ['BDT'],
             'default_currency' => 'BDT',
@@ -71,6 +78,13 @@ class BrandCommand extends Command
         $this->info(self::STORE_NAME . ' branding applied.');
 
         return self::SUCCESS;
+    }
+
+
+    /** The stored value, even when it is "off"; `setting($key, $default)` would turn an "off" back into the default. */
+    private function keep(string $key, mixed $default): mixed
+    {
+        return setting()->all()[$key] ?? $default;
     }
 
     /** Fills the two banners beside the home slider (English and Bangla image). A banner set in the admin is kept. */

@@ -211,6 +211,8 @@ layer_full() {
   # F24: admin inventory reports sit behind auth (302), never 500
   redirect_check "/admin/reports/low-stock" 302
   redirect_check "/admin/reports/near-expiry" 302
+  # F26: the POS sits behind auth
+  redirect_check "/admin/pos" 302
   # The owner does not offer free delivery: no promise of it in the page body (the JS translation keys in <script> do not count)
   if curl -sL --max-time 120 "$BASE_URL/cart" | grep -q 'class="free-shipping-bar"'; then
     fail "cart shows the free-delivery bar" "free_shipping_enabled is on" "switch Free Shipping off in admin > Settings, or drop this check if the owner now offers it"

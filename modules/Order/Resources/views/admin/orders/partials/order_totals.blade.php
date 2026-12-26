@@ -28,6 +28,11 @@
                                 <td>{{ trans('order::orders.coupon') }} (<span class="coupon-code">{{ $order->coupon->code }}</span>)</td>
                                 <td class="text-right">&#8211;{{ $order->discount->format() }}</td>
                             </tr>
+                        @elseif (! $order->discount->isZero())
+                            <tr>
+                                <td>{{ trans('order::pos.discount') }}</td>
+                                <td class="text-right">&#8211;{{ $order->discount->format() }}</td>
+                            </tr>
                         @endif
 
                         <tr>

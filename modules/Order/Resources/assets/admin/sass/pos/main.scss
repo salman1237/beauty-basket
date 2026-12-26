@@ -1,0 +1,195 @@
+[v-cloak] {
+    display: none;
+}
+
+.pos {
+    .pos-box {
+        padding: 20px;
+
+        h4 {
+            margin: 24px 0 12px;
+
+            &:first-child {
+                margin-top: 0;
+            }
+        }
+    }
+
+    .pos-search {
+        height: 44px;
+        margin-bottom: 15px;
+    }
+
+    .pos-products {
+        margin: 0;
+
+        &.is-loading {
+            opacity: 0.5;
+        }
+    }
+
+    .pos-product {
+        border-bottom: 1px solid #f1f1f1;
+
+        &.is-open {
+            background: #f9fafb;
+        }
+    }
+
+    .pos-product-button {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        padding: 8px;
+        border: 0;
+        background: none;
+        text-align: start;
+
+        &:hover:not(:disabled) {
+            background: #f1f6fd;
+        }
+
+        &:disabled {
+            opacity: 0.55;
+        }
+
+        img,
+        .pos-no-image {
+            flex: none;
+            width: 48px;
+            height: 48px;
+            border-radius: 4px;
+            background: #f1f1f1;
+            object-fit: cover;
+        }
+    }
+
+    .pos-product-name,
+    .pos-line-name {
+        flex: 1;
+        min-width: 0;
+
+        strong,
+        small {
+            display: block;
+        }
+
+        strong {
+            font-weight: 500;
+        }
+    }
+
+    .pos-price,
+    .pos-line-total {
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .pos-variants {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 4px 8px 12px 68px;
+    }
+
+    .pos-line {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 0;
+        border-bottom: 1px solid #f1f1f1;
+    }
+
+    // Pairs of fields stay aligned when one of them shows an error or a longer label.
+    form .row {
+        display: flex;
+        flex-wrap: wrap;
+
+        &::before,
+        &::after {
+            display: none;
+        }
+
+        > .col-sm-12 {
+            flex: 0 0 100%;
+        }
+    }
+
+    .help-block {
+        margin-bottom: 0;
+        color: #c0392b;
+    }
+
+    .pos-qty {
+        display: flex;
+
+        .btn {
+            width: 30px;
+            padding: 6px 0;
+        }
+
+        .form-control {
+            width: 42px;
+            height: auto;
+            padding: 6px 2px;
+            text-align: center;
+        }
+    }
+
+    .pos-remove {
+        padding: 0 6px;
+        color: #c0392b;
+        font-size: 20px;
+        text-decoration: none;
+    }
+
+    .pos-totals {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 6px;
+        margin: 10px 0 20px;
+
+        dt {
+            font-weight: 400;
+        }
+
+        dd {
+            margin: 0;
+            text-align: end;
+        }
+
+        .pos-total {
+            padding-top: 8px;
+            border-top: 1px solid #e9e9e9;
+            font-size: 18px;
+            font-weight: 600;
+        }
+    }
+
+    @media (max-width: 767px) {
+        .pos-box {
+            padding: 15px;
+        }
+
+        form .form-group {
+            flex: 0 0 100%;
+        }
+
+        .pos-line {
+            flex-wrap: wrap;
+        }
+
+        .pos-line-name {
+            flex-basis: 100%;
+        }
+
+        .pos-line-total {
+            margin-inline-start: auto;
+        }
+
+        .pos-variants {
+            padding-inline-start: 8px;
+        }
+    }
+}

@@ -2,6 +2,8 @@
 
 namespace Modules\Checkout\Services;
 
+use FleetCart\Models\BdDistrict;
+use Illuminate\Support\Collection;
 use Modules\Cart\CartTax;
 use Modules\Cart\CartItem;
 use Modules\Cart\Facades\Cart;
@@ -118,10 +120,26 @@ class OrderService
 
         // The cart may still hold a method the store has switched off since, such as free delivery.
         $available = ShippingMethod::available();
+        $name = $this->shippingMethodName($request, $available);
 
-        if (!Cart::hasShippingMethod() || !$available->has(Cart::shippingMethod()->name())) {
-            Cart::addShippingMethod($available->get($request->shipping_method) ?? $available->first());
+        if (!Cart::hasShippingMethod() || Cart::shippingMethod()->name() !== $name) {
+            Cart::addShippingMethod($available->get($name));
         }
+    }
+
+
+    /** The district decides between the inside and outside Dhaka charge, whatever the browser sent. */
+    private function shippingMethodName($request, Collection $available): string
+    {
+        $name = Cart::hasShippingMethod() ? Cart::shippingMethod()->name() : $request->shipping_method;
+        $district = $request->billing['district'] ?? null;
+
+        if ($district && in_array($name, ['inside_dhaka', 'outside_dhaka'], true)) {
+            $isDhaka = BdDistrict::where('name', $district)->where('is_dhaka', true)->exists();
+            $name = $isDhaka ? 'inside_dhaka' : 'outside_dhaka';
+        }
+
+        return $available->has($name) ? $name : $available->keys()->first();
     }
 
 

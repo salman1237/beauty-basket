@@ -7,6 +7,7 @@
                 <div
                     class="checkout-option-row shipping-option-row"
                     :class="{ 'is-selected': form.shipping_method === shippingMethod.name }"
+                    x-show="isShippingMethodOffered(shippingMethod.name)"
                 >
                     <label :for="shippingMethod.name" class="checkout-option-label shipping-label">
                         <input

@@ -7,6 +7,14 @@
 @endcomponent
 
 @section('content')
+    @hasAccess('admin.orders.create')
+        <div class="row">
+            <div class="btn-group pull-right">
+                <a href="{{ route('admin.pos.index') }}" class="btn btn-primary btn-actions">{{ trans('order::pos.heading') }}</a>
+            </div>
+        </div>
+    @endHasAccess
+
     <div class="box box-primary">
         <div class="box-body index-table" id="orders-table">
             @component('admin::components.table')
@@ -15,6 +23,7 @@
                         <th>{{ trans('admin::admin.table.id') }}</th>
                         <th>{{ trans('order::orders.table.customer_name') }}</th>
                         <th>{{ trans('order::orders.table.customer_email') }}</th>
+                        <th>{{ trans('order::orders.table.source') }}</th>
                         <th>{{ trans('admin::admin.table.status') }}</th>
                         <th>{{ trans('order::orders.table.total') }}</th>
                         <th data-sort>{{ trans('admin::admin.table.created') }}</th>
@@ -37,6 +46,7 @@
                 { data: 'id', width: '5%' },
                 { data: 'customer_name', orderable: false, searchable: false },
                 { data: 'customer_email' },
+                { data: 'source' },
                 { data: 'status' },
                 { data: 'total' },
                 { data: 'created', name: 'created_at' },

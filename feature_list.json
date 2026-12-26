@@ -253,6 +253,15 @@
       "verification": "php artisan db:seed --class=BeautyBasketDemoSeeder && bash scripts/verify.sh full",
       "state": "passing",
       "evidence": "2026-12-21: php artisan beauty-basket:demo (idempotent, rerun keeps 15 products): 4 fictional brands, 13 categories, 15 products with shades/sizes/attributes/FAQs, SVG images, 2 live flash campaigns, no customer data; verify.sh full checks it"
+    },
+    {
+      "id": "F26",
+      "fr": "owner request 2026-12-26",
+      "priority": "P0",
+      "behavior": "Staff can enter orders sold outside the website (POS) and the stock goes down with them; delivery costs BDT 80 inside and 130 outside Dhaka by district, editable in the admin",
+      "verification": "bash scripts/verify.sh full",
+      "state": "passing",
+      "evidence": "Pest PosOrderTest (6): price, stock, variants, no overselling, cancel restores stock, address rules; Chromium pos.mjs and zone.mjs: POS order saved from search to invoice, settings change kept after beauty-basket:brand, checkout charges by district even when the browser sends the other method"
     }
   ]
 }

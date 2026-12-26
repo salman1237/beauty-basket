@@ -17,7 +17,7 @@ class SidebarExtender extends BaseSidebarExtender
                 $item->weight(15);
                 $item->route('admin.orders.index');
                 $item->authorize(
-                    $this->auth->hasAnyAccess(['admin.orders.index', 'admin.transactions.index'])
+                    $this->auth->hasAnyAccess(['admin.orders.index', 'admin.orders.create', 'admin.transactions.index'])
                 );
 
                 $item->item(trans('order::orders.orders'), function (Item $item) {
@@ -25,6 +25,14 @@ class SidebarExtender extends BaseSidebarExtender
                     $item->route('admin.orders.index');
                     $item->authorize(
                         $this->auth->hasAccess('admin.orders.index')
+                    );
+                });
+
+                $item->item(trans('order::pos.title'), function (Item $item) {
+                    $item->weight(6);
+                    $item->route('admin.pos.index');
+                    $item->authorize(
+                        $this->auth->hasAccess('admin.orders.create')
                     );
                 });
             });

@@ -43,3 +43,21 @@ Route::get('orders/{order}/print', [
     'uses' => 'OrderPrintController@show',
     'middleware' => 'can:admin.orders.show',
 ]);
+
+Route::get('pos', [
+    'as' => 'admin.pos.index',
+    'uses' => 'PosController@index',
+    'middleware' => 'can:admin.orders.create',
+]);
+
+Route::get('pos/products', [
+    'as' => 'admin.pos.products',
+    'uses' => 'PosController@products',
+    'middleware' => 'can:admin.orders.create',
+]);
+
+Route::post('pos', [
+    'as' => 'admin.pos.store',
+    'uses' => 'PosController@store',
+    'middleware' => 'can:admin.orders.create',
+]);

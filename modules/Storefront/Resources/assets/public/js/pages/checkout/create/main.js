@@ -216,6 +216,17 @@ Alpine.data(
             }
         },
 
+        /** Once a district is chosen, only its own delivery charge is offered. */
+        isShippingMethodOffered(name) {
+            const district = this.bdDistricts.find(d => d.id == this.selectedDistrictId);
+
+            if (!district || !['inside_dhaka', 'outside_dhaka'].includes(name)) {
+                return true;
+            }
+
+            return district.is_dhaka === (name === 'inside_dhaka');
+        },
+
         validatePhone() {
             // Accept +88 / 88 prefixes, spaces and dashes; store the canonical 01XXXXXXXXX form.
             const phone = String(this.form.customer_phone || "")

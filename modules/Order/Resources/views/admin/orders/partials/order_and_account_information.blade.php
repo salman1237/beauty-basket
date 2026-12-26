@@ -53,6 +53,11 @@
                                 </td>
                             </tr>
 
+                            <tr>
+                                <td>{{ trans('order::orders.source') }}</td>
+                                <td>{{ $order->sourceName() }}</td>
+                            </tr>
+
                             @if ($order->shipping_method)
                                 <tr>
                                     <td>{{ trans('order::orders.shipping_method') }}</td>

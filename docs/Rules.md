@@ -35,8 +35,8 @@ Read when: writing **any** code. These are enforced by hooks where possible, by 
 
 ## Money, stock, orders
 - Currency is BDT. Format with the existing `Money` helpers / `format_price()`; never concatenate "৳".
-- Stock changes only via `Cart::reduceStock()` / `restoreStock()` paths.
-- Order creation goes through `Checkout/Services/OrderService.php` only.
+- Stock changes only via `Cart::reduceStock()` / `restoreStock()`, `Order/Services/PosOrderService.php` and the admin order status change.
+- Website orders are created only by `Checkout/Services/OrderService.php`, orders entered by staff only by `Order/Services/PosOrderService.php`.
 
 ## Security & privacy
 - No secrets in git. `.env`, tokens, bKash credentials, SMS keys: environment only.

@@ -174,7 +174,22 @@ class Order extends Model
      */
     public function getPaymentMethodAttribute($paymentMethod)
     {
-        return Gateway::get($paymentMethod)->label ?? '';
+        return Gateway::get($paymentMethod)->label
+            ?? trans('order::pos.payment_methods')[$paymentMethod]
+            ?? '';
+    }
+
+
+    public function sourceName(): string
+    {
+        return trans('order::pos.sources')[$this->source] ?? trans('order::pos.website');
+    }
+
+
+    /** POS sales handed over in the shop have no address. */
+    public function hasAddress(): bool
+    {
+        return filled($this->billing_address_1) || filled($this->shipping_address_1);
     }
 
 
@@ -293,7 +308,7 @@ class Order extends Model
      */
     public function table()
     {
-        $query = $this->newQuery()->select(['id', 'customer_first_name', 'customer_last_name', 'customer_email', 'currency', 'total', 'status', 'created_at']);
+        $query = $this->newQuery()->select(['id', 'source', 'customer_first_name', 'customer_last_name', 'customer_email', 'currency', 'total', 'status', 'created_at']);
 
         return new OrderTable($query);
     }

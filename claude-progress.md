@@ -8,7 +8,8 @@ Session log. **Read at the start, update at the end.** Newest entry first. Keep 
 - **Contact:** store phone and WhatsApp are the same number (`store_phone`); the floating WhatsApp button (`layouts/whatsapp.blade.php`) builds its link from it.
 - **Mobile home grid:** on phones (≤575px) home products, brand tiles and brand cards are two per row and category circles four per row; card button text shrinks at ≤400px. Styles in `_beauty.scss`. Checked at 360/390/430/768/1366.
 - **Home order:** Shop by Category sits directly under the slider (owner's request), centred with its heading from 576px up; order lives in `BeautyHome::SECTIONS`. The two side banners stay hidden at ≤991px (owner's choice).
-- **No free delivery (owner's decision, 2026-12-26):** `free_shipping_enabled` is off and bKash no longer forces free shipping; every order pays the active method (Flat Rate, BDT 80). `OrderService` replaces a cart's method if the store no longer offers it.
+- **Delivery charge (owner, 2026-12-26):** no free delivery; BDT 80 inside Dhaka district, BDT 130 outside, changed in admin > Settings > Inside / Outside Dhaka. `OrderService` picks the method from the district, whatever the browser sent. `beauty-basket:brand` now keeps settings the admin switched off (`keep()`).
+- **POS (F26):** admin > Sales > POS enters shop/Facebook/phone orders (`PosOrderService`, permission `admin.orders.create`, `orders.source`; null = website). Stock only moves for products whose stock is tracked: none of the 71 products (398 variants) has a quantity yet, so the owner must enter them. POS does not support product options (none exist) and sends no new-order email or SMS.
 - **Districts and thanas:** `app/Support/BdLocations.php` is the source (64 districts, 503 upazilas incl. the eight of 2026, plus city police thanas); a migration loads it, `BdLocations::sync()` can be repeated. Names are English only; the checkout form's District/Thana labels are still hard-coded English (parked).
 - **Deploys:** a build fails at `composer install` when the VPS has used its 60 unauthenticated GitHub API requests per hour. Wait for the reset and redeploy, or add a GitHub token to the build.
 - **Brand logos:** `resources/branding/brands/{slug}.*` are attached by `beauty-basket:brand` when a brand has none. 7 are cut from the shop's own photos (`../catalogue-import/build_brand_logos.php`); 15 come from the brands' own websites (downloaded with the owner's OK; originals in `../catalogue-import/brand-logos-official/`, tiles by `../catalogue-import/build_official_logos.php`).
@@ -44,6 +45,7 @@ Session log. **Read at the start, update at the end.** Newest entry first. Keep 
 - `.env` copy is local only; the previous client's production values must never be reused (R-2).
 - Vite warns "css-syntax-error: Expected identifier but found *" during build (pre-existing CSS in a vendor/legacy file).
 
+- `Cart::restoreStock()` (failed online payment) adds the quantity back to the product, not to the chosen variant (inherited bug; matters once variant stock is tracked).
 - PWA icons (`/pwa/icons/*.png`, also used as the iPhone home-screen icon) do not exist in the repo and return 404.
 - Dark mode: a white fade shows at the right end of the header menu.
 - `beauty.admin_home_tab` has no Bangla key (admin only).
