@@ -47,4 +47,6 @@ return [
     'size_close' => 'Close',
     'free_shipping_remaining' => 'Add :amount more for free delivery',
     'free_shipping_unlocked' => 'You have unlocked free delivery!',
+    'whatsapp_chat' => 'Chat on WhatsApp',
+    'whatsapp_message' => 'Hello :store, I have a question about a product.',
 ];

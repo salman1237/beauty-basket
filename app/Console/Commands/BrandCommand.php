@@ -18,6 +18,8 @@ class BrandCommand extends Command
 
     public const STORE_NAME = "Sharik's Vogue";
 
+    private const PHONE = '01976683232';
+
     private const PRIMARY = '#d6336c';
 
     public function handle(): int
@@ -43,6 +45,8 @@ class BrandCommand extends Command
             'storefront_theme_color' => 'custom_color',
             'storefront_custom_theme_color' => self::PRIMARY,
             'storefront_favicon' => $favicon->id,
+            // Replaces the installer's placeholder only; a number set in the admin is kept.
+            'store_phone' => in_array(setting('store_phone'), [null, '', '01700000000'], true) ? self::PHONE : setting('store_phone'),
             'default_timezone' => 'Asia/Dhaka',
             'supported_locales' => ['en', 'bn'],
             ...collect(\Modules\Storefront\BeautyHome::SECTIONS)->mapWithKeys(fn ($section) => ["bb_home_{$section}_enabled" => setting("bb_home_{$section}_enabled", true)])->all(),

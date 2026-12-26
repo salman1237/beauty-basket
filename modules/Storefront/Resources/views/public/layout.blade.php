@@ -95,6 +95,7 @@
             @include('storefront::public.layouts.mini_bag')
             @include('storefront::public.layouts.quick_view')
             @include('storefront::public.layouts.assistant')
+            @include('storefront::public.layouts.whatsapp')
 
             <div
                 class="overlay"

@@ -35,4 +35,6 @@ return [
     'size_close' => 'বন্ধ করুন',
     'free_shipping_remaining' => 'ফ্রি ডেলিভারির জন্য আরও :amount যোগ করুন',
     'free_shipping_unlocked' => 'আপনি ফ্রি ডেলিভারি পেয়েছেন!',
+    'whatsapp_chat' => 'হোয়াটসঅ্যাপে কথা বলুন',
+    'whatsapp_message' => 'হ্যালো :store, একটি পণ্য সম্পর্কে জানতে চাই।',
 ];

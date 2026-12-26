@@ -1072,6 +1072,42 @@ html[data-theme="dark"] {
     }
 }
 
+// Floating WhatsApp button: bottom left, because the bag and scroll-to-top buttons are on the right.
+.bb-whatsapp {
+    position: fixed;
+    inset-block-end: 60px; // clear of the copyright line at the end of the page
+    inset-inline-start: 20px;
+    z-index: 9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: #25d366;
+    color: #fff;
+    font-size: 34px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    transition: transform 150ms ease-in-out;
+
+    &:hover,
+    &:focus {
+        color: #fff;
+        transform: scale(1.08);
+    }
+
+    // Above the mobile bottom navigation.
+    @media (max-width: 991px) {
+        inset-block-end: 84px;
+        inset-inline-start: 14px;
+    }
+}
+
+// The assistant button uses the same corner when it is switched on.
+.bb-assistant ~ .bb-whatsapp {
+    inset-block-end: 84px;
+}
+
 // Shopping assistant widget
 .bb-assistant {
     position: fixed;
