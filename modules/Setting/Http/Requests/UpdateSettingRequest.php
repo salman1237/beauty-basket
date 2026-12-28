@@ -106,6 +106,10 @@ class UpdateSettingRequest extends Request
             'inside_dhaka_cost' => ['required_if:inside_dhaka_enabled,1', 'nullable', 'numeric', 'min:0'],
             'outside_dhaka_cost' => ['required_if:outside_dhaka_enabled,1', 'nullable', 'numeric', 'min:0'],
 
+            'steadfast_enabled' => 'required|boolean',
+            'steadfast_api_key' => 'required_if:steadfast_enabled,1',
+            'steadfast_secret_key' => 'required_if:steadfast_enabled,1',
+
             'paypal_enabled' => 'required|boolean',
             'translatable.paypal_label' => 'required_if:paypal_enabled,1',
             'translatable.paypal_description' => 'required_if:paypal_enabled,1',

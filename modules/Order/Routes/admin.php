@@ -32,6 +32,25 @@ Route::put('orders/{order}/tracking', [
     'middleware' => 'can:admin.orders.edit',
 ]);
 
+Route::post('orders/{order}/steadfast', [
+    'as' => 'admin.orders.steadfast.store',
+    'uses' => 'SteadfastController@store',
+    'middleware' => 'can:admin.orders.edit',
+]);
+
+Route::post('orders/{order}/steadfast/refresh', [
+    'as' => 'admin.orders.steadfast.refresh',
+    'uses' => 'SteadfastController@refresh',
+    'middleware' => 'can:admin.orders.edit',
+]);
+
+// Ten wrong keys in five minutes lock the merchant out of Steadfast for an hour.
+Route::post('steadfast/test', [
+    'as' => 'admin.steadfast.test',
+    'uses' => 'SteadfastController@test',
+    'middleware' => ['can:admin.settings.edit', 'throttle:6,5'],
+]);
+
 Route::post('orders/{order}/email', [
     'as' => 'admin.orders.email.store',
     'uses' => 'OrderEmailController@store',

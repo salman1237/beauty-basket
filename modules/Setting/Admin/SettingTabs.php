@@ -48,7 +48,8 @@ class SettingTabs extends Tabs
             ->add($this->flatRate())
             ->add($this->insideDhaka())
             ->add($this->outsideDhaka())
-            ->add($this->shopPickup());
+            ->add($this->shopPickup())
+            ->add($this->steadfast());
 
         $this->group('payment_methods', trans('setting::settings.tabs.group.payment_methods'))
             ->add($this->paypal())
@@ -386,6 +387,18 @@ class SettingTabs extends Tabs
             $tab->fields(['shop_pickup_enabled', 'translatable.shop_pickup_label', 'shop_pickup_cost']);
 
             $tab->view('setting::admin.settings.tabs.shop_pickup');
+        });
+    }
+
+
+    private function steadfast()
+    {
+        return tap(new Tab('steadfast', trans('setting::settings.tabs.steadfast')), function (Tab $tab) {
+            $tab->weight(64);
+
+            $tab->fields(['steadfast_enabled', 'steadfast_api_key', 'steadfast_secret_key']);
+
+            $tab->view('setting::admin.settings.tabs.steadfast');
         });
     }
 

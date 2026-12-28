@@ -134,3 +134,25 @@ $(function () {
             .removeClass("col-md-offset-2");
     }
 });
+
+$("#steadfast-test").on("click", (e) => {
+    const button = $(e.currentTarget).prop("disabled", true);
+    const result = $("#steadfast-test-result").removeClass("text-red").text("...");
+
+    $.ajax({
+        type: "POST",
+        url: button.data("url"),
+        headers: { "X-CSRF-TOKEN": FleetCart.csrfToken, Accept: "application/json" },
+        data: {
+            steadfast_api_key: $("#steadfast_api_key").val(),
+            steadfast_secret_key: $("#steadfast_secret_key").val(),
+        },
+    })
+        .done(({ message }) => result.text(message))
+        .fail(({ responseJSON }) => {
+            const errors = Object.values(responseJSON?.errors || {}).flat();
+
+            result.addClass("text-red").text(errors[0] || responseJSON?.message || "Error");
+        })
+        .always(() => button.prop("disabled", false));
+});

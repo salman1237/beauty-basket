@@ -13,6 +13,9 @@ abstract class TestCase extends BaseTestCase
         $app = require __DIR__ . '/../bootstrap/app.php';
         $app->make(Kernel::class)->bootstrap();
 
+        // Settings a test saves are rolled back in the database; they must not stay in the site's cache.
+        $app['config']->set('cache.default', 'array');
+
         return $app;
     }
 }

@@ -190,6 +190,10 @@ return [
     'bkash_merchant_number' => 'Merchant Number',
     'bkash_qr_image' => 'Bkash QR Image',
 
+    'steadfast_enabled' => 'Status',
+    'steadfast_api_key' => 'API Key',
+    'steadfast_secret_key' => 'Secret Key',
+
     'inside_dhaka_enabled' => 'Status',
     'translatable.inside_dhaka_label' => 'Label',
     'inside_dhaka_cost' => 'Cost',

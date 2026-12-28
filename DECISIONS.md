@@ -68,3 +68,6 @@ Orders entered by staff do not go through the website checkout: that one is buil
 
 ## D-015 Meta Pixel sends product data only
 The pixel (`Modules\Storefront\MetaPixel`, settings key `meta_pixel_id`) reports product IDs, quantities and prices, never a customer's name, phone, email or address. Meta's automatic collection (`autoConfig`) is off, and the pixel is not loaded on password reset, account and order tracking pages, nor on the page opened straight from a reset link, because the pixel also reports page addresses. "Decline" in the cookie bar turns it off for that visitor. POS orders are not reported.
+
+## D-016 Steadfast through its HTTP API, booked by hand
+The official package needs Laravel 12, so `SteadfastCourier` calls the API directly. Every booking is a real parcel, so staff check the details and press send; nothing is booked automatically or retried. The invoice is `SV-<order id>`, which Steadfast refuses to book twice. A delivered parcel completes the order; a cancelled one only shows its status, because cancelling the order would return the stock before the parcel is back. Keys are entered in the admin settings, never in the repo.

@@ -271,6 +271,15 @@
       "verification": "bash scripts/verify.sh full",
       "state": "passing",
       "evidence": "Pest MetaPixelTest (11); Chromium px.mjs with a stand-in for Meta's script: ViewContent, AddToCart (product page, buy now, quick view, card), InitiateCheckout, Purchase once per order with the order total; admin rejects a non-numeric ID; verify.sh full OK, 0 warnings"
+    },
+    {
+      "id": "F28",
+      "fr": "owner request 2026-12-28",
+      "priority": "P0",
+      "behavior": "Staff can send an order to Steadfast Courier from the order page after checking the details; the tracking code is saved, the parcel status follows by webhook or a refresh button, and a delivered parcel completes the order",
+      "verification": "bash scripts/verify.sh full",
+      "state": "passing",
+      "evidence": "Pest SteadfastCourierTest (14); Chromium sf.mjs and hk.mjs against a stand-in Steadfast server: key test, settings save, COD limit, one booking per order, status refresh, webhook 401/200, order completed, tracking code on /track-order; verify.sh full OK, 0 warnings"
     }
   ]
 }
