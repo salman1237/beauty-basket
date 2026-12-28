@@ -18,3 +18,5 @@ Every failure is a signal of a harness defect: **find the layer, fix it, never f
 
 ## Template
 `| n | date | what failed | layer | root cause | fix | what now prevents it |`
+
+- 2026-12-28 | Environment | A migration called `setting()`; it passed locally but stopped the deploy, because the container migrates with `APP_INSTALLED=false`. Fix: token made in `beauty-basket:brand`, migration repeatable, rule noted in `claude-progress.md`.

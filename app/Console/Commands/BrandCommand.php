@@ -5,6 +5,7 @@ namespace FleetCart\Console\Commands;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Modules\Brand\Entities\Brand;
 use Modules\Category\Entities\Category;
 use Modules\Media\Entities\File;
@@ -49,6 +50,8 @@ class BrandCommand extends Command
             'storefront_favicon' => $favicon->id,
             // Replaces the installer's placeholder only; a number set in the admin is kept.
             'store_phone' => in_array(setting('store_phone'), [null, '', '01700000000'], true) ? self::PHONE : setting('store_phone'),
+            // Steadfast sends this with its parcel updates; made once, shown in the admin settings.
+            'steadfast_webhook_token' => setting('steadfast_webhook_token') ?: Str::random(48),
             'default_timezone' => 'Asia/Dhaka',
             'supported_locales' => ['en', 'bn'],
             ...collect(\Modules\Storefront\BeautyHome::SECTIONS)->mapWithKeys(fn ($section) => ["bb_home_{$section}_enabled" => $this->keep("bb_home_{$section}_enabled", true)])->all(),
