@@ -60,3 +60,10 @@
         'modules/Storefront/Resources/assets/public/js/pages/checkout/create/main.js', 
     ])
 @endpush
+
+@push('globals')
+    @include('storefront::public.partials.meta_pixel_event', [
+        'event' => 'InitiateCheckout',
+        'data' => \Modules\Storefront\MetaPixel::cart($cart),
+    ])
+@endpush

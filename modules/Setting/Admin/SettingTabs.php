@@ -35,6 +35,7 @@ class SettingTabs extends Tabs
             ->add($this->mail())
             ->add($this->newsletter())
             ->add($this->googleRecaptcha())
+            ->add($this->metaPixel())
             ->add($this->customCssJs());
 
         $this->group('social_logins', trans('setting::settings.tabs.group.social_logins'))
@@ -267,6 +268,18 @@ class SettingTabs extends Tabs
             $tab->fields(['google_recaptcha_enabled', 'google_recaptcha_site_key', 'google_recaptcha_secret_key']);
 
             $tab->view('setting::admin.settings.tabs.google_recaptcha');
+        });
+    }
+
+
+    private function metaPixel()
+    {
+        return tap(new Tab('meta_pixel', trans('setting::settings.tabs.meta_pixel')), function (Tab $tab) {
+            $tab->weight(38);
+
+            $tab->fields(['meta_pixel_id']);
+
+            $tab->view('setting::admin.settings.tabs.meta_pixel');
         });
     }
 

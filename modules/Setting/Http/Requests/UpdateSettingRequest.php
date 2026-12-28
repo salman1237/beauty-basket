@@ -81,6 +81,8 @@ class UpdateSettingRequest extends Request
             'google_recaptcha_site_key' => ['required_if:google_recatcha_enabled,1'],
             'google_recaptcha_secret_key' => ['required_if:google_recaptcha_enabled,1'],
 
+            'meta_pixel_id' => 'nullable|digits_between:10,20',
+
             'facebook_login_enabled' => 'required|boolean',
             'facebook_login_app_id' => 'required_if:facebook_login_enabled,1',
             'facebook_login_app_secret' => 'required_if:facebook_login_enabled,1',

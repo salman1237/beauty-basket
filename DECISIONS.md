@@ -65,3 +65,6 @@ The owner chose "Sharik's Vogue" for the whole store, cosmetics included. The lo
 
 ## D-014 POS orders use their own service
 Orders entered by staff do not go through the website checkout: that one is built on the visitor's session cart, so an admin's own cart would get mixed in. `PosOrderService` reads prices from the catalogue, locks the rows and refuses to sell more than the tracked stock. The orders share the `orders` table, so status changes, invoices, reports and stock returns on cancellation work unchanged.
+
+## D-015 Meta Pixel sends product data only
+The pixel (`Modules\Storefront\MetaPixel`, settings key `meta_pixel_id`) reports product IDs, quantities and prices, never a customer's name, phone, email or address. Meta's automatic collection (`autoConfig`) is off, and the pixel is not loaded on password reset, account and order tracking pages, nor on the page opened straight from a reset link, because the pixel also reports page addresses. "Decline" in the cookie bar turns it off for that visitor. POS orders are not reported.

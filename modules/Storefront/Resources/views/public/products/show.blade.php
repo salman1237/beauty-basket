@@ -172,3 +172,10 @@
         'modules/Storefront/Resources/assets/public/js/vendors/flatpickr.js'
     ])
 @endpush
+
+@push('globals')
+    @include('storefront::public.partials.meta_pixel_event', [
+        'event' => 'ViewContent',
+        'data' => \Modules\Storefront\MetaPixel::product($product),
+    ])
+@endpush

@@ -262,6 +262,15 @@
       "verification": "bash scripts/verify.sh full",
       "state": "passing",
       "evidence": "Pest PosOrderTest (6): price, stock, variants, no overselling, cancel restores stock, address rules; Chromium pos.mjs and zone.mjs: POS order saved from search to invoice, settings change kept after beauty-basket:brand, checkout charges by district even when the browser sends the other method"
+    },
+    {
+      "id": "F27",
+      "fr": "owner request 2026-12-28",
+      "priority": "P0",
+      "behavior": "With a Meta Pixel ID saved in admin > Settings > Meta Pixel, the storefront reports page views, product views, add to cart, checkout start and placed orders; without an ID, on private pages or after 'Decline' in the cookie bar nothing is sent",
+      "verification": "bash scripts/verify.sh full",
+      "state": "passing",
+      "evidence": "Pest MetaPixelTest (11); Chromium px.mjs with a stand-in for Meta's script: ViewContent, AddToCart (product page, buy now, quick view, card), InitiateCheckout, Purchase once per order with the order total; admin rejects a non-numeric ID; verify.sh full OK, 0 warnings"
     }
   ]
 }

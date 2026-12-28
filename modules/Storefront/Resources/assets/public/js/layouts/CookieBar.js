@@ -10,6 +10,12 @@ Alpine.data("CookieBar", () => ({
     decline() {
         this.show = false;
 
+        try {
+            localStorage.setItem("bb-tracking", "off");
+        } catch (e) {}
+
+        window.fbq?.("consent", "revoke");
+
         axios.delete(route("storefront.cookie_bar.destroy"));
     },
 

@@ -77,6 +77,8 @@ return [
     'google_recaptcha_site_key' => 'Site Key',
     'google_recaptcha_secret_key' => 'Secret Key',
 
+    'meta_pixel_id' => 'Pixel ID',
+
     'custom_header_assets' => 'Header',
     'custom_footer_assets' => 'Footer',
 

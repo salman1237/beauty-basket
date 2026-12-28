@@ -42,6 +42,8 @@
 
         @stack('styles')
 
+        @include('storefront::public.partials.meta_pixel')
+
         {!! setting('custom_header_assets') !!}
 
         <script>

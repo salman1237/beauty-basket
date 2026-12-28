@@ -702,7 +702,10 @@ Alpine.data("ProductShow", ({ product, variant, reviewCount, avgRating }) => ({
                 ...(this.hasAnyVariant && { variant_id: this.item.id }),
             })
             .then(() => {
-                window.location.href = route("checkout.create");
+                // Give the Meta Pixel a moment to send AddToCart before the page changes.
+                setTimeout(() => {
+                    window.location.href = route("checkout.create");
+                }, window.fbq ? 300 : 0);
             })
             .catch(({ response }) => {
                 if (response.status === 422) {

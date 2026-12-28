@@ -23,3 +23,11 @@
         'modules/Storefront/Resources/assets/public/sass/pages/checkout/complete/main.scss',
     ])
 @endpush
+
+@push('globals')
+    @include('storefront::public.partials.meta_pixel_event', [
+        'event' => 'Purchase',
+        'data' => \Modules\Storefront\MetaPixel::order($order),
+        'eventId' => 'order-' . $order->id,
+    ])
+@endpush
