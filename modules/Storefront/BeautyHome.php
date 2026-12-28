@@ -22,7 +22,8 @@ class BeautyHome
 
     public static function enabled(string $section): bool
     {
-        return (bool) setting("bb_home_{$section}_enabled", true);
+        // Not setting($key, true): that turns a section the admin switched off back on.
+        return (bool) (setting()->all()["bb_home_{$section}_enabled"] ?? true);
     }
 
 
@@ -61,7 +62,7 @@ class BeautyHome
     }
 
 
-    public static function brands(int $limit = 12): Collection
+    public static function brands(int $limit = 50): Collection
     {
         return Brand::with('files')->limit($limit)->get();
     }

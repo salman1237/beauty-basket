@@ -203,8 +203,8 @@ layer_full() {
   http_check "/categories/hair-care/products" 200 "listing-seo-text"
   http_check "/categories/hair-care/products" 200 "FAQPage"
   http_check "/brands/matrix/products" 200 "listing-faq"
-  # F13: home sections in order
-  for sec in home-slider bb-brand-tiles bb-new-arrivals bb-best-sellers bb-category-circles bb-popular-brands bb-derm bb-promo-tiles; do
+  # F13: home sections (brand tiles, dermatologist and promo tiles are switched off in the admin by the owner, 2026-12-29)
+  for sec in home-slider bb-category-circles bb-new-arrivals bb-best-sellers bb-popular-brands bb-brand-marquee; do
     http_check "/" 200 "$sec"
   done
   # F14: order tracking page

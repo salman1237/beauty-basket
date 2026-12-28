@@ -7,20 +7,23 @@
                 <a href="{{ route('brands.index') }}">{{ trans('storefront::beauty.view_all') }}</a>
             </div>
 
-            <div class="bb-brand-cards">
-                @foreach ($brands as $brand)
-                    <a href="{{ $brand->url() }}" class="bb-brand-card">
-                        @if ($brand->logo->exists)
-                            <img src="{{ $brand->logo->path }}" alt="{{ $brand->name }}" loading="lazy">
-                        @endif
+            {{-- One row that moves from left to right. The list is there twice so that it loops without a gap. --}}
+            <div class="bb-brand-marquee" style="--bb-marquee-time: {{ max(20, $brands->count() * 4) }}s">
+                <div class="bb-brand-track">
+                    @foreach ([false, true] as $isCopy)
+                        <div class="bb-brand-set" @if ($isCopy) aria-hidden="true" @endif>
+                            @foreach ($brands as $brand)
+                                <a href="{{ $brand->url() }}" class="bb-brand-card" @if ($isCopy) tabindex="-1" @endif>
+                                    @if ($brand->logo->exists)
+                                        <img src="{{ $brand->logo->path }}" alt="" loading="lazy">
+                                    @endif
 
-                        <strong>{{ $brand->name }}</strong>
-
-                        @if (filled($brand->tagline))
-                            <small>{{ $brand->tagline }}</small>
-                        @endif
-                    </a>
-                @endforeach
+                                    <strong>{{ $brand->name }}</strong>
+                                </a>
+                            @endforeach
+                        </div>
+                    @endforeach
+                </div>
             </div>
         </div>
     </section>

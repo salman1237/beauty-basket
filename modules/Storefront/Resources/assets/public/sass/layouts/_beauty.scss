@@ -797,34 +797,82 @@
     margin-bottom: 16px;
 }
 
-.bb-brand-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 12px;
+.bb-brand-marquee {
+    overflow: hidden;
+    padding-block: 2px; // keeps the card borders from being cut off
 
-    @media (max-width: 575px) {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .bb-brand-track {
+        display: flex;
+        width: max-content;
+        direction: ltr;
+
+        @media (prefers-reduced-motion: no-preference) {
+            animation: bb-brand-marquee var(--bb-marquee-time, 60s) linear infinite;
+        }
+    }
+
+    // Stop while someone is about to choose a brand.
+    &:hover .bb-brand-track,
+    &:focus-within .bb-brand-track {
+        animation-play-state: paused;
+    }
+
+    .bb-brand-set {
+        display: flex;
+        flex-shrink: 0;
     }
 
     .bb-brand-card {
         display: flex;
         flex-direction: column;
-        gap: 4px;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 180px;
+        margin-inline-end: 12px; // not `gap`: both halves must be equally wide for the loop
         padding: 16px;
         border: 1px solid #eee;
         border-radius: 12px;
         color: inherit;
+        text-align: center;
 
         img {
-            max-height: 48px;
-            max-width: 140px;
+            height: 76px;
+            max-width: 100%;
             object-fit: contain;
-            object-position: left;
         }
 
-        small {
-            opacity: 0.7;
+        strong {
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
+
+        @media (max-width: 575px) {
+            width: 140px;
+            padding: 12px;
+            font-size: 13px;
+        }
+    }
+
+    // No movement for visitors who asked for less motion: one row to swipe instead.
+    @media (prefers-reduced-motion: reduce) {
+        overflow-x: auto;
+
+        .bb-brand-set[aria-hidden] {
+            display: none;
+        }
+    }
+}
+
+@keyframes bb-brand-marquee {
+    from {
+        transform: translateX(-50%);
+    }
+
+    to {
+        transform: translateX(0);
     }
 }
 
