@@ -15,8 +15,7 @@ Every failure is a signal of a harness defect: **find the layer, fix it, never f
 | 9 | 2026-12-21 | The hook's `.env` guard also matches any command whose text merely mentions `env.local.sh` or `.env` (e.g. a heredoc that writes `.gitignore`) | Feedback | the guard is a text heuristic, not a parser: it prefers false positives to leaking secrets | Use the Write/Edit tools for file content instead of shell heredocs | Rule in `docs/Rules.md`: write files with the file tools, not heredocs |
 | 10 | 2026-12-21 | `verify.sh` failed on FleetCart's own `dump()`/`console.log` calls | Feedback | with no baseline commit every upstream file counts as "changed"; the debug check scanned whole files | Check only **added lines** vs `HEAD` (and untracked files); skip with a warning before the first commit | First run of the check on the real tree (this is why checks are run before being trusted) |
 | 11 | 2026-12-21 | Full smoke test failed: unknown URL returned 200 | Feedback (a genuine **product** defect found by a check) | storefront renders its 404 view with status 200 (soft-404) | Did not weaken the check. Registered ticket H7; the check warns until H7 is `passing`, then enforces itself | `verify.sh` + `feature_list.json` H7 |
+| 12 | 2026-12-28 | Deploy stopped: a migration that passed locally failed on the server | Environment | the container migrates with `APP_INSTALLED=false`, where `setting()` does not exist | token made in `beauty-basket:brand`, migration repeatable | rule in `claude-progress.md`: try new migrations with `APP_INSTALLED=false php artisan migrate` |
 
 ## Template
 `| n | date | what failed | layer | root cause | fix | what now prevents it |`
-
-- 2026-12-28 | Environment | A migration called `setting()`; it passed locally but stopped the deploy, because the container migrates with `APP_INSTALLED=false`. Fix: token made in `beauty-basket:brand`, migration repeatable, rule noted in `claude-progress.md`.
