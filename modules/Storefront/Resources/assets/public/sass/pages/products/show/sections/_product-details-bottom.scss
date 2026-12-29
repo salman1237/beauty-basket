@@ -50,6 +50,26 @@
         z-index: 1;
     }
 
+    // Nothing below the tabs (no related products): keep the last line of the
+    // open tab clear of the trust badges strip.
+    &:last-child {
+        padding-bottom: 45px;
+    }
+
+    // Description, reviews and specification bring their own top spacing.
+    .tab-pane.custom-page-content:not(.description) {
+        padding-top: 46px;
+
+        > .content {
+            line-height: 24px;
+            color: var(--color-gray);
+        }
+
+        > .btn {
+            margin-top: 16px;
+        }
+    }
+
     .description {
         .content {
             height: auto;
@@ -100,6 +120,10 @@
             &.show {
                 opacity: 1;
                 visibility: visible;
+            }
+
+            &:not(.show) {
+                display: none;
             }
         }
     }
@@ -197,7 +221,13 @@
         }
 
         .product-details-tab {
-            margin-bottom: -15px;
+            &:last-child {
+                padding-bottom: 35px;
+            }
+
+            .tab-pane.custom-page-content:not(.description) {
+                padding-top: 25px;
+            }
         }
     }
 }
