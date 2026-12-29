@@ -5,5 +5,7 @@
         @foreach ($sections as $section)
             {{ Form::checkbox("bb_home_{$section}_enabled", trans("storefront::beauty.section_{$section}"), trans('storefront::beauty.admin_show_section'), $errors, $settings) }}
         @endforeach
+
+        {{ Form::select('bb_home_categories', trans('storefront::beauty.admin_home_categories'), $errors, $categoryChoices, setting(), ['class' => 'selectize prevent-creation', 'multiple' => true, 'help' => trans('storefront::beauty.admin_home_categories_help')]) }}
     </div>
 </div>

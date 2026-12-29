@@ -279,6 +279,7 @@ class StorefrontTabs extends Tabs
             $tab->weight(1);
             $tab->view('storefront::admin.storefront.tabs.beauty_home', [
                 'sections' => \Modules\Storefront\BeautyHome::SECTIONS,
+                'categoryChoices' => \Modules\Storefront\BeautyHome::categoryChoices(),
             ]);
         });
     }

@@ -733,33 +733,38 @@
     }
 }
 
-.bb-circles {
+.bb-category-tiles {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 24px;
+    gap: 20px;
     margin: 0;
 
-    a {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 8px;
-        width: 110px;
-        color: inherit;
-        font-size: 13px;
-        font-weight: 600;
-        text-align: center;
+    li {
+        width: 140px;
     }
 
-    .bb-circle {
+    a {
+        display: block;
+        color: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        text-align: center;
+
+        &:hover {
+            color: var(--color-primary);
+        }
+    }
+
+    .bb-category-photo {
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 88px;
-        height: 88px;
+        aspect-ratio: 1;
+        margin-bottom: 8px;
         overflow: hidden;
-        border-radius: 50%;
+        border: 1px solid var(--color-primary-alpha-15); // keeps photos on white looking square
+        border-radius: 10px;
         background: var(--color-primary-alpha-15);
         color: var(--color-primary);
         font-size: 28px;
@@ -774,21 +779,14 @@
 
     // Four per row on phones, with a short last row centred.
     @media (max-width: 575px) {
-        gap: 16px 8px;
+        gap: 14px 10px;
 
         li {
-            width: calc((100% - 24px) / 4);
+            width: calc((100% - 30px) / 4);
         }
 
         a {
-            width: 100%;
             font-size: 12px;
-        }
-
-        .bb-circle {
-            width: 72px;
-            height: 72px;
-            border: 1px solid var(--color-primary-alpha-15); // keeps photos on white looking round
         }
     }
 }

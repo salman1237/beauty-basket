@@ -206,38 +206,21 @@
     }
 }
 
+// Phones: always 12:5, so a 1920x800 slide is shown whole on every phone.
 @media screen and (max-width: 767px) {
     .home-section-inner {
-        .home-banner-wrap,
         .home-slider-wrap {
-            height: 400px;
+            height: auto;
         }
-    }
-}
 
-@media screen and (max-width: 576px) {
-    .home-section-inner {
-        .home-banner-wrap,
-        .home-slider-wrap {
-            height: 350px;
+        .home-slider {
+            height: auto;
+            aspect-ratio: 12 / 5;
         }
-    }
-}
 
-@media screen and (max-width: 450px) {
-    .home-section-inner {
-        .home-banner-wrap,
-        .home-slider-wrap {
-            height: 300px;
-        }
-    }
-}
-
-@media screen and (max-width: 400px) {
-    .home-section-inner {
-        .home-banner-wrap,
-        .home-slider-wrap {
-            height: 250px;
+        .home-slider-wrap .swiper-pagination {
+            padding-right: 14px;
+            padding-bottom: 12px;
         }
     }
 }

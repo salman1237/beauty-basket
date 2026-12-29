@@ -15,8 +15,8 @@ class BeautyHome
 {
     /** Render order. Each key has an admin toggle `bb_home_{key}_enabled` (on unless switched off). */
     public const SECTIONS = [
-        'hero', 'category_circles', 'brand_tiles', 'new_arrivals', 'best_sellers',
-        'best_offer', 'popular_brands', 'dermatologist', 'promo_tiles',
+        'hero', 'popular_brands', 'category_circles', 'brand_tiles', 'new_arrivals',
+        'best_sellers', 'best_offer', 'dermatologist', 'promo_tiles',
     ];
 
 
@@ -56,9 +56,38 @@ class BeautyHome
     }
 
 
-    public static function categoryCircles(int $limit = 10): Collection
+    /** Categories picked in the admin, in that order; the main categories when none are picked. */
+    public static function shopCategories(int $limit = 10): Collection
     {
+        $ids = self::pickedCategoryIds();
+
+        if ($ids) {
+            $picked = Category::with('files')->whereIn('id', $ids)->get()
+                ->sortBy(fn ($category) => array_search($category->id, $ids))->values();
+
+            if ($picked->isNotEmpty()) {
+                return $picked;
+            }
+        }
+
         return Category::with('files')->whereNull('parent_id')->orderBy('position')->limit($limit)->get();
+    }
+
+
+    /** @return int[] */
+    public static function pickedCategoryIds(): array
+    {
+        return array_values(array_filter(array_map('intval', (array) setting('bb_home_categories'))));
+    }
+
+
+    /** Admin list of all categories, the picked ones first and in their saved order (the select box keeps that order). */
+    public static function categoryChoices(): array
+    {
+        $all = collect(Category::treeList())->all();
+        $picked = array_intersect_key(array_replace(array_flip(self::pickedCategoryIds()), $all), $all, array_flip(self::pickedCategoryIds()));
+
+        return $picked + $all;
     }
 
 

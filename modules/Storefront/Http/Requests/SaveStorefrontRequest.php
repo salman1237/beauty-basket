@@ -13,6 +13,7 @@ class SaveStorefrontRequest extends Request
      * @var array
      */
     private $shouldCheck = [
+        'bb_home_categories',
         'storefront_footer_tags',
         'storefront_featured_categories_section_category_1_products',
         'storefront_featured_categories_section_category_2_products',
