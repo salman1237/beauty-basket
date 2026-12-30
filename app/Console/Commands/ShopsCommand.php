@@ -5,9 +5,12 @@ namespace FleetCart\Console\Commands;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Modules\Category\Entities\Category;
+use Modules\Media\Entities\File;
 use Modules\Menu\Entities\Menu;
 use Modules\Menu\Entities\MenuItem;
+use Modules\Slider\Entities\Slider;
 
 /**
  * Puts every category under one of the owner's two shops: Sharik's Vogue (footwear) and Beauty Basket (the rest).
@@ -16,7 +19,7 @@ use Modules\Menu\Entities\MenuItem;
  */
 class ShopsCommand extends Command
 {
-    protected $signature = 'beauty-basket:shops';
+    protected $signature = 'beauty-basket:shops {--slider : Also show the two-shop slider on the home page; the slider it replaces is kept}';
 
     protected $description = "Group the categories under Sharik's Vogue and Beauty Basket, with a header menu for the two.";
 
@@ -45,6 +48,10 @@ class ShopsCommand extends Command
 
             Cache::tags('categories')->flush();
             $this->headerMenu($shops);
+
+            if ($this->option('slider')) {
+                $this->slider(array_keys($shops));
+            }
         });
 
         Cache::flush();
@@ -98,6 +105,44 @@ class ShopsCommand extends Command
         $this->menuItems($menu->id, MenuItem::withoutGlobalScopes()->where('menu_id', $menu->id)->value('id'), $shops);
 
         setting(['storefront_primary_menu' => $menu->id]);
+    }
+
+
+    /** One slide per shop (resources/branding/slide-{shop}.jpg, 1920x800), each a link to that shop. */
+    private function slider(array $shops): void
+    {
+        $files = array_map(fn ($shop) => $this->slideFile("branding/slide-{$shop}.jpg")->id, $shops);
+        $sliderId = DB::table('slider_slides')->join('slider_slide_translations as t', 't.slider_slide_id', '=', 'slider_slides.id')
+            ->whereIn('t.file_id', $files)->value('slider_id');
+
+        if (! $sliderId) {
+            $slider = Slider::create(['speed' => 1000, 'autoplay' => true, 'autoplay_speed' => 5000, 'fade' => false, 'dots' => true, 'arrows' => true,
+                'en' => ['name' => "Sharik's Vogue and Beauty Basket"], 'bn' => ['name' => "শারিক'স ভোগ ও বিউটি বাস্কেট"]]);
+
+            foreach ($shops as $position => $shop) {
+                $translation = ['file_id' => $files[$position], 'caption_1' => null, 'caption_2' => null, 'call_to_action_text' => null, 'direction' => 'left'];
+                $slider->slides()->create([
+                    'call_to_action_url' => "/categories/{$shop}/products", 'open_in_new_window' => false, 'position' => $position,
+                    'options' => array_fill_keys(['caption_1', 'caption_2', 'call_to_action'], ['delay' => null, 'effect' => 'fadeInRight']),
+                    'en' => $translation, 'bn' => $translation,
+                ]);
+            }
+
+            $sliderId = $slider->id;
+        }
+
+        setting(['storefront_slider' => $sliderId]);
+    }
+
+
+    private function slideFile(string $path): File
+    {
+        $contents = file_get_contents(resource_path($path));
+        Storage::disk('public')->put($path, $contents);
+
+        return File::updateOrCreate(['disk' => 'public', 'path' => $path], [
+            'user_id' => 1, 'filename' => basename($path), 'extension' => 'jpg', 'mime' => 'image/jpeg', 'size' => strlen($contents),
+        ]);
     }
 
 

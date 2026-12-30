@@ -13,10 +13,10 @@ use Modules\Product\Filters\QueryStringFilter;
 uses(Tests\TestCase::class);
 
 /** Each real run is a process of its own, so the settings are read again. */
-function runShops(): void
+function runShops(array $options = []): void
 {
     app()->forgetInstance('setting');
-    expect(Illuminate\Support\Facades\Artisan::call('beauty-basket:shops'))->toBe(0);
+    expect(Illuminate\Support\Facades\Artisan::call('beauty-basket:shops', $options))->toBe(0);
     app()->forgetInstance('setting');
 }
 
@@ -72,4 +72,17 @@ it('lists a product in its shop when only the lowest category is ticked', functi
 
 it('finds nothing for an unknown category', function () {
     expect(Category::idsWithin('no-such-category'))->toBe([])->and(Category::idsWithin(null))->toBe([]);
+});
+
+it('shows one slide per shop, linked to it, and keeps the slider it replaces', function () {
+    $before = DB::table('sliders')->pluck('id')->all();
+
+    runShops(['--slider' => true]);
+    $slider = setting()->all()['storefront_slider'];
+    runShops(['--slider' => true]);
+
+    expect(setting()->all()['storefront_slider'])->toBe($slider)
+        ->and(DB::table('slider_slides')->where('slider_id', $slider)->orderBy('position')->pluck('call_to_action_url')->all())
+        ->toBe(['/categories/shariks-vogue/products', '/categories/beauty-basket/products'])
+        ->and(DB::table('sliders')->whereIn('id', $before)->count())->toBe(count($before));
 });
