@@ -8,6 +8,7 @@ return [
     'unit_label' => 'Unit / Size Label (e.g. 50 ml)',
     'country_of_origin' => 'Country of Origin',
     'barcode' => 'Barcode',
+    'show_size_chart' => 'Size Chart',
     'expiry_note' => 'Expiry Note',
     'ingredients' => 'Ingredients',
     'how_to_use' => 'How to Use',

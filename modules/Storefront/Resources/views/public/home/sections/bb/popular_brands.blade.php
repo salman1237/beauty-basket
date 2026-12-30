@@ -15,10 +15,10 @@
                             @foreach ($brands as $brand)
                                 <a href="{{ $brand->url() }}" class="bb-brand-card" @if ($isCopy) tabindex="-1" @endif>
                                     @if ($brand->logo->exists)
-                                        <img src="{{ $brand->logo->path }}" alt="" loading="lazy">
+                                        <img src="{{ $brand->logo->path }}" alt="{{ $brand->name }}" loading="lazy">
+                                    @else
+                                        <strong>{{ $brand->name }}</strong>
                                     @endif
-
-                                    <strong>{{ $brand->name }}</strong>
                                 </a>
                             @endforeach
                         </div>

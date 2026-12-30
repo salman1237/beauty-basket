@@ -10,7 +10,7 @@
             </div>
 
             <div class="col-lg-18">
-                @if ($variation->type === 'text' && in_array(mb_strtolower($variation->name), \Modules\Product\Filters\Facets::SIZE_NAMES, true))
+                @if ($sizeChart && \Modules\Storefront\SizeChart::isSize($variation))
                     <button type="button" class="size-chart-link" data-bs-toggle="modal" data-bs-target="#size-chart-modal">
                         <i class="las la-ruler"></i> {{ trans('storefront::beauty.size_chart') }}
                     </button>

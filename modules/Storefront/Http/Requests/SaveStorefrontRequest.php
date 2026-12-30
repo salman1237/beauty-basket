@@ -3,6 +3,7 @@
 namespace Modules\Storefront\Http\Requests;
 
 use Modules\Core\Http\Requests\Request;
+use Modules\Storefront\SizeChart;
 
 class SaveStorefrontRequest extends Request
 {
@@ -53,6 +54,10 @@ class SaveStorefrontRequest extends Request
             if (!$this->has($attribute)) {
                 $this->merge([$attribute => null]);
             }
+        }
+
+        if ($this->has('bb_size_chart')) {
+            $this->merge(['bb_size_chart' => SizeChart::fromForm($this->input('bb_size_chart'))]);
         }
 
         return $this->all();

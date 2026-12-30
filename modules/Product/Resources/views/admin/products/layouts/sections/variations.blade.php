@@ -276,6 +276,26 @@
                 </div>
             </draggable>
 
+            {{-- Only shoes have the chart, so the choice appears once a Footwear category is ticked. --}}
+            <div
+                class="form-group"
+                v-if="{{ json_encode(\Modules\Storefront\SizeChart::categoryIds()) }}.some((id) => (form.categories || []).map(Number).includes(id))"
+            >
+                <label for="show-size-chart" class="col-sm-12 control-label text-left">
+                    {{ trans('product::attributes.show_size_chart') }}
+                </label>
+
+                <div class="col-sm-12">
+                    <div class="switch">
+                        <input type="checkbox" name="show_size_chart" id="show-size-chart" v-model="form.show_size_chart">
+
+                        <label for="show-size-chart">{{ trans('storefront::beauty.admin_show_size_chart') }}</label>
+                    </div>
+
+                    <span class="help-block">{{ trans('storefront::beauty.admin_show_size_chart_help') }}</span>
+                </div>
+            </div>
+
             <div class="accordion-box-footer">
                 <button type="button" class="btn btn-default" @click="addVariation">
                     {{ trans('product::products.variations.add_variation') }}

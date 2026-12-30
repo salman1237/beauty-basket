@@ -102,3 +102,17 @@ $(function () {
             .removeClass("col-md-offset-2");
     }
 });
+
+// Size chart editor (Product Page tab). The last row stays, as the pattern for new ones.
+$("#size-chart-add").on("click", () => {
+    const row = $("#size-chart-editor tbody tr").last().clone();
+
+    row.find("input").val("");
+    row.appendTo("#size-chart-editor tbody").find("input").first().trigger("focus");
+});
+
+$("#size-chart-editor").on("click", ".size-chart-delete", (e) => {
+    const row = $(e.currentTarget).closest("tr");
+
+    row.siblings().length ? row.remove() : row.find("input").val("");
+});

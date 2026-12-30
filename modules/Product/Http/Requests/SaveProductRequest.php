@@ -67,6 +67,7 @@ class SaveProductRequest extends Request
                 'new_from' => 'nullable|date',
                 'new_to' => 'nullable|date',
                 'is_virtual' => 'required|boolean',
+                'show_size_chart' => 'sometimes|boolean',
                 'is_active' => 'required|boolean',
             ],
             $this->getInventoryRules()

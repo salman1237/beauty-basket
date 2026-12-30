@@ -18,6 +18,7 @@ new Vue({
             is_active: true,
             media: [],
             is_virtual: false,
+            show_size_chart: true,
             manage_stock: 0,
             in_stock: 1,
             special_price_type: "fixed",

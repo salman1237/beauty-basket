@@ -74,6 +74,7 @@ class Product extends Model implements Sitemapable
         'qty',
         'in_stock',
         'is_virtual',
+        'show_size_chart',
         'is_active',
         'new_from',
         'new_to',
@@ -86,6 +87,7 @@ class Product extends Model implements Sitemapable
      */
     protected $casts = [
         'is_virtual' => 'boolean',
+        'show_size_chart' => 'boolean',
         'is_active' => 'boolean',
         'special_price_start' => 'datetime',
         'special_price_end' => 'datetime',

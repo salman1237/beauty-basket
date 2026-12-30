@@ -1,4 +1,4 @@
-@if ($product->variations->contains(fn ($v) => $v->type === 'text' && in_array(mb_strtolower($v->name), \Modules\Product\Filters\Facets::SIZE_NAMES, true)))
+@if ($sizeChart)
     <div class="modal fade size-chart-modal" id="size-chart-modal" tabindex="-1" aria-labelledby="size-chart-title" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content">
@@ -22,8 +22,12 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach (config('size_chart.shoes') as $eu => [$uk, $us, $cm])
-                                <tr><td>{{ $eu }}</td><td>{{ $uk }}</td><td>{{ $us }}</td><td>{{ $cm }}</td></tr>
+                            @foreach ($sizeChart as $row)
+                                <tr>
+                                    @foreach (\Modules\Storefront\SizeChart::COLUMNS as $column)
+                                        <td>{{ $row[$column] !== '' ? $row[$column] : '-' }}</td>
+                                    @endforeach
+                                </tr>
                             @endforeach
                         </tbody>
                     </table>

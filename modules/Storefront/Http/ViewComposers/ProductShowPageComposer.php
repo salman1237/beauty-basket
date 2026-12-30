@@ -6,6 +6,7 @@ use Illuminate\View\View;
 use Spatie\SchemaOrg\Schema;
 use Modules\Storefront\Banner;
 use Modules\Storefront\Feature;
+use Modules\Storefront\SizeChart;
 use Illuminate\Support\Collection;
 use Modules\Product\Entities\Product;
 use Modules\Category\Entities\Category;
@@ -26,6 +27,7 @@ class ProductShowPageComposer
 
         $view->with([
             'features' => Feature::all(),
+            'sizeChart' => SizeChart::isShownFor($product) ? SizeChart::rows() : [],
             'banner' => Banner::getProductPageBanner(),
             'productSchemaMarkup' => $this->schemaMarkup($product),
             'faqSchemaMarkup' => $this->faqSchemaMarkup($product),

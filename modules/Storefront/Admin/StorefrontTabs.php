@@ -6,6 +6,7 @@ use Modules\Admin\Ui\Tab;
 use Modules\Admin\Ui\Tabs;
 use Modules\Tag\Entities\Tag;
 use Modules\Storefront\Banner;
+use Modules\Storefront\SizeChart;
 use Modules\Menu\Entities\Menu;
 use Modules\Page\Entities\Page;
 use Modules\Media\Entities\File;
@@ -190,6 +191,7 @@ class StorefrontTabs extends Tabs
             $tab->weight(22);
             $tab->view('storefront::admin.storefront.tabs.product_page', [
                 'banner' => Banner::getProductPageBanner(),
+                'sizeChart' => SizeChart::rows(),
             ]);
         });
     }

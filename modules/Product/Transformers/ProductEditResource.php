@@ -62,6 +62,7 @@ class ProductEditResource extends JsonResource
             ],
             'downloads' => $this->filterFiles('downloads')->get()->map->only('id', 'filename'),
             'is_virtual' => $this->is_virtual,
+            'show_size_chart' => $this->show_size_chart,
             'is_active' => $this->is_active,
         ];
     }
