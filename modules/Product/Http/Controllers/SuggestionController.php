@@ -4,6 +4,7 @@ namespace Modules\Product\Http\Controllers;
 
 use Closure;
 use Modules\Product\Entities\Product;
+use Modules\Category\Entities\Category;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Modules\Product\Http\Response\SuggestionsResponse;
@@ -67,7 +68,7 @@ class SuggestionController
     {
         return function (Builder $query) {
             $query->whereHas('categories', function ($categoryQuery) {
-                $categoryQuery->where('slug', request('category'));
+                $categoryQuery->whereIn('categories.id', Category::idsWithin(request('category')));
             });
         };
     }

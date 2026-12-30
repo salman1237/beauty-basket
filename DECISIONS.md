@@ -71,3 +71,6 @@ The pixel (`Modules\Storefront\MetaPixel`, settings key `meta_pixel_id`) reports
 
 ## D-016 Steadfast through its HTTP API, booked by hand
 The official package needs Laravel 12, so `SteadfastCourier` calls the API directly. Every booking is a real parcel, so staff check the details and press send; nothing is booked automatically or retried. The invoice is `SV-<order id>`, which Steadfast refuses to book twice. A delivered parcel completes the order; a cancelled one only shows its status, because cancelling the order would return the stock before the parcel is back. Keys are entered in the admin settings, never in the repo.
+
+## D-017 Categories list what is below them
+With two shops above the old main categories, products would have needed a link to every level. Instead a category page, the search box, the counts and the breadcrumb work out the levels from the tree (`Category::idsWithin()`, `Category::ancestorIds()`). A product only needs its own category, and moving a category in the admin moves its products with it.

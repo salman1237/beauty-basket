@@ -8,6 +8,7 @@ use Modules\Storefront\Banner;
 use Modules\Storefront\Feature;
 use Illuminate\Support\Collection;
 use Modules\Product\Entities\Product;
+use Modules\Category\Entities\Category;
 use Spatie\SchemaOrg\ItemAvailability;
 
 class ProductShowPageComposer
@@ -28,7 +29,7 @@ class ProductShowPageComposer
             'banner' => Banner::getProductPageBanner(),
             'productSchemaMarkup' => $this->schemaMarkup($product),
             'faqSchemaMarkup' => $this->faqSchemaMarkup($product),
-            'categoryBreadcrumb' => $this->getCategoryBreadCrumb($product->categories->nest()),
+            'categoryBreadcrumb' => $this->getCategoryBreadCrumb($this->withParents($product->categories)->nest()),
         ]);
     }
 
@@ -84,6 +85,16 @@ class ProductShowPageComposer
             ->priceCurrency(currency())
             ->availability($product->isInStock() ? ItemAvailability::InStock : ItemAvailability::OutOfStock)
             ->url($product->url());
+    }
+
+
+    /** Products are linked to their own category only; the breadcrumb starts at the main category. */
+    private function withParents(Collection $categories): Collection
+    {
+        $ancestors = Category::ancestorIds();
+        $ids = collect($categories->modelKeys())->flatMap(fn ($id) => [$id, ...($ancestors[$id] ?? [])])->unique();
+
+        return Category::whereIn('id', $ids)->orderBy('position')->get();
     }
 
 

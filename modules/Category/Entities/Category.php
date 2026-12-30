@@ -94,6 +94,46 @@ class Category extends Model implements Sitemapable
     }
 
 
+    /**
+     * The category and everything below it: a parent category lists the products of its subcategories.
+     *
+     * @return int[]
+     */
+    public static function idsWithin(?string $slug): array
+    {
+        $ids = static::where('slug', $slug)->pluck('id')->all();
+
+        for ($level = $ids; $level; $ids = array_merge($ids, $level)) {
+            $level = static::whereIn('parent_id', $level)->whereNotIn('id', $ids)->pluck('id')->all();
+        }
+
+        return $ids;
+    }
+
+
+    /**
+     * Parents of every category, up to its main category.
+     *
+     * @return array<int, int[]> category id => ids of its parents
+     */
+    public static function ancestorIds(): array
+    {
+        $parents = static::toBase()->pluck('parent_id', 'categories.id')->all();
+        $ancestors = [];
+
+        foreach ($parents as $id => $parent) {
+            $ancestors[$id] = [];
+
+            while ($parent && array_key_exists($parent, $parents) && ! in_array($parent, $ancestors[$id], true)) {
+                $ancestors[$id][] = $parent;
+                $parent = $parents[$parent];
+            }
+        }
+
+        return $ancestors;
+    }
+
+
     public static function searchable()
     {
         return Cache::tags('categories')

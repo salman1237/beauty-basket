@@ -64,8 +64,14 @@ class Facets
             return [];
         }
 
-        $counts = DB::table('product_categories')->whereIn('product_id', $ids)
-            ->select('category_id', DB::raw('COUNT(DISTINCT product_id) as total'))->groupBy('category_id')->pluck('total', 'category_id');
+        // A product counts for its own categories and for every category above them, once each.
+        $ancestors = Category::ancestorIds();
+        $counts = DB::table('product_categories')->whereIn('product_id', $ids)->get(['product_id', 'category_id'])
+            ->flatMap(fn ($row) => array_map(
+                fn ($id) => ['category' => $id, 'product' => $row->product_id],
+                [$row->category_id, ...($ancestors[$row->category_id] ?? [])]
+            ))
+            ->groupBy('category')->map(fn ($rows) => $rows->pluck('product')->unique()->count());
 
         return Category::whereIn('id', $counts->keys())->get()
             ->map(fn (Category $c) => ['id' => $c->id, 'name' => $c->name, 'slug' => $c->slug, 'parent_id' => $c->parent_id, 'count' => (int) $counts[$c->id]])

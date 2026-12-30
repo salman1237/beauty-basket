@@ -5,6 +5,7 @@ namespace Modules\Product\Filters;
 use Modules\Support\Money;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Query\JoinClause;
+use Modules\Category\Entities\Category;
 use Modules\Attribute\Entities\Attribute;
 use Modules\Attribute\Entities\AttributeValue;
 use Modules\Variation\Entities\VariationValue;
@@ -189,7 +190,7 @@ class QueryStringFilter
     public function category($query, $slug)
     {
         $query->whereHas('categories', function ($categoryQuery) use ($slug) {
-            $categoryQuery->where('slug', $slug);
+            $categoryQuery->whereIn('categories.id', Category::idsWithin($slug));
         });
     }
 

@@ -54,8 +54,8 @@ trait ProductSearch
 
     private function getAttributes($productIds, Facets $facets)
     {
-        // Shop, brand, tag and root-category listings: attributes that exist on the matching products.
-        if (!request()->filled('category') || $this->filteringViaRootCategory()) {
+        // Shop, brand, tag and parent-category listings: attributes that exist on the matching products.
+        if (!request()->filled('category') || $this->filteringViaParentCategory()) {
             return $facets->attributes($facets->idsExcept(['attribute']));
         }
 
@@ -76,11 +76,11 @@ trait ProductSearch
     }
 
 
-    private function filteringViaRootCategory()
+    private function filteringViaParentCategory()
     {
-        return Category::where('slug', request('category'))
-            ->firstOrNew([])
-            ->isRoot();
+        $category = Category::where('slug', request('category'))->firstOrNew([]);
+
+        return $category->isRoot() || ($category->exists && Category::where('parent_id', $category->id)->exists());
     }
 
 

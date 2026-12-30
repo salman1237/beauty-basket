@@ -420,13 +420,14 @@
                 width: max-content;
 
                 &:first-child {
-                    a {
+                    > a {
                         padding-left: 0;
                     }
                 }
 
-                &:last-child {
-                    a {
+                // An item with a submenu needs the room for its arrow.
+                &:last-child:not(.multi-level, .fluid-menu) {
+                    > a {
                         padding-right: 0;
                     }
                 }

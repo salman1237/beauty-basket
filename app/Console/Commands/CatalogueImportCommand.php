@@ -69,6 +69,8 @@ class CatalogueImportCommand extends Command
             $this->menu($data['categories'], $categories);
         });
 
+        $this->call('beauty-basket:shops');
+
         Cache::flush();
         $this->info(count($data['products']) . ' catalogue products imported; ' . Product::count() . ' active products in the store.');
 

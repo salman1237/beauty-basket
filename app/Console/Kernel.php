@@ -20,6 +20,7 @@ class Kernel extends ConsoleKernel
         Commands\SeedAttributesCommand::class,
         Commands\DemoCatalogueCommand::class,
         Commands\CatalogueImportCommand::class,
+        Commands\ShopsCommand::class,
     ];
 
 
