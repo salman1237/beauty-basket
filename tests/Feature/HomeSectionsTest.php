@@ -48,3 +48,39 @@ it('shows the categories picked in the admin, in that order', function () {
         ->and(BeautyHome::shopCategories())->not->toBeEmpty();
     Illuminate\Support\Facades\DB::rollBack();
 });
+
+describe('home products', function () {
+    beforeEach(function () {
+        Illuminate\Support\Facades\DB::beginTransaction();
+        setting(['bb_home_new_arrivals' => null, 'bb_home_best_sellers' => null]);
+        app()->forgetInstance('setting');
+        Illuminate\Support\Facades\Cache::flush();
+    });
+    afterEach(fn () => Illuminate\Support\Facades\DB::rollBack());
+
+    it('mixes the main categories in New Arrivals', function () {
+        $shops = Modules\Category\Entities\Category::whereNull('parent_id')->orderBy('position')->limit(2)->pluck('slug');
+        $in = fn ($slug) => Illuminate\Support\Facades\DB::table('product_categories')->whereIn('category_id', Modules\Category\Entities\Category::idsWithin($slug))->pluck('product_id');
+        $ids = BeautyHome::newArrivals()->pluck('id');
+
+        expect($ids)->toHaveCount(8)->and($ids->unique())->toHaveCount(8)
+            ->and($in($shops[0]))->toContain($ids[0])
+            ->and($in($shops[1]))->toContain($ids[1]);
+    });
+
+    it('fills Best Sellers up to eight, sellers first', function () {
+        $sold = Modules\Product\Entities\Product::orderByDesc('id')->value('id');
+        Illuminate\Support\Facades\Cache::put('bb.best_sellers', [$sold], 600);
+        $ids = BeautyHome::bestSellers()->pluck('id');
+
+        expect($ids)->toHaveCount(8)->and($ids->unique())->toHaveCount(8)->and($ids[0])->toBe($sold);
+    });
+
+    it('shows exactly the products picked in the admin', function (string $setting, string $method) {
+        $picked = Modules\Product\Entities\Product::orderBy('id')->limit(3)->pluck('id')->reverse()->values()->all();
+        setting([$setting => array_map('strval', $picked)]);
+        app()->forgetInstance('setting');
+
+        expect(BeautyHome::$method()->pluck('id')->all())->toBe($picked);
+    })->with([['bb_home_new_arrivals', 'newArrivals'], ['bb_home_best_sellers', 'bestSellers']]);
+});

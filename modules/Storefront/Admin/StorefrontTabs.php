@@ -280,6 +280,8 @@ class StorefrontTabs extends Tabs
             $tab->view('storefront::admin.storefront.tabs.beauty_home', [
                 'sections' => \Modules\Storefront\BeautyHome::SECTIONS,
                 'categoryChoices' => \Modules\Storefront\BeautyHome::categoryChoices(),
+                'newArrivals' => $this->getProductListFromSetting('bb_home_new_arrivals'),
+                'bestSellers' => $this->getProductListFromSetting('bb_home_best_sellers'),
             ]);
         });
     }

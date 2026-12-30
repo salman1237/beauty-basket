@@ -14,6 +14,8 @@ class SaveStorefrontRequest extends Request
      */
     private $shouldCheck = [
         'bb_home_categories',
+        'bb_home_new_arrivals',
+        'bb_home_best_sellers',
         'storefront_footer_tags',
         'storefront_featured_categories_section_category_1_products',
         'storefront_featured_categories_section_category_2_products',
