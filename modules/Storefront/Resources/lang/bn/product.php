@@ -8,4 +8,7 @@ return [
     'benefits' => 'উপকারিতা',
     'save_amount' => 'সাশ্রয় :amount',
     'buy_now' => 'এখনই কিনুন',
+    'order_now' => 'অর্ডার করুন',
+    'choose_first' => ':options বেছে নিয়ে আবার চাপুন',
+    'unavailable' => 'পাওয়া যাচ্ছে না',
 ];

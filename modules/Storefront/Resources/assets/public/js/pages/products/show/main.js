@@ -17,6 +17,8 @@ Alpine.data("ProductShow", ({ product, variant, reviewCount, avgRating }) => ({
     item: variant || product,
     addingToCart: false,
     buyingNow: false,
+    choiceMade: false,
+    choiceAsked: false,
     oldMediaLength: null,
     activeVariationValues: {},
     variationImagePath: null,
@@ -454,6 +456,9 @@ Alpine.data("ProductShow", ({ product, variant, reviewCount, avgRating }) => ({
     },
 
     syncVariationValue(variationUid, variationIndex, valueUid, valueIndex) {
+        this.choiceMade = true;
+        this.choiceAsked = false;
+
         if (!this.isActiveVariationValue(variationUid, valueUid)) {
             this.cartItemForm.variations[variationUid] = valueUid;
 
@@ -689,6 +694,29 @@ Alpine.data("ProductShow", ({ product, variant, reviewCount, avgRating }) => ({
             0,
             item.price.inCurrentCurrency.amount - item.selling_price.inCurrentCurrency.amount
         );
+    },
+
+    /**
+     * A size and colour are already selected when the page opens, so the first tap on the order bar
+     * shows them to the customer; the next one orders what is selected.
+     */
+    orderFromBar() {
+        const hasChoice =
+            (this.hasAnyVariant && this.product.variants.length > 1) ||
+            this.hasAnyOption;
+
+        if (hasChoice && !this.choiceMade) {
+            this.choiceMade = true;
+            this.choiceAsked = true;
+
+            [...this.$root.querySelectorAll(".product-variants")]
+                .find((el) => el.offsetHeight > 0)
+                ?.scrollIntoView({ behavior: "smooth", block: "center" });
+
+            return;
+        }
+
+        this.buyNow();
     },
 
     buyNow() {

@@ -147,6 +147,8 @@
                 </div>
             </div>
         </div>
+
+        @include('storefront::public.products.show.order_bar', ['item' => $product->variant ?? $product])
     </section>
     @include('storefront::public.products.show.size_chart')
 @endsection

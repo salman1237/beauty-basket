@@ -1216,6 +1216,92 @@ html[data-theme="dark"] {
     inset-block-end: 84px;
 }
 
+// Order bar on product pages (phones and tablets), above the bottom navigation
+.order-bar {
+    display: none;
+}
+
+@media (max-width: 991px) {
+    .order-bar {
+        position: fixed;
+        inset-inline: 0;
+        bottom: var(--bottom-nav-height);
+        z-index: 8;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        height: var(--order-bar-height);
+        padding-inline: 15px;
+        border-top: 1px solid #e2e8f0;
+        background: var(--color-white);
+
+        .order-bar-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .product-price {
+            margin: 0;
+            overflow: hidden;
+            color: var(--color-primary);
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 24px;
+            white-space: nowrap;
+        }
+
+        .order-bar-choice {
+            display: block;
+            overflow: hidden;
+            color: var(--color-gray);
+            font-size: 13px;
+            line-height: 17px;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+
+            &.asked {
+                color: var(--color-black);
+                font-size: 12px;
+                line-height: 15px;
+                white-space: normal;
+            }
+        }
+
+        .btn-order-now {
+            flex-shrink: 0;
+            min-width: 150px;
+            min-height: 46px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+    }
+
+    body:has(.order-bar) {
+        --bottom-nav-height: 62px;
+        --order-bar-height: 66px;
+
+        padding-bottom: var(--order-bar-height);
+
+        .bb-whatsapp {
+            inset-block-end: calc(22px + var(--bottom-nav-height) + var(--order-bar-height));
+        }
+
+        .scroll-to-top.active {
+            bottom: calc(13px + var(--bottom-nav-height) + var(--order-bar-height));
+        }
+
+        // The cookie notice moves up, so that the order button is there from the first moment.
+        .cookie-bar-wrap {
+            bottom: calc(var(--order-bar-height) - 200px);
+        }
+
+        &:has(.cookie-bar-wrap.show) .order-bar {
+            bottom: 0;
+            z-index: 51;
+        }
+    }
+}
+
 // Shopping assistant widget
 .bb-assistant {
     position: fixed;
@@ -1312,13 +1398,63 @@ html[data-theme="dark"] {
 }
 
 .size-chart-modal {
+    // Room around the window on phones, so that a tap beside it closes it too.
+    .modal-dialog {
+        --bs-modal-margin: 15px;
+
+        max-width: min(420px, calc(100% - 30px));
+    }
+
     .modal-content {
         background: var(--color-white);
         color: var(--color-black);
     }
 
+    .modal-header {
+        padding: 10px 10px 10px 20px;
+    }
+
+    .btn-close {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        margin: 0;
+        margin-inline-start: auto;
+        padding: 0;
+        border-radius: 50%;
+        background: var(--color-primary-alpha-10);
+        color: var(--color-primary);
+        font-size: 24px;
+        opacity: 1;
+    }
+
+    .modal-body {
+        padding: 16px 20px 20px;
+
+        p {
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+    }
+
     .table {
+        min-width: 0;
+        margin: 0;
         color: var(--color-black);
+
+        th,
+        tbody tr td {
+            min-width: 0;
+            padding: 9px 6px;
+            text-align: center;
+
+            &:nth-child(2) {
+                min-width: 0;
+            }
+        }
     }
 }
 

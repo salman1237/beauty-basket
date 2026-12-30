@@ -1,10 +1,12 @@
 @if ($product->variations->contains(fn ($v) => $v->type === 'text' && in_array(mb_strtolower($v->name), \Modules\Product\Filters\Facets::SIZE_NAMES, true)))
     <div class="modal fade size-chart-modal" id="size-chart-modal" tabindex="-1" aria-labelledby="size-chart-title" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="size-chart-title">{{ trans('storefront::beauty.size_chart_title') }}</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ trans('storefront::beauty.size_close') }}"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ trans('storefront::beauty.size_close') }}">
+                        <i class="las la-times" aria-hidden="true"></i>
+                    </button>
                 </div>
 
                 <div class="modal-body">

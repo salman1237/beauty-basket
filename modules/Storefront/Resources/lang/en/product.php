@@ -48,4 +48,6 @@ return [
     'benefits' => 'Benefits',
     'save_amount' => 'Save :amount',
     'buy_now' => 'Buy Now',
+    'order_now' => 'Order Now',
+    'choose_first' => 'Choose :options, then tap Order Now',
 ];

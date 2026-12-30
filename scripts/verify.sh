@@ -220,6 +220,7 @@ layer_full() {
     pass "cart does not promise free delivery"
   fi
   # F22: shoe size chart + size filter
+  http_check "/products/patent-bow-slingback-kitten-heels" 200 "btn-order-now"
   http_check "/products/patent-bow-slingback-kitten-heels" 200 "Size Chart"
   http_check "/products/patent-bow-slingback-kitten-heels" 200 "size-chart-modal"
   # Footwear catalogue (php artisan beauty-basket:catalogue): category, colour x size cards, size filter
