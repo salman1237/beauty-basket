@@ -628,6 +628,10 @@
 .bb-section {
     padding-block: 24px;
 
+    @media (max-width: 767px) {
+        padding-block: 10px;
+    }
+
     .bb-section-head {
         display: flex;
         align-items: baseline;
@@ -728,9 +732,19 @@
 }
 
 // The short row of categories sits in the middle of wide screens, under a centred heading.
+// Title in the middle above the centred tiles, with "View all" at the end of the row.
 .bb-category-circles .bb-section-head {
     @media (min-width: 576px) {
-        justify-content: center;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+
+        h2 {
+            grid-column: 2;
+        }
+
+        a {
+            justify-self: end;
+        }
     }
 }
 

@@ -2,7 +2,10 @@
 @if ($categories->isNotEmpty())
     <section class="bb-section bb-category-circles">
         <div class="container">
-            <div class="bb-section-head"><h2>{{ trans('storefront::beauty.shop_by_category') }}</h2></div>
+            <div class="bb-section-head">
+                <h2>{{ trans('storefront::beauty.shop_by_category') }}</h2>
+                <a href="{{ route('categories.index') }}">{{ trans('storefront::beauty.view_all') }}</a>
+            </div>
 
             <ul class="list-inline bb-category-tiles">
                 @foreach ($categories as $category)

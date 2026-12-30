@@ -99,5 +99,11 @@
 @media screen and (max-width: 576px) {
     .single-category-list {
         column-count: 2;
+        column-gap: 20px;
+
+        // Two narrow columns: show the whole name instead of cutting it off.
+        li a {
+            white-space: normal;
+        }
     }
 }

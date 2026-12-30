@@ -228,6 +228,7 @@ layer_full() {
   json_check "/products?category=footwear" "Colours"
   json_check "/products?size=38" "ribbon-bow-pointed"
   # F20: dark mode toggle + pre-paint theme script
+  http_check "/categories" 200 "/categories/womens-sandals/products"
   http_check "/" 200 "theme-toggle"
   http_check "/" 200 "bb-theme"
   # F19: Bangla locale
