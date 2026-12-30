@@ -722,8 +722,9 @@
     }
 }
 
+// White, because the pink trust badges strip comes right after it.
 .bb-best-sellers {
-    background: var(--color-primary-alpha-10);
+    padding-bottom: 40px;
 }
 
 // The short row of categories sits in the middle of wide screens, under a centred heading.
