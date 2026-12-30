@@ -17,6 +17,7 @@ use FleetCart\Http\Middleware\ConvertStringBooleans;
 use Illuminate\Auth\Middleware\EnsureEmailIsVerified;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use FleetCart\Http\Middleware\RedirectToMainDomain;
 use FleetCart\Http\Middleware\CheckForMaintenanceMode;
 use Illuminate\Foundation\Http\Middleware\ValidatePostSize;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
@@ -33,6 +34,7 @@ class Kernel extends HttpKernel
      * @var array
      */
     protected $middleware = [
+        RedirectToMainDomain::class,
         EncryptCookies::class,
         StartSession::class,
         CheckForMaintenanceMode::class,

@@ -62,6 +62,9 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
+    // Other hosts of this shop (comma separated), sent to the same page on APP_URL.
+    'redirect_hosts' => array_filter(array_map('trim', explode(',', env('APP_REDIRECT_HOSTS', '')))),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone

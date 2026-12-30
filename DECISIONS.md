@@ -74,3 +74,6 @@ The official package needs Laravel 12, so `SteadfastCourier` calls the API direc
 
 ## D-017 Categories list what is below them
 With two shops above the old main categories, products would have needed a link to every level. Instead a category page, the search box, the counts and the breadcrumb work out the levels from the tree (`Category::idsWithin()`, `Category::ancestorIds()`). A product only needs its own category, and moving a category in the admin moves its products with it.
+
+## D-018 Old domains redirect in the app, page views only
+The storefront calls its own API on `APP_URL`, so a second domain cannot serve the shop itself. `RedirectToMainDomain` sends GET requests from the hosts in `APP_REDIRECT_HOSTS` to the same page on `APP_URL`, keeping ad parameters such as `fbclid`. It is not done in Traefik, because a redirected POST loses its body and the courier webhook would stop on the old address.
