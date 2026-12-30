@@ -15,9 +15,9 @@ class BrandCommand extends Command
 {
     protected $signature = 'beauty-basket:brand';
 
-    protected $description = 'Apply the Sharik\'s Vogue branding (name, colours, logo, favicon, footer text). Safe to re-run.';
+    protected $description = 'Apply the Beauty Basket branding (name, colours, logo, favicon, footer text). Safe to re-run.';
 
-    public const STORE_NAME = "Sharik's Vogue";
+    public const STORE_NAME = 'Beauty Basket';
 
     private const PHONE = '01976683232';
 
@@ -25,9 +25,9 @@ class BrandCommand extends Command
 
     public function handle(): int
     {
-        // Built from the shop's own logo artwork; a new file name per design avoids stale browser caches.
-        $logo = $this->makeFile('shariks-vogue-logo.png');
-        $favicon = $this->makeFile('shariks-vogue-favicon.png');
+        // Same basket and lettering as the home slide; a new file name per design avoids stale browser caches.
+        $logo = $this->makeFile('beauty-basket-logo.png');
+        $favicon = $this->makeFile('beauty-basket-favicon.png');
 
         Setting::setMany([
             'translatable' => [

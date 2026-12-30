@@ -12,7 +12,7 @@ use Modules\User\Entities\User;
 
 /**
  * Non-interactive install for container deploys: migrates, creates the first admin and base settings once,
- * then applies the Sharik's Vogue branding (and optionally the demo catalogue). Safe to run on every start.
+ * then applies the Beauty Basket branding (and optionally the demo catalogue). Safe to run on every start.
  * Admin credentials come from the environment (BB_ADMIN_EMAIL / BB_ADMIN_PASSWORD) and are never stored in the repo.
  */
 class ProvisionCommand extends Command

@@ -60,7 +60,7 @@ The catalogue lives as data (`database/catalogue/catalogue.json` + images) and i
 ## D-012 Footwear catalogue, multi-variation import and auto menu
 Shoes live in their own file (`database/catalogue/footwear.json`); the import merges every `database/catalogue/*.json` (catalogue.json first) so category positions stay stable. A product spec may list several `variations`; the importer creates one variant per combination (FleetCart's own `uids` format: value uids sorted and joined with "."), and gives a colour's variants that colour's photo. Cards for Colour x Size products count colours ("5 Colours") instead of every combination. The header menu is generated from the categories only when no menu is configured, so an admin-built menu is never touched. Designs showing another brand's logo are not imported.
 
-## D-013 Site name: Sharik's Vogue
+## D-013 Site name: Sharik's Vogue (replaced by D-019)
 The owner chose "Sharik's Vogue" for the whole store, cosmetics included. The logo is the owner's own SV emblem (from the shop's logo post) next to a rose-gold wordmark that is readable on both the light and dark header, so the dark-mode colour inversion was removed. The favicon is a plain "SV" because the emblem is unreadable at 16px. Emails keep the name as white text: their header is a solid pink bar. The pink theme colour is unchanged. The repo, artisan command and database names stay `beauty-basket` because customers never see them.
 
 ## D-014 POS orders use their own service
@@ -77,3 +77,6 @@ With two shops above the old main categories, products would have needed a link 
 
 ## D-018 Old domains redirect in the app, page views only
 The storefront calls its own API on `APP_URL`, so a second domain cannot serve the shop itself. `RedirectToMainDomain` sends GET requests from the hosts in `APP_REDIRECT_HOSTS` to the same page on `APP_URL`, keeping ad parameters such as `fbclid`. It is not done in Traefik, because a redirected POST loses its body and the courier webhook would stop on the old address.
+
+## D-019 Site name: Beauty Basket
+With the move to beautybasket-bd.com the owner renamed the store to "Beauty Basket" (2026-12-30). Sharik's Vogue stays as the shoe brand and as the root category for footwear. Logo and favicon use the basket and lettering of the Beauty Basket home slide; source: `../catalogue-import/build_site_logo.mjs`, previous files in `../catalogue-import/old-site-logo/`. `beauty-basket:brand` sets the name and logo on every deploy, so change them there, not in the admin.
