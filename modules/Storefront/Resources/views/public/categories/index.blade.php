@@ -5,33 +5,45 @@
 @section('content')
     <section class="all-categories-wrap">
         <div class="container">
-            <div class="all-categories">
-                @forelse ($categories as $category)
-                    <div class="single-category">
-                        <h4 class="section-title">
-                            <a href="{{ $category->url() }}" title="{{ $category->name }}">
-                                {{ $category->name }}
-                            </a>
-                        </h4>
+            @forelse ($categories as $shop)
+                <div class="category-shop">
+                    <h2 class="category-shop-name">
+                        <a href="{{ $shop->url() }}">{{ $shop->name }}</a>
+                    </h2>
 
-                        @if ($category->items->isNotEmpty())
-                            <ul class="list-inline single-category-list">
-                                @foreach ($category->items as $subCategory)
-                                    <li>
-                                        <a href="{{ $subCategory->url() }}" title="{{ $subCategory->name }}">
-                                            {{ $subCategory->name }}
-                                        </a>
+                    <div class="category-groups">
+                        @foreach ($shop->items as $category)
+                            <div class="category-group">
+                                <div class="category-group-head">
+                                    <h3><a href="{{ $category->url() }}">{{ $category->name }}</a></h3>
+                                    <a href="{{ $category->url() }}" aria-label="{{ trans('storefront::beauty.view_all') }}: {{ $category->name }}">{{ trans('storefront::beauty.view_all') }}</a>
+                                </div>
 
-                                        @include('storefront::public.categories.index.sub_category_items')
-                                    </li>
-                                @endforeach
-                            </ul>
-                        @endif
+                                <ul class="list-inline category-cards">
+                                    {{-- A category without subcategories shows its own card. --}}
+                                    @foreach ($category->items->isNotEmpty() ? $category->items : [$category] as $card)
+                                        <li>
+                                            <a href="{{ $card->url() }}" class="category-card">
+                                                <span class="category-card-photo">
+                                                    @if ($card->logo->exists)
+                                                        <img src="{{ $card->logo->path }}" alt="" loading="lazy">
+                                                    @else
+                                                        {{ mb_substr($card->name, 0, 1) }}
+                                                    @endif
+                                                </span>
+
+                                                <span class="category-card-name">{{ $card->name }}</span>
+                                            </a>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endforeach
                     </div>
-                @empty
-                    @include('storefront::public.categories.index.empty_category')
-                @endforelse
-            </div>
+                </div>
+            @empty
+                @include('storefront::public.categories.index.empty_category')
+            @endforelse
         </div>
     </section>
 @endsection

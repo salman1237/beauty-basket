@@ -69,7 +69,6 @@
     }
 
     .mini-bag-label {
-        display: none;
         font-size: 13px;
     }
 
@@ -85,10 +84,9 @@
         text-align: center;
     }
 
-    @media (min-width: 992px) {
-        .mini-bag-label {
-            display: inline;
-        }
+    // The bottom navigation has the cart on phones and tablets; the tab would only cover products there.
+    @media (max-width: 991px) {
+        display: none;
     }
 }
 

@@ -25,8 +25,8 @@ class BrandCommand extends Command
 
     public function handle(): int
     {
-        // Same basket and lettering as the home slide; a new file name per design avoids stale browser caches.
-        $logo = $this->makeFile('beauty-basket-logo.png');
+        // Basket and lettering of the home slides; a new file name per design avoids stale browser caches.
+        $logo = $this->makeFile('beauty-basket-logo-2.png');
         $favicon = $this->makeFile('beauty-basket-favicon.png');
 
         Setting::setMany([

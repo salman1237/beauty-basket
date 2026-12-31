@@ -229,6 +229,7 @@ layer_full() {
   json_check "/products?size=38" "ribbon-bow-pointed"
   # F20: dark mode toggle + pre-paint theme script
   http_check "/categories" 200 "/categories/womens-sandals/products"
+  http_check "/categories" 200 "category-card-photo"
   http_check "/" 200 "theme-toggle"
   http_check "/" 200 "bb-theme"
   # F19: Bangla locale
@@ -242,7 +243,7 @@ layer_full() {
   http_check "/account/loyalty" 200 "Login"
   http_check "/products/elle-18-nail-pops-nail-polish" 200 "product-qa-form\|qa-question\|Q&amp;A"
   http_check "/track-order" 200 "Track your order"
-  http_check "/" 200 "branding/beauty-basket-logo.png"
+  http_check "/" 200 "branding/beauty-basket-logo-2.png"
   http_check "/" 200 "https://wa.me/880"
   if curl -sL --max-time 120 "$BASE_URL/" | grep -qE "RAAHAAN|BanglaDragon"; then
     fail "home page still shows the previous brand" "RAAHAAN/BanglaDragon text found" "run: php artisan beauty-basket:brand, then grep the view for hard-coded names"

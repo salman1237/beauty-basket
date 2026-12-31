@@ -15,7 +15,7 @@ class CategoryController
     public function index()
     {
         return view('storefront::public.categories.index', [
-            'categories' => Category::all()->nest(),
+            'categories' => Category::tree(),
         ]);
     }
 }

@@ -12,7 +12,7 @@
         width: 100%;
         min-width: 320px;
         z-index: 7;
-        border-top: 1px solid #e2e8f0;
+        border-top: 1px solid var(--border-color);
 
         .bottom-navigation-items {
             display: flex;
@@ -39,7 +39,7 @@
                     text-decoration: none;
 
                     .svg-stroke-color path {
-                        stroke: #191919;
+                        stroke: var(--color-black);
                     }
 
                     svg {
