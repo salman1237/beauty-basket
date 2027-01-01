@@ -88,7 +88,7 @@ it('adds the delivery charge and puts the stock back when the order is cancelled
         ->and($product->fresh()->qty)->toBe(3);
 
     request()->merge(['status' => Order::CANCELED]);
-    app(OrderStatusController::class)->update($order);
+    app(OrderStatusController::class)->update($order, app(\Modules\Product\Services\Stock::class));
 
     expect($product->fresh()->qty)->toBe(4);
 });

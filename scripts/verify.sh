@@ -210,6 +210,8 @@ layer_full() {
   # F14: order tracking page
   # F24: admin inventory reports sit behind auth (302), never 500
   redirect_check "/admin/reports/low-stock" 302
+  redirect_check "/admin/stock" 302
+  redirect_check "/admin/reports/profit" 302
   redirect_check "/admin/reports/near-expiry" 302
   # F26: the POS sits behind auth
   redirect_check "/admin/pos" 302

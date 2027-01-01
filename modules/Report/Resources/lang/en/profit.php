@@ -1,0 +1,26 @@
+<?php
+
+return [
+    'title' => 'Profit & Loss',
+    'from' => 'From',
+    'to' => 'To',
+    'apply' => 'Show',
+    'this_month' => 'This month',
+    'last_month' => 'Last month',
+    'sales' => 'Sales',
+    'cost' => 'Buying cost',
+    'profit' => 'Profit',
+    'loss' => 'Loss',
+    'profit_or_loss' => 'Profit / loss',
+    'orders' => 'Orders',
+    'qty' => 'Pieces',
+    'product' => 'Product',
+    'month' => 'Month',
+    'by_month' => 'Month by month',
+    'by_product' => 'By product',
+    'help' => 'Counts completed orders by order date, after discounts. Delivery charges are not included, and neither are other costs such as ads, rent or packaging.',
+    'open' => 'Not counted yet: :orders orders worth :sales that are not completed.',
+    'unknown' => ':qty sold pieces worth :sales have no buying price, so they are not in the profit.',
+    'enter_cost' => 'Enter buying prices',
+    'empty' => 'No completed orders in this period.',
+];

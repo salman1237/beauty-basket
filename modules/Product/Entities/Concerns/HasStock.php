@@ -18,22 +18,9 @@ trait HasStock
             return FlashSale::remainingQty($this) > 0;
         }
         if ($this->hasAnyVariants()) {
-            $productWithStock = $this->variants
-                ->where(function ($query) {
-                    $query->where(
-                        [
-                            ['manage_stock', true],
-                            ['qty', '>', 0],
-                        ]);
-
-                    $query->orWhere('manage_stock', false);
-                })
-                ->where('in_stock', true)
-                ->first();
-
-            return (bool)$productWithStock;
+            return $this->variants->contains(fn ($variant) => $variant->isInStock());
         } else {
-            if ($this->manage_stock && $this->qty === 0) {
+            if ($this->manage_stock && $this->qty <= 0) {
                 return false;
             }
 

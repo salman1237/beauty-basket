@@ -55,14 +55,18 @@
                                 @else
                                     <a href="{{ route('admin.products.edit', $product) }}">{{ $product->name }}</a>
                                 @endif
+
+                                @if ($product->variant_name)
+                                    <span class="text-muted">({{ $product->variant_name }})</span>
+                                @endif
                             </td>
 
                             <td>
-                                {!! $product->qty ?: '&mdash;' !!}
+                                {!! $product->stock ?? '&mdash;' !!}
                             </td>
 
                             <td>
-                                @if ($product->isInStock())
+                                @if ($product->available)
                                     {{ trans('report::admin.filters.stock_availability_states.in_stock') }}
                                 @else
                                     {{ trans('report::admin.filters.stock_availability_states.out_of_stock') }}

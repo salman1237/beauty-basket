@@ -13,6 +13,7 @@ use Modules\Product\Admin\ProductTable;
 use Modules\Support\Eloquent\Sluggable;
 use Spatie\Sitemap\Contracts\Sitemapable;
 use Modules\Support\Eloquent\Translatable;
+use Modules\Product\Services\Stock;
 use Modules\Product\Entities\Concerns\IsNew;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Product\Entities\Concerns\HasStock;
@@ -79,6 +80,9 @@ class Product extends Model implements Sitemapable
         'new_from',
         'new_to',
     ];
+
+    /** The buying price must never reach the storefront, where products are printed as JSON. */
+    protected $hidden = ['cost_price'];
 
     /**
      * The attributes that should be cast to native types.
@@ -154,6 +158,9 @@ class Product extends Model implements Sitemapable
     protected static function booted(): void
     {
         static::addActiveGlobalScope();
+
+        static::created(fn ($product) => app(Stock::class)->logSaved($product));
+        static::updated(fn ($product) => app(Stock::class)->logSaved($product));
 
         static::saved(function ($product) {
             $attributes = request()->all();

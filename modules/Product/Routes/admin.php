@@ -47,6 +47,30 @@ Route::get('products/index/table', [
     'middleware' => 'can:admin.products.index',
 ]);
 
+Route::get('stock', [
+    'as' => 'admin.stock.index',
+    'uses' => 'StockController@index',
+    'middleware' => 'can:admin.stock.index',
+]);
+
+Route::get('stock/items', [
+    'as' => 'admin.stock.items',
+    'uses' => 'StockController@items',
+    'middleware' => 'can:admin.stock.index',
+]);
+
+Route::get('stock/history', [
+    'as' => 'admin.stock.history',
+    'uses' => 'StockController@history',
+    'middleware' => 'can:admin.stock.index',
+]);
+
+Route::put('stock', [
+    'as' => 'admin.stock.update',
+    'uses' => 'StockController@update',
+    'middleware' => 'can:admin.stock.edit',
+]);
+
 Route::get('product-questions', [
     'as' => 'admin.product_questions.index',
     'uses' => 'ProductQuestionController@index',

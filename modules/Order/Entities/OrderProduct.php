@@ -7,6 +7,7 @@ use Modules\Support\Eloquent\Model;
 use Modules\Product\Entities\Product;
 use Illuminate\Database\Eloquent\Collection;
 use Modules\Product\Entities\ProductVariant;
+use Modules\Product\Services\Stock;
 
 
 class OrderProduct extends Model
@@ -31,6 +32,17 @@ class OrderProduct extends Model
      * @var array
      */
     protected $guarded = [];
+
+    protected $hidden = ['unit_cost'];
+
+
+    protected static function booted(): void
+    {
+        // Read from the database: the products in a cart can be days old.
+        static::creating(function (self $line) {
+            $line->unit_cost ??= Stock::costOf($line->product_id, $line->product_variant_id);
+        });
+    }
 
 
     public function url()

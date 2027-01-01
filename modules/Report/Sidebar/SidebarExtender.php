@@ -17,8 +17,16 @@ class SidebarExtender extends BaseSidebarExtender
                 $item->weight(20);
                 $item->route('admin.reports.index');
                 $item->authorize(
-                    $this->auth->hasAccess('admin.reports.index')
+                    $this->auth->hasAnyAccess(['admin.reports.index', 'admin.reports.profit'])
                 );
+
+                $item->item(trans('report::profit.title'), function (Item $item) {
+                    $item->weight(29);
+                    $item->route('admin.reports.profit');
+                    $item->authorize(
+                        $this->auth->hasAccess('admin.reports.profit')
+                    );
+                });
 
                 $item->item(trans('report::inventory.low_stock'), function (Item $item) {
                     $item->weight(30);

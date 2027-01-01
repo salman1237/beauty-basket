@@ -280,6 +280,15 @@
       "verification": "bash scripts/verify.sh full",
       "state": "passing",
       "evidence": "Pest SteadfastCourierTest (14); Chromium sf.mjs and hk.mjs against a stand-in Steadfast server: key test, settings save, COD limit, one booking per order, status refresh, webhook 401/200, order completed, tracking code on /track-order; verify.sh full OK, 0 warnings"
+    },
+    {
+      "id": "F29",
+      "fr": "owner request 2027-01-01",
+      "priority": "P0",
+      "behavior": "Staff enter received goods, counts and buying prices of all products, sizes and shades on one Stock page; every stock change is kept in a history; stock cannot go below zero; a Profit & Loss report shows sales, buying cost and profit per product and per month",
+      "verification": "bash scripts/verify.sh full",
+      "state": "passing",
+      "evidence": "Pest StockTest (13): average buying price, exact return on cancel, no reopening without stock, buying price never in JSON, report sums with discount, loss and late prices; Chromium stock.mjs, prof.mjs, pform.mjs: fill all sizes, errors per row, five rounds of two simultaneous checkouts without overselling or errors, product form keeps categories and buying price, guests get 302; verify.sh full OK, 0 warnings"
     }
   ]
 }

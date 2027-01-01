@@ -12,6 +12,7 @@ use Modules\Order\Rules\BangladeshMobile;
 use Modules\Product\Entities\Product;
 use Modules\Product\Entities\ProductVariant;
 use Modules\Product\Services\ChosenProductVariations;
+use Modules\Product\Services\Stock;
 use Modules\Support\Money;
 use Modules\Variation\Entities\VariationValue;
 
@@ -36,6 +37,7 @@ class PosOrderService
             $order = Order::create($this->attributes($data, $subTotal, $discount));
 
             $lines->each(fn ($line) => $this->storeLine($order, $line));
+            app(Stock::class)->takeForOrder($order);
 
             return $order;
         });
@@ -99,10 +101,6 @@ class PosOrderService
 
         if ($line['variant']) {
             $orderProduct->storeVariations($this->variations($line['product'], $line['variant']));
-        }
-
-        if ($line['item']->manage_stock) {
-            $line['item']->decrement('qty', $line['qty']);
         }
     }
 

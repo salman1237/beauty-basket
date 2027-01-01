@@ -33,12 +33,13 @@ class InventoryReportController
     /** Products (and their variants) that manage stock and are at or below the threshold; sold-out first. */
     public static function lowStockRows(int $threshold)
     {
-        $products = Product::withoutGlobalScopes()->where('is_active', true)->where('manage_stock', true)->where('qty', '<=', $threshold)
+        // A product with sizes or shades has its stock there, not on the product itself.
+        $products = Product::query()->whereDoesntHave('variants')->where('manage_stock', true)->where('qty', '<=', $threshold)
             ->get()->map(fn ($p) => ['product' => $p->name, 'variant' => null, 'sku' => $p->sku, 'qty' => (int) $p->qty, 'id' => $p->id]);
 
         $variants = DB::table('product_variants as pv')
             ->join('products as p', 'p.id', '=', 'pv.product_id')
-            ->where('pv.is_active', true)->whereNull('pv.deleted_at')->where('p.is_active', true)
+            ->where('pv.is_active', true)->whereNull('pv.deleted_at')->where('p.is_active', true)->whereNull('p.deleted_at')
             ->where('pv.manage_stock', true)->where('pv.qty', '<=', $threshold)
             ->get(['p.id as product_id', 'pv.name as variant', 'pv.sku', 'pv.qty'])
             ->map(fn ($v) => ['product' => Product::withoutGlobalScopes()->find($v->product_id)?->name, 'variant' => $v->variant, 'sku' => $v->sku, 'qty' => (int) $v->qty, 'id' => $v->product_id]);
@@ -50,7 +51,7 @@ class InventoryReportController
     /** Products whose expiry date is within the window, including already expired ones. */
     public static function nearExpiryRows(int $days)
     {
-        return Product::withoutGlobalScopes()->whereNotNull('expires_at')
+        return Product::withoutGlobalScope('active')->whereNotNull('expires_at')
             ->whereDate('expires_at', '<=', now()->addDays($days)->toDateString())
             ->orderBy('expires_at')->get()
             ->map(fn ($p) => [

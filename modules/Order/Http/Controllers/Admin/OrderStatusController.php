@@ -3,9 +3,10 @@
 namespace Modules\Order\Http\Controllers\Admin;
 
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\DB;
 use Modules\Order\Entities\Order;
-use Modules\Order\Entities\OrderProduct;
 use Modules\Order\Events\OrderStatusChanged;
+use Modules\Product\Services\Stock;
 
 class OrderStatusController
 {
@@ -16,11 +17,19 @@ class OrderStatusController
      *
      * @return Response
      */
-    public function update(Order $order)
+    public function update(Order $order, Stock $stock)
     {
-        $this->adjustStock($order);
+        $wasClosed = $this->canceledOrRefunded($order->status);
 
-        $order->update(['status' => request('status')]);
+        DB::transaction(function () use ($order, $wasClosed, $stock) {
+            $order->update(['status' => request('status')]);
+
+            if ($this->canceledOrRefunded($order->status)) {
+                $stock->returnFromOrder($order);
+            } elseif ($wasClosed) {
+                $stock->takeForOrder($order);
+            }
+        });
 
         $message = trans('order::messages.status_updated');
 
@@ -30,66 +39,8 @@ class OrderStatusController
     }
 
 
-    private function adjustStock(Order $order)
-    {
-        if ($this->canceledOrRefunded(request('status'))) {
-            $this->restoreStock($order);
-        }
-
-        if ($this->canceledOrRefunded($order->status)) {
-            $this->reduceStock($order);
-        }
-    }
-
-
     private function canceledOrRefunded($status)
     {
         return in_array($status, [Order::CANCELED, Order::REFUNDED]);
-    }
-
-
-    private function restoreStock(Order $order)
-    {
-        $order->products->each(function (OrderProduct $orderProduct) {
-            if ($orderProduct->product_variant) {
-                if ($orderProduct->product_variant->manage_stock) {
-                    $orderProduct->product_variant->increment('qty', $orderProduct->qty);
-                }
-
-                if ($orderProduct->product_variant->qty === 1) {
-                    $orderProduct->product_variant->markAsInStock();
-                }
-            } else {
-                if ($orderProduct->product->manage_stock) {
-                    $orderProduct->product->increment('qty', $orderProduct->qty);
-                }
-
-                if ($orderProduct->product->qty > 0) {
-                    $orderProduct->product->markAsInStock();
-                }
-            }
-        });
-    }
-
-
-    private function reduceStock(Order $order)
-    {
-        $order->products->each(function (OrderProduct $orderProduct) {
-            if ($orderProduct->product_variant) {
-                if (
-                    $orderProduct->product_variant->manage_stock
-                    && $orderProduct->product_variant->qty !== 0
-                ) {
-                    $orderProduct->product_variant->decrement('qty', $orderProduct->qty);
-                }
-            } else {
-                if (
-                    $orderProduct->product->manage_stock
-                    && $orderProduct->product->qty !== 0
-                ) {
-                    $orderProduct->product->decrement('qty', $orderProduct->qty);
-                }
-            }
-        });
     }
 }

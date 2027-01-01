@@ -6,6 +6,7 @@ use Modules\Support\Money;
 use Modules\Media\Entities\File;
 use Modules\Support\Eloquent\Model;
 use Modules\Media\Eloquent\HasMedia;
+use Modules\Product\Services\Stock;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class ProductVariant extends Model
@@ -43,6 +44,9 @@ class ProductVariant extends Model
         'is_default',
     ];
 
+    /** The buying price must never reach the storefront. */
+    protected $hidden = ['cost_price'];
+
     /**
      * The attributes that should be cast to native types.
      *
@@ -73,6 +77,9 @@ class ProductVariant extends Model
     protected static function booted()
     {
         static::addActiveGlobalScope();
+
+        static::created(fn ($productVariant) => app(Stock::class)->logSaved($productVariant));
+        static::updated(fn ($productVariant) => app(Stock::class)->logSaved($productVariant));
 
         static::saved(function ($productVariant) {
             $productVariant->withoutEvents(function () use ($productVariant) {
@@ -276,7 +283,7 @@ class ProductVariant extends Model
 
     public function isInStock(): bool
     {
-        if ($this->manage_stock && $this->qty === 0) {
+        if ($this->manage_stock && $this->qty <= 0) {
             return false;
         }
 

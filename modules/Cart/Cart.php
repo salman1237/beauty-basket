@@ -163,22 +163,6 @@ class Cart extends DarryldecodeCart implements JsonSerializable
     }
 
 
-    public function reduceStock()
-    {
-        $this->manageStock(function ($cartItem) {
-            $cartItem->item->decrement('qty', $cartItem->qty);
-        });
-    }
-
-
-    public function restoreStock()
-    {
-        $this->manageStock(function ($cartItem) {
-            $cartItem->product->increment('qty', $cartItem->qty);
-        });
-    }
-
-
     /**
      * @throws InvalidConditionException
      */
@@ -444,16 +428,6 @@ class Cart extends DarryldecodeCart implements JsonSerializable
     public function tax()
     {
         return Money::inDefaultCurrency($this->calculateTax());
-    }
-
-
-    private function manageStock($callback)
-    {
-        $this->items()
-            ->filter(function ($cartItem) {
-                return $cartItem->item->manage_stock;
-            })
-            ->each($callback);
     }
 
 

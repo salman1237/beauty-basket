@@ -4,6 +4,7 @@ namespace Modules\Checkout\Services;
 
 use FleetCart\Models\BdDistrict;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 use Modules\Cart\CartTax;
 use Modules\Cart\CartItem;
 use Modules\Cart\Facades\Cart;
@@ -13,37 +14,39 @@ use Modules\FlashSale\Entities\FlashSale;
 use Modules\Currency\Entities\CurrencyRate;
 use Modules\Account\Entities\DefaultAddress;
 use Modules\Shipping\Facades\ShippingMethod;
+use Modules\Product\Services\Stock;
 
 class OrderService
 {
+    /** All or nothing: without enough stock there is no order. */
     public function create($request)
     {
-        $this->mergeShippingAddress($request);
-        $this->saveAddress($request);
-        $this->addShippingMethodToCart($request);
+        return DB::transaction(function () use ($request) {
+            app(Stock::class)->lockForSale(
+                Cart::items()->map(fn (CartItem $item) => [$item->product->id, $item->variant?->id])->values()
+            );
 
-        return tap($this->store($request), function ($order) {
-            $this->storeOrderProducts($order);
-            $this->storeOrderDownloads($order);
-            $this->storeFlashSaleProductOrders($order);
-            $this->incrementCouponUsage($order);
-            $this->attachTaxes($order);
-            $this->reduceStock();
+            $this->mergeShippingAddress($request);
+            $this->saveAddress($request);
+            $this->addShippingMethodToCart($request);
+
+            return tap($this->store($request), function ($order) {
+                $this->storeOrderProducts($order);
+                $this->storeOrderDownloads($order);
+                $this->storeFlashSaleProductOrders($order);
+                $this->incrementCouponUsage($order);
+                $this->attachTaxes($order);
+                app(Stock::class)->takeForOrder($order);
+            });
         });
-    }
-
-
-    public function reduceStock()
-    {
-        Cart::reduceStock();
     }
 
 
     public function delete(Order $order)
     {
-        $order->delete();
+        app(Stock::class)->returnFromOrder($order);
 
-        Cart::restoreStock();
+        $order->delete();
     }
 
 

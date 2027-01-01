@@ -19,3 +19,9 @@ Route::get('reports/near-expiry', [
     'uses' => 'InventoryReportController@nearExpiry',
     'middleware' => 'can:admin.reports.index',
 ]);
+
+Route::get('reports/profit', [
+    'as' => 'admin.reports.profit',
+    'uses' => 'ProfitReportController@index',
+    'middleware' => 'can:admin.reports.profit',
+]);

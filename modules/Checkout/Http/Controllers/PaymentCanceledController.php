@@ -3,24 +3,21 @@
 namespace Modules\Checkout\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Modules\Cart\Facades\Cart;
 use Modules\Order\Entities\Order;
-use Modules\Checkout\Services\OrderService;
+use Modules\Product\Services\Stock;
 
 class PaymentCanceledController
 {
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param int $orderId
-     * @param string $paymentMethod
-     * @param OrderService $orderService
-     */
-    public function store(Request $request, $orderId)
+    /** The customer gave up at the payment page: remove the unpaid order and put its stock back. */
+    public function store(Request $request, Stock $stock, $orderId)
     {
-        Order::where('id', $orderId)->forceDelete();
+        // The address needs no login, so it may only remove an order that is still waiting for its payment.
+        $order = Order::where('status', Order::PENDING_PAYMENT)->find($orderId);
 
-        Cart::restoreStock();
+        if ($order) {
+            $stock->returnFromOrder($order);
+            $order->forceDelete();
+        }
 
         if ($request->ajax()) {
             return response()->json(

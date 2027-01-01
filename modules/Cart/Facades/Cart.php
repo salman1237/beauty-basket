@@ -23,8 +23,6 @@ use Illuminate\Support\Collection as SupportCollection;
  * @method static int addedQty(int $productId)
  * @method static crossSellProducts()
  * @method static Collection getAllProducts()
- * @method static void reduceStock()
- * @method static void restoreStock()
  * @method static int quantity()
  * @method static bool hasAvailableShippingMethod()
  * @method static SupportCollection availableShippingMethods()
